@@ -1,0 +1,26 @@
+name: Diagnóstico de acesso à Câmara
+
+# Teste rápido: o servidor do GitHub consegue falar com a Câmara? Rode à mão em Actions quando quiser.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/diagnostico.yml']
+  workflow_dispatch:
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Testar endereços da Câmara
+        run: |
+          set +e
+          for u in \
+            "https://legislativo.camaracuiaba.mt.gov.br/api/publico/spl/sessoes/tipos" \
+            "https://legislativo.camaracuiaba.mt.gov.br/api/publico/parlamentar/?pag=1&qtd=2&detalhes=false" \
+            "https://legislativo.camaracuiaba.mt.gov.br/spl/parlamentares.aspx" \
+            "https://legislativo.camaracuiaba.mt.gov.br/api/publico/proposicao/?pag=1&qtd=1&autorID=8214&dataInicio=2025-01-01" ; do
+            echo "=== $u"
+            curl -s -m 300 -A "prestacontacba/1.0 (+https://github.com/kauenogueira87/prestacontacba)" -o resp.txt -w "HTTP %{http_code} em %{time_total}s, %{size_download} bytes\n" "$u"
+            head -c 300 resp.txt; echo
+          done
