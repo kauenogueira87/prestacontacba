@@ -1,0 +1,109 @@
+name: Robô da Câmara
+
+# Todo dia às 03:23 no horário de Cuiabá (07:23 UTC). Também pode ser rodado à mão em Actions > Robô da Câmara > Run workflow.
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  push:
+    branches: [main]
+    paths: ['robo/**', '.github/workflows/robo.yml']
+  workflow_dispatch:
+    inputs:
+      completa:
+        description: 'Refazer a coleta inteira (ignora a última coleta salva)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: robo-camara
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    name: Coletar, validar e gerar
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+
+      - name: Baixar a última coleta boa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p estado_bom
+          if gh release download estado -p estado.tar.gz -R "$GITHUB_REPOSITORY"; then
+            tar xzf estado.tar.gz -C estado_bom && echo "Coleta anterior encontrada"
+          else
+            echo "Primeira execução: sem coleta anterior, a coleta será completa"
+          fi
+
+      - name: Coletar na Câmara
+        run: python robo/coletar.py --anterior estado_bom --saida estado_novo ${{ inputs.completa && '--completa' || '' }}
+
+      - name: Validar a coleta (reprova = não publica)
+        run: python robo/validar.py estado_novo estado_bom
+
+      - name: Gerar o site
+        run: python robo/gerar.py estado_novo dist
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: estado-novo
+          path: estado_novo
+          retention-days: 7
+
+      - name: Avisar que não publicou
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="O robô não publicou. O site continua na última versão boa.
+
+          Detalhes da execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -f estado_novo/validacao.md ]; then body="$body
+
+          $(cat estado_novo/validacao.md)"; fi
+          gh issue create -R "$GITHUB_REPOSITORY" -t "Robô não publicou em $(TZ=America/Cuiaba date +%d/%m/%Y)" -b "$body" || true
+
+  publicar:
+    name: Publicar no GitHub Pages
+    needs: coletar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  salvar:
+    name: Guardar como última coleta boa
+    needs: publicar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-novo
+          path: estado
+      - name: Atualizar o arquivo da última coleta boa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar czf estado.tar.gz -C estado .
+          gh release view estado -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create estado -R "$GITHUB_REPOSITORY" -t "Última coleta boa" -n "Arquivo usado pelo robô para comparar e completar a próxima coleta. Não apagar."
+          gh release upload estado estado.tar.gz --clobber -R "$GITHUB_REPOSITORY"

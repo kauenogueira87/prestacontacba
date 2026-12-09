@@ -1,0 +1,5 @@
+estado_bom/
+estado_novo/
+dist/
+__pycache__/
+*.tar.gz
