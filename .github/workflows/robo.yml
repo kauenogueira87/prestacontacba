@@ -2,10 +2,15 @@ name: Robô da Câmara
 
 # A Câmara não aceita conexão dos servidores do GitHub. Por isso a COLETA roda no computador
 # (robo/rodar_no_pc.ps1, agendado para 03:23) e envia o arquivo para a branch "coleta".
-# Este workflow começa quando a coleta chega: valida, gera o site e publica. Se reprovar, não publica.
+# Este workflow olha a branch "coleta" às 05:17 e às 08:47 (Cuiabá). Se houver coleta nova: valida,
+# gera o site e publica. Se reprovar, não publica. Se não houver nada novo, não faz nada.
 on:
+  schedule:
+    - cron: '17 9 * * *'
+    - cron: '47 12 * * *'
   push:
-    branches: [coleta]
+    branches: [main]
+    paths: ['robo/**', '.github/workflows/robo.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,6 +28,8 @@ jobs:
     name: Validar e gerar
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      novo: ${{ steps.novo.outputs.novo }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,13 +37,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Pegar a coleta enviada pelo computador
-        run: |
-          git fetch --depth 1 origin coleta
-          git show origin/coleta:coleta.tar.gz > coleta.tar.gz
-          mkdir -p estado_novo && tar xzf coleta.tar.gz -C estado_novo
-          ls -la estado_novo
 
       - name: Baixar a última coleta boa (a que está no ar)
         env:
@@ -49,17 +49,35 @@ jobs:
             echo "Primeira publicação: sem coleta anterior para comparar"
           fi
 
+      - name: Ver se o computador mandou coleta nova
+        id: novo
+        run: |
+          git fetch --depth 1 origin coleta
+          sha=$(git rev-parse origin/coleta)
+          antes=$(cat estado_bom/origem.txt 2>/dev/null || true)
+          echo "Coleta na branch: $sha ($(git log -1 --format=%cd origin/coleta)) | Última publicada: ${antes:-nenhuma}"
+          if [ "$sha" = "$antes" ]; then echo "novo=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo para publicar." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          echo "novo=sim" >> "$GITHUB_OUTPUT"
+          git show origin/coleta:coleta.tar.gz > coleta.tar.gz
+          mkdir -p estado_novo && tar xzf coleta.tar.gz -C estado_novo
+          echo "$sha" > estado_novo/origem.txt
+          ls -la estado_novo
+
       - name: Validar a coleta (reprova = não publica)
+        if: steps.novo.outputs.novo == 'sim'
         run: python robo/validar.py estado_novo estado_bom
 
       - name: Gerar o site
+        if: steps.novo.outputs.novo == 'sim'
         run: python robo/gerar.py estado_novo dist
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.novo.outputs.novo == 'sim'
         with:
           path: dist
 
       - uses: actions/upload-artifact@v4
+        if: steps.novo.outputs.novo == 'sim'
         with:
           name: estado-novo
           path: estado_novo
@@ -81,6 +99,7 @@ jobs:
   publicar:
     name: Publicar no GitHub Pages
     needs: validar
+    if: needs.validar.outputs.novo == 'sim'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

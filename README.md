@@ -9,7 +9,7 @@ Não é um site da Câmara. Não dá nota, não compara e não recomenda ningué
 A Câmara não aceita conexão dos servidores do GitHub, só de computadores comuns. Por isso o robô tem duas partes:
 
 - **No computador** (`robo/rodar_no_pc.ps1`, agendado pelo `instalar_robo.ps1` para **todo dia às 03:23**): coleta os dados e envia o arquivo para a branch `coleta`.
-- **No GitHub** (`.github/workflows/robo.yml`): quando a coleta chega, valida, gera o site e publica.
+- **No GitHub** (`.github/workflows/robo.yml`): às 05:17 e às 08:47 olha se chegou coleta nova; se chegou, valida, gera o site e publica.
 
 Os passos:
 
@@ -26,7 +26,7 @@ Os passos:
 4. **Publicação**: envia para o GitHub Pages.
 5. **Guarda** a coleta aprovada na release `estado`, que vira a base de comparação do dia seguinte.
 
-**Se qualquer passo falhar, nada é publicado.** O site continua na última versão boa, a execução fica vermelha em Actions e o robô abre uma issue com o motivo. Se nada for publicado em 30 horas (por exemplo, computador desligado), o **Vigia do robô** (`.github/workflows/vigia.yml`) abre uma issue às 08:17.
+**Se qualquer passo falhar, nada é publicado.** O site continua na última versão boa, a execução fica vermelha em Actions e o robô abre uma issue com o motivo. Se o computador não enviar coleta em 30 horas (por exemplo, desligado), o **Vigia do robô** (`.github/workflows/vigia.yml`) abre uma issue às 09:17.
 
 ## Instalar no computador
 
