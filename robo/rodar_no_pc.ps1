@@ -37,7 +37,7 @@ try {
         Write-Host 'Sem coleta anterior publicada: a coleta será completa (2 a 3 horas).'
     }
 
-    Passo 'Coletar na Câmara' { & $py robo\coletar.py --anterior estado_bom --saida estado_novo }
+    Passo 'Coletar na Câmara' { & $py -u robo\coletar.py --anterior estado_bom --saida estado_novo 2>&1 | ForEach-Object { "$_" } }
 
     Passo 'Empacotar' { tar -czf coleta.tar.gz -C estado_novo . }
 
