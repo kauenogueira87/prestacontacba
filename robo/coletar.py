@@ -3,9 +3,8 @@
 Uso: python robo/coletar.py --anterior estado_bom --saida estado_novo [--completa]
 
 - Vereadores: API pública + lista pública (grupos ATIVO/INATIVO/SUPLENTES) + página de cada um.
-- Propostas desde 01/01/2025 de cada vereador, baixadas mês a mês. Com estado anterior, rebaixa só os
-  meses dos últimos DIAS_RECENTES dias; se a conta não fechar com o total da API, confere mês a mês
-  e rebaixa os meses que divergem.
+- Propostas desde 01/01/2025 de cada vereador, baixadas em janelas mensais. Com estado anterior, rebaixa só
+  as janelas dos últimos DIAS_RECENTES dias; se a conta não fechar com o total da API, rebaixa todas as janelas.
 - Leis por ano de autoria de cada vereador (consulta oficial), com limite de tempo;
   o que não der tempo fica com o valor da última coleta boa.
 Grava saida/propostas.json, saida/meta.json e saida/coleta.json (registro do que aconteceu).
@@ -122,39 +121,34 @@ def baixar_mes(autor, ini, fim):
             return rows
         pag += 1
 
-def mes_de(r):
-    p = (r[4] or "").split("/")
-    return f"{p[2]}-{p[1]}" if len(p) == 3 else ""
-
 def propostas(V, anterior, completa):
+    # Atenção: o filtro de data da API usa uma data diferente do campo "data" que ela devolve
+    # (na janela de março vêm propostas datadas de fevereiro). Por isso nada aqui separa por mês
+    # usando o campo "data": as janelas só servem para baixar em pedaços estáveis.
     by, tot, modo = {}, {}, {}
     recente = (dt.date.today() - dt.timedelta(days=DIAS_RECENTES)).isoformat()
+    def tudo(a):
+        rows = {}
+        for ini, fim in meses(INICIO):
+            rows.update(baixar_mes(a, ini, fim))
+        return rows
     def um(v):
         a = v["autor"]
         rows = {r[0]: r for r in (anterior or {}).get("by", {}).get(a, [])}
-        m = "incremental" if rows and not completa else "completa"
-        janelas = list(meses(recente if m == "incremental" else INICIO))
-        if m == "completa":
-            rows = {}
-        for ini, fim in janelas:
-            mes = ini[:7]
-            novos = baixar_mes(a, ini, fim)
-            rows = {k: r for k, r in rows.items() if mes_de(r) != mes}   # troca o mês inteiro (cobre retiradas)
-            rows.update(novos)
-        t = total_api(a)
-        if len(rows) != t:
-            log(f"autor {a}: {len(rows)} baixadas e a API diz {t}; conferindo mês a mês")
-            m += "+conferida"
-            for ini, fim in meses(INICIO):
-                mes = ini[:7]
-                tm = total_api(a, ini, fim)
-                hm = sum(1 for r in rows.values() if mes_de(r) == mes)
-                if hm != tm:
-                    novos = baixar_mes(a, ini, fim)
-                    rows = {k: r for k, r in rows.items() if mes_de(r) != mes}
-                    rows.update(novos)
+        if rows and not completa:
+            for ini, fim in meses(recente):
+                rows.update(baixar_mes(a, ini, fim))
             t = total_api(a)
-        return a, list(rows.values()), t, m
+            if len(rows) == t:
+                return a, list(rows.values()), t, "incremental"
+            log(f"autor {a}: {len(rows)} depois do incremental e a API diz {t}; rebaixando todas as janelas")
+        rows = tudo(a)
+        t = total_api(a)
+        if abs(len(rows) - t) > 3:   # alguém registrou propostas durante a coleta: mais uma passada nas janelas recentes
+            for ini, fim in meses(recente):
+                rows.update(baixar_mes(a, ini, fim))
+            t = total_api(a)
+        return a, list(rows.values()), t, "completa"
     with cf.ThreadPoolExecutor(3) as ex:
         futs = {ex.submit(um, v): v for v in V}
         for f in cf.as_completed(futs):
