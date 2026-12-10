@@ -1,18 +1,12 @@
 name: Robô da Câmara
 
-# Todo dia às 03:23 no horário de Cuiabá (07:23 UTC). Também pode ser rodado à mão em Actions > Robô da Câmara > Run workflow.
+# A Câmara não aceita conexão dos servidores do GitHub. Por isso a COLETA roda no computador
+# (robo/rodar_no_pc.ps1, agendado para 03:23) e envia o arquivo para a branch "coleta".
+# Este workflow começa quando a coleta chega: valida, gera o site e publica. Se reprovar, não publica.
 on:
-  schedule:
-    - cron: '23 7 * * *'
   push:
-    branches: [main]
-    paths: ['robo/**', '.github/workflows/robo.yml']
+    branches: [coleta]
   workflow_dispatch:
-    inputs:
-      completa:
-        description: 'Refazer a coleta inteira (ignora a última coleta salva)'
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -25,18 +19,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  coletar:
-    name: Coletar, validar e gerar
+  validar:
+    name: Validar e gerar
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests beautifulsoup4
 
-      - name: Baixar a última coleta boa
+      - name: Pegar a coleta enviada pelo computador
+        run: |
+          git fetch --depth 1 origin coleta
+          git show origin/coleta:coleta.tar.gz > coleta.tar.gz
+          mkdir -p estado_novo && tar xzf coleta.tar.gz -C estado_novo
+          ls -la estado_novo
+
+      - name: Baixar a última coleta boa (a que está no ar)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -44,11 +46,8 @@ jobs:
           if gh release download estado -p estado.tar.gz -R "$GITHUB_REPOSITORY"; then
             tar xzf estado.tar.gz -C estado_bom && echo "Coleta anterior encontrada"
           else
-            echo "Primeira execução: sem coleta anterior, a coleta será completa"
+            echo "Primeira publicação: sem coleta anterior para comparar"
           fi
-
-      - name: Coletar na Câmara
-        run: python robo/coletar.py --anterior estado_bom --saida estado_novo ${{ inputs.completa && '--completa' || '' }}
 
       - name: Validar a coleta (reprova = não publica)
         run: python robo/validar.py estado_novo estado_bom
@@ -81,7 +80,7 @@ jobs:
 
   publicar:
     name: Publicar no GitHub Pages
-    needs: coletar
+    needs: validar
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -105,5 +104,5 @@ jobs:
         run: |
           tar czf estado.tar.gz -C estado .
           gh release view estado -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create estado -R "$GITHUB_REPOSITORY" -t "Última coleta boa" -n "Arquivo usado pelo robô para comparar e completar a próxima coleta. Não apagar."
+            gh release create estado -R "$GITHUB_REPOSITORY" --target main -t "Última coleta boa" -n "Arquivo usado pelo robô para comparar e completar a próxima coleta. Não apagar."
           gh release upload estado estado.tar.gz --clobber -R "$GITHUB_REPOSITORY"

@@ -1,0 +1,26 @@
+name: Vigia do robô
+
+# Todo dia às 08:17 de Cuiabá: se nada foi publicado nas últimas 30 horas, abre uma issue
+# (o GitHub manda e-mail). Normalmente quer dizer que o computador estava desligado ou sem internet.
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ultimo=$(gh run list -R "$GITHUB_REPOSITORY" -w robo.yml -s success -L 1 --json createdAt -q '.[0].createdAt')
+          echo "Última publicação: ${ultimo:-nunca}"
+          if [ -n "$ultimo" ] && [ $(( $(date +%s) - $(date -d "$ultimo" +%s) )) -lt 108000 ]; then exit 0; fi
+          titulo="Robô sem publicar há mais de 30 horas"
+          if gh issue list -R "$GITHUB_REPOSITORY" -s open --search "$titulo in:title" --json number -q '.[0].number' | grep -q .; then exit 0; fi
+          gh issue create -R "$GITHUB_REPOSITORY" -t "$titulo" -b "Última publicação: ${ultimo:-nunca}. O computador que faz a coleta estava ligado e com internet às 03:23? Veja o arquivo de log na pasta logs do robô."
