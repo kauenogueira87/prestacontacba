@@ -559,7 +559,7 @@ function home(){
  app.innerHTML=`<div class="wrap">
   <header class="hero">
    <span class="live"><i></i>Ao vivo · dados conferidos ${esc(haQuanto())}</span>
-   <h1 class="marca">PRESTA CONTA <span class="b">CBA</span></h1>
+   <h1 class="marca" title="Presta Conta CBA">PRESTA CONTA <span class="b">CBA</span></h1>
    <p class="lead"><b>Os vereadores de Cuiabá em números oficiais.</b> O que cada um apresentou desde a posse, com o link da fonte em cada número, conferido todo dia na Câmara.</p>
    <div class="money"><div class="k">Já pago em salário aos ${CADEIRAS} vereadores desde a posse</div><div class="v" id="din">${brl(pagoDesdeAPosse())}</div>
     <p>e contando · estimativa: ${CADEIRAS} cadeiras × salário fixado na ${ext(LEI_SALARIO,'Lei nº 7.038/2024')} (R$ 24.754,79 em jan/2025 e ${brl(S_MES)} a partir de fev/2025), mais 13º</p></div>
