@@ -263,7 +263,12 @@ select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 10px;bor
 .badge{border:1px solid var(--line);border-radius:22px;overflow:hidden;margin:16px 0 0;background:#fff}
 .bh{position:relative;padding:22px 18px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .bh::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:6px;border-radius:9px;background:#fff;transform:translateX(-50%);opacity:.9}
-.av{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-stretch:115%;font-weight:900;font-size:22px;color:#fff;background:var(--ink);border:3px solid #fff}
+.av{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-stretch:115%;font-weight:900;font-size:22px;color:#fff;background:var(--ink);border:3px solid #fff}
+img.av{object-fit:cover;background:var(--soft)}
+.mav{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;display:inline-block;background:var(--soft)}
+.mav.ini{display:inline-grid;place-items:center;font-size:10px;font-weight:800;color:#fff;background:var(--ink);text-decoration:none}
+.cards .ft a.quem{display:inline-flex;align-items:center}
+.whoimg{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:10px 0 12px;background:var(--soft)}
 .bh h3{font-size:clamp(23px,6vw,28px)}
 .bh .sub{font-size:13px;color:#33383f;margin-top:3px}
 .bh .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -362,6 +367,9 @@ const ext=(href,txt,cls='')=>`<a class="${cls}" href="${esc(href)}" target="_bla
 const apiURL=a=>`${BASE}/api/publico/proposicao/?pag=1&qtd=1&autorID=${a}&dataInicio=2025-01-01`;
 const tseURL=id=>`https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/2045202024/90670/${id}`;
 const app=document.getElementById('app');
+const FOTO=new Set(IX.fotos||[]);
+const temFoto=v=>v&&FOTO.has(+v.id);
+const miniAv=v=>temFoto(v)?`<img class="mav" src="fotos/${v.id}.jpg" alt="" width="26" height="26" loading="lazy">`:`<span class="mav ini" aria-hidden="true">${esc(iniciais(v.n))}</span>`;
 const tot=v=>{const I=IX.idx[v.autor];return I?(I.total_api??I.baixado):0};
 const gnum=(v,g)=>((IX.idx[v.autor]||{g:{}}).g[g]||[0])[0];
 const iniciais=n=>n.replace(/^(Prof\.?|Dra?\.?|T\.|Sargento)\s+/i,'').split(/\s+/).filter(w=>w.length>1||/\d/.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
@@ -397,7 +405,7 @@ function cardHTML(x,{quem=true,grupo=''}={}){
  return `<li><p class="em">${esc(x.em)}</p>
   <div class="mt">${etiqueta?`<span class="pill" ${cor}>${esc(etiqueta)}</span>`:''}<span>${esc(dcurta(x.data))}</span><span>·</span><span>${esc(SIGLA[x.tipo]||'')} ${esc(x.num)}/${esc(x.ano)}</span><span>·</span><span>${esc(SIT[x.sit])}</span></div>
   ${x.m!=null&&IX.M[x.m]?`<div class="why">Por que está neste grupo: ${esc(IX.M[x.m])}</div>`:''}
-  <div class="ft">${quem&&V[x.vi]?`<a href="#${esc(V[x.vi].s)}" data-cracha="${x.vi}">${esc(V[x.vi].n)}</a>`:'<span></span>'}${x.arq?ext(encodeURI(DOCS+x.arq),'Abrir na Câmara ↗'):''}</div></li>`;
+  <div class="ft">${quem&&V[x.vi]?`<a class="quem" href="#${esc(V[x.vi].s)}" data-cracha="${x.vi}">${miniAv(V[x.vi])}${esc(V[x.vi].n)}</a>`:'<span></span>'}${x.arq?ext(encodeURI(DOCS+x.arq),'Abrir na Câmara ↗'):''}</div></li>`;
 }
 const deCidade=r=>({vi:r[0],data:r[1],tipo:r[2],num:r[3],ano:r[4],sit:r[5],em:r[6],arq:r[7],p:r[8]});
 const deVereador=vi=>r=>({vi,data:r[0],tipo:r[1],num:r[2],ano:r[3],sit:r[4],em:r[5],arq:r[6],m:r[7],p:r[8]||''});
@@ -476,7 +484,7 @@ function rankHTML(itens,cor){
 }
 
 function cidadeHTML(){
- const quem=ATIVOS.map(v=>({v,n:tot(v)})).sort((a,b)=>b.n-a.n).slice(0,5).map(({v,n})=>({n,h:`<a href="#${esc(v.s)}" data-cracha="${v.i}">${esc(v.n)} <span class="p">· ${esc(v.partido)}</span></a>`}));
+ const quem=ATIVOS.map(v=>({v,n:tot(v)})).sort((a,b)=>b.n-a.n).slice(0,5).map(({v,n})=>({n,h:`<a href="#${esc(v.s)}" data-cracha="${v.i}">${miniAv(v)}${esc(v.n)} <span class="p">· ${esc(v.partido)}</span></a>`}));
  const ped=Object.entries(IX.ped).filter(([k])=>k&&k!=='outro').sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>({n,h:`<button type="button" data-ped="${esc(k)}">${esc(PED[k])}</button>`}));
  const bai=IX.topb.slice(0,5).map(b=>({n:b[2],h:`<button type="button" data-bairro="${esc(b[1])}">${esc(b[0])}</button>`}));
  return `<div class="card" id="cidade">
@@ -504,7 +512,7 @@ async function abrirLugar(x){
   const it=(await shard(si)).filter(r=>isB?r[10]===norm:(r[9]===norm&&r[10]===ba));
   const porV={};for(const r of it)porV[r[0]]=(porV[r[0]]||0)+1;
   const reps=(await repetidos()).R.filter(r=>isB?r[4]===norm:(r[2]===norm&&r[4]===ba)).slice(0,6);
-  const quem=Object.entries(porV).sort((a,b)=>b[1]-a[1]).map(([vi,n])=>({n,h:V[vi]?`<a href="#${esc(V[vi].s)}" data-cracha="${vi}">${esc(V[vi].n)} <span class="p">· ${esc(V[vi].partido)}</span></a>`:''}));
+  const quem=Object.entries(porV).sort((a,b)=>b[1]-a[1]).map(([vi,n])=>({n,h:V[vi]?`<a href="#${esc(V[vi].s)}" data-cracha="${vi}">${miniAv(V[vi])}${esc(V[vi].n)} <span class="p">· ${esc(V[vi].partido)}</span></a>`:''}));
   const tipos={};for(const r of it){const k=r[8]||'_';tipos[k]=(tipos[k]||0)+1}
   out.innerHTML=`<div class="card"><button class="back2" type="button" id="volta">‹ Voltar para a cidade inteira</button>
    <p class="eb" style="margin-top:6px">${isB?'Bairro':'Rua'+(ba?' · bairro '+esc(LUG.nb[ba]||ba):'')}</p><h3 style="font-size:clamp(26px,7vw,36px)">${esc(titulo)}</h3>
@@ -538,7 +546,7 @@ function crachaHTML(v){
  const situ=v.g==='ATIVO'?'':v.g==='INATIVO'?'Saiu do cargo':v.g==='SUPLENTES'?'Suplente':'Ativo no cadastro, fora da lista pública';
  const elei=t?(t[2].startsWith('Eleito')?{b:'Eleito em 2024',s:t[2]==='Eleito por QP'?'pelo quociente partidário · TSE':'pela média · TSE'}:{b:'Suplente em 2024',s:'assumiu a vaga depois · TSE'}):null;
  return `<article class="badge" id="v-${esc(v.s)}" data-vi="${v.i}">
-  <div class="bh" style="background:${tint}"><div class="av" aria-hidden="true">${esc(iniciais(v.n))}</div><div><h3>${esc(v.n)}</h3>${t?`<div class="sub">Nome na urna: ${esc(titleCase(t[1]))}</div>`:''}
+  <div class="bh" style="background:${tint}">${temFoto(v)?`<img class="av" src="fotos/${v.id}.jpg" alt="Foto de ${esc(v.n)}" width="78" height="78" loading="lazy">`:`<div class="av" aria-hidden="true">${esc(iniciais(v.n))}</div>`}<div><h3>${esc(v.n)}</h3>${t?`<div class="sub">Nome na urna: ${esc(titleCase(t[1]))}</div>`:''}
    <div class="tags"><span class="tg">${esc(v.partido)}</span>${MESA[v.id]?`<span class="tg l">${esc(MESA[v.id])}</span>`:''}${situ?`<span class="tg l">${esc(situ)}</span>`:''}</div></div></div>
   <div class="bb">
    <div class="pres"><div class="ring" aria-hidden="true">?</div><p><b>Presença nas sessões:</b> a Câmara não publica por vereador.<br>${ext(BASE+'/sessoes.aspx','Ver as sessões na Câmara ↗')}</p></div>
@@ -615,6 +623,7 @@ function home(){
     <details><summary>Salário</summary><p>O valor por vereador está na ${ext(LEI_SALARIO,'Lei nº 7.038, de 17 de janeiro de 2024')}: R$ 24.754,79 em janeiro de 2025 e ${brl(S_MES)} a partir de fevereiro de 2025, com 13º salário. O contador do topo é uma <b>estimativa</b>: multiplica esse valor por ${CADEIRAS} cadeiras, mês a mês, desde 1º de janeiro de 2025. Ele não desconta faltas (a lei prevê desconto de 1/8 por sessão ordinária perdida), não inclui verba indenizatória e não acompanha reajustes posteriores ligados ao salário dos deputados estaduais.</p></details>
     <details><summary>Eleição de 2024</summary><p>O resultado de cada um (eleito pelo quociente partidário, eleito pela média ou suplente) vem do ${ext('https://divulgacandcontas.tse.jus.br/divulga/#/municipios/2024/2045202024/90670/candidatos','DivulgaCandContas, do TSE')}. O número de votos de cada candidato não está nessa consulta, então não aparece aqui.</p></details>
     <details><summary>Presença e votos</summary><p>A Câmara não publica a presença nem o voto de cada vereador em formato aberto. No sistema de sessões existem só 5 fichas de presença (maio e junho de 2026), e a “Ficha de Votação” tem 0 arquivos. Quando a Câmara publicar, o site passa a mostrar.</p></details>
+    <details><summary>Fotos</summary><p>As fotos dos vereadores foram reunidas pelo responsável por este site. Quem não tiver foto aparece com as iniciais do nome.</p></details>
     <details><summary>Partidos</summary><p>O partido vem do cadastro da Câmara e pode estar desatualizado: a ata da sessão de 28/05/2026, por exemplo, traz siglas diferentes para alguns vereadores.</p></details>
     <details><summary>Achou um erro?</summary><p>${ext(REPO+'/issues/new','Avise no GitHub')}, dizendo qual número e onde está. O código e os dados ficam abertos no ${ext(REPO,'repositório')}.</p></details>
    </div>
@@ -736,7 +745,7 @@ function pessoa(v){
  const grs=G.map(g=>{const [n]=I.g[g.k]||[0,0];return `<div class="gr${n?'':' zero'}" data-g="${g.k}"><button class="gh" type="button" aria-expanded="false" ${n?'':'disabled'}><span><span class="t">${esc(g.t)}</span><span class="d">${esc(g.d)}</span></span><span class="n">${esc(fmt(n))}${n?'<small>abrir</small>':''}</span></button><div class="gb" hidden></div></div>`}).join('');
  app.innerHTML=`<div class="wrap">
   <button class="back" type="button" data-back>‹ Todos os vereadores</button>
-  <div class="who"><h2>${esc(v.n)}</h2><p>${esc(v.partido)} · ${esc(situ)}${MESA[v.id]?' · '+esc(MESA[v.id]):''}</p>
+  <div class="who">${temFoto(v)?`<img class="whoimg" src="fotos/${v.id}.jpg" alt="Foto de ${esc(v.n)}" width="96" height="96">`:''}<h2>${esc(v.n)}</h2><p>${esc(v.partido)} · ${esc(situ)}${MESA[v.id]?' · '+esc(MESA[v.id]):''}</p>
    <p class="mut">Mandatos no sistema da Câmara: ${v.legs.slice().sort().map(anos).join(' e ')}</p>
    <p>${ext(BASE+'/spl/parlamentar.aspx?id='+v.id,'Página oficial na Câmara ↗')}</p></div>
   <div class="tot"><span><b style="font-size:20px">Propostas apresentadas desde janeiro de 2025</b><br><span class="note">Todas as propostas com autoria desta pessoa no sistema da Câmara.</span></span><span><b>${ext(apiURL(v.autor),esc(fmt(I.total_api??I.baixado)))}</b><small>ver na API oficial ↗</small></span></div>

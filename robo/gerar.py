@@ -204,10 +204,17 @@ for f in ("lugares.json", "repetidos.json"):
 
 # página inicial: resumo da cidade, eleição de 2024 e o índice geral
 TSE = json.load(open(os.path.join(RAIZ, "tse2024.json"), encoding="utf-8"))
+# fotos dos vereadores (robo/fotos/<id>.jpg), copiadas para o site
+FDIR = os.path.join(RAIZ, "fotos")
+shutil.rmtree(os.path.join(SAIDA, "fotos"), ignore_errors=True)
+FOTOS = []
+if os.path.isdir(FDIR):
+    shutil.copytree(FDIR, os.path.join(SAIDA, "fotos"))
+    FOTOS = sorted(int(f[:-4]) for f in os.listdir(FDIR) if f.endswith(".jpg"))
 TOPB = [[nome(b), b, n, shard_of(None, b)] for b, n in bairros.most_common(12)]
 REPTOP = [x for x in REP if x[0] == "r"][:60]
 INDEX = {"coletado": d.get("coletado"), "M": motivos, "idx": idx, "geral": dict(geral),
-         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")},
+         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS,
          "motivos": [[g, m, n] for (g, m), n in sorted(por_motivo.items(), key=lambda x: (ORDEM.index(x[0][0]), -x[1]))]}
 html = open(os.path.join(RAIZ, "template.html"), encoding="utf-8").read()
 html = html.replace("__META__", json.dumps(META, ensure_ascii=False, separators=(",", ":")))
