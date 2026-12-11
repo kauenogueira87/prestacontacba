@@ -3,8 +3,13 @@
 # arquivo para a branch "coleta". No GitHub, o workflow valida, gera e publica o site.
 # Agendado pelo instalar_robo.ps1 para todo dia às 03:23.
 
+param([switch]$Interativo)
+# -Interativo: usado pelo instalador; permite o GitHub abrir a janela de login.
+# Sem ele (tarefa agendada), o envio nunca fica esperando login: falha na hora e avisa no registro.
+
 $ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
+if (-not $Interativo) { $env:GCM_INTERACTIVE = 'never'; $env:GIT_TERMINAL_PROMPT = '0' }
 Set-Location $repo
 $env:PYTHONIOENCODING = 'utf-8'
 New-Item -ItemType Directory -Force -Path (Join-Path $repo 'logs') | Out-Null
@@ -37,7 +42,9 @@ try {
         Write-Host 'Sem coleta anterior publicada: a coleta será completa (2 a 3 horas).'
     }
 
-    Passo 'Coletar na Câmara' { & $py -u robo\coletar.py --anterior estado_bom --saida estado_novo 2>&1 | ForEach-Object { "$_" } }
+    $logPy = $log -replace '\.log$', '-coleta.log'
+    Write-Host ('   detalhes da coleta em ' + $logPy)
+    Passo 'Coletar na Câmara' { & $py -u robo\coletar.py --anterior estado_bom --saida estado_novo 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $logPy -Append | Out-Null }
 
     Passo 'Empacotar' { tar -czf coleta.tar.gz -C estado_novo . }
 
@@ -50,6 +57,7 @@ try {
         Passo 'Preparar envio' { git init -q -b coleta }
         Passo 'Registrar envio' { git add coleta.tar.gz; git -c user.name='Robo PrestaConta' -c user.email='robo@prestacontacba.local' commit -q -m ('Coleta de ' + (Get-Date -Format 'dd/MM/yyyy HH:mm')) }
         Passo 'Enviar ao GitHub' { git push -f https://github.com/kauenogueira87/prestacontacba.git coleta }
+        if ($LASTEXITCODE -ne 0) { Write-Host 'Se o erro fala de login ou autenticação: rode o instalar_robo.ps1 de novo e faça o login do GitHub quando ele pedir.' }
     } finally {
         Pop-Location
         Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
