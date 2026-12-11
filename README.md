@@ -8,7 +8,7 @@ Não é um site da Câmara. Não dá nota, não compara e não recomenda ningué
 
 A Câmara não aceita conexão dos servidores do GitHub, só de computadores comuns. Por isso o robô tem duas partes:
 
-- **No computador** (`robo/rodar_no_pc.ps1`, agendado pelo `instalar_robo.ps1`): **na primeira vez do dia que você entra no Windows** (ou desbloqueia a tela), coleta os dados, envia o arquivo para a branch `coleta` e avisa o GitHub.
+- **No computador** (`robo/rodar_no_pc.ps1`, agendado pelo `instalar_robo.ps1`): **na primeira vez do dia que você entra no Windows** (ou desbloqueia a tela), coleta os dados e envia o arquivo para a branch `coleta`, junto com o aviso (`aviso.yml`) que faz o GitHub publicar na hora.
 - **No GitHub** (`.github/workflows/robo.yml`): assim que o computador avisa (e, de reserva, a cada 4 horas), valida a coleta nova, gera o site e publica.
 
 Os passos:

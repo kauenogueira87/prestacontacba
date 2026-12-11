@@ -58,10 +58,13 @@ try {
     $tmp = Join-Path $env:TEMP ('prestaconta-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Force -Path $tmp | Out-Null
     Copy-Item coleta.tar.gz $tmp
+    # leva junto o aviso: quando a coleta chega, o GitHub dispara a publicação na hora
+    New-Item -ItemType Directory -Force -Path (Join-Path $tmp '.github\workflows') | Out-Null
+    Copy-Item (Join-Path $repo '.github\workflows\aviso.yml') (Join-Path $tmp '.github\workflows\aviso.yml')
     Push-Location $tmp
     try {
         Passo 'Preparar envio' { git init -q -b coleta }
-        Passo 'Registrar envio' { git add coleta.tar.gz; git -c user.name='Robo PrestaConta' -c user.email='robo@prestacontacba.local' commit -q -m ('Coleta de ' + (Get-Date -Format 'dd/MM/yyyy HH:mm')) }
+        Passo 'Registrar envio' { git add coleta.tar.gz .github; git -c user.name='Robo PrestaConta' -c user.email='robo@prestacontacba.local' commit -q -m ('Coleta de ' + (Get-Date -Format 'dd/MM/yyyy HH:mm')) }
         Passo 'Enviar ao GitHub' { git push -f https://github.com/kauenogueira87/prestacontacba.git coleta }
         if ($LASTEXITCODE -ne 0) { Write-Host 'Se o erro fala de login ou autenticação: rode o instalar_robo.ps1 de novo e faça o login do GitHub quando ele pedir.' }
     } finally {
@@ -69,12 +72,6 @@ try {
         Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
     }
     Set-Content -Path $marca -Value $hoje -Encoding ASCII
-    # avisa o GitHub que chegou coleta nova (ele valida e publica na hora)
-    Write-Host ''
-    Write-Host '== Avisar o GitHub'
-    git tag -f coleta-pronta HEAD | Out-Null
-    git push -f https://github.com/kauenogueira87/prestacontacba.git refs/tags/coleta-pronta
-    if ($LASTEXITCODE -ne 0) { Write-Host 'Não consegui avisar; o GitHub vai pegar a coleta na próxima checagem (a cada 4 horas).' }
     $ok = $true
     Write-Host ''
     Write-Host 'Coleta enviada. O GitHub agora valida e, se estiver tudo certo, publica o site.'

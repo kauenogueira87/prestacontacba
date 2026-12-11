@@ -1,10 +1,10 @@
 name: Aviso de coleta nova
 
-# O computador empurra a tag "coleta-pronta" quando termina de enviar a coleta.
-# Este workflow só dispara o "Robô da Câmara" na branch main, que valida e publica.
+# Este arquivo vai junto com cada coleta que o computador envia para a branch "coleta".
+# Quando a coleta chega, ele só dispara o "Robô da Câmara" na branch main, que valida e publica.
 on:
   push:
-    tags: ['coleta-pronta']
+    branches: [coleta]
 
 permissions:
   actions: write
