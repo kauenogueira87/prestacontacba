@@ -44,7 +44,7 @@ try {
 
     $logPy = $log -replace '\.log$', '-coleta.log'
     Write-Host ('   detalhes da coleta em ' + $logPy)
-    Passo 'Coletar na Câmara' { & $py -u robo\coletar.py --anterior estado_bom --saida estado_novo 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $logPy -Append | Out-Null }
+    Passo 'Coletar na Câmara' { & $py -u robo\coletar.py --anterior estado_bom --saida estado_novo 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $logPy | Out-Null }
 
     Passo 'Empacotar' { tar -czf coleta.tar.gz -C estado_novo . }
 
