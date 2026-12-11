@@ -1,7 +1,8 @@
 name: Robô da Câmara
 
 # A Câmara não aceita conexão dos servidores do GitHub. Por isso a COLETA roda no computador
-# (robo/rodar_no_pc.ps1, agendado para 03:23) e envia o arquivo para a branch "coleta".
+# (robo/rodar_no_pc.ps1, na primeira vez do dia que o computador é usado) e envia o arquivo para a branch "coleta".
+# Quando só o código do site muda (push na main), o site é gerado de novo com a última coleta boa, sem coletar.
 # Começa quando o computador avisa (workflow aviso.yml) e, de reserva, a cada 4 horas. Se houver coleta
 # nova na branch "coleta": valida, gera o site e publica. Se reprovar, não publica. Se não houver nada novo, não faz nada.
 on:
@@ -55,7 +56,13 @@ jobs:
           sha=$(git rev-parse origin/coleta)
           antes=$(cat estado_bom/origem.txt 2>/dev/null || true)
           echo "Coleta na branch: $sha ($(git log -1 --format=%cd origin/coleta)) | Última publicada: ${antes:-nenhuma}"
-          if [ "$sha" = "$antes" ]; then echo "novo=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo para publicar." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if [ "$sha" = "$antes" ]; then
+            if [ "${{ github.event_name }}" = "push" ] && [ -f estado_bom/propostas.json ]; then
+              echo "novo=codigo" >> "$GITHUB_OUTPUT"; cp -r estado_bom estado_novo
+              echo "Código do site mudou: gerando de novo com a última coleta boa." >> "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+            echo "novo=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo para publicar." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
           echo "novo=sim" >> "$GITHUB_OUTPUT"
           git show origin/coleta:coleta.tar.gz > coleta.tar.gz
           mkdir -p estado_novo && tar xzf coleta.tar.gz -C estado_novo
@@ -67,11 +74,11 @@ jobs:
         run: python robo/validar.py estado_novo estado_bom
 
       - name: Gerar o site
-        if: steps.novo.outputs.novo == 'sim'
+        if: steps.novo.outputs.novo != 'nao'
         run: python robo/gerar.py estado_novo dist
 
       - uses: actions/upload-pages-artifact@v3
-        if: steps.novo.outputs.novo == 'sim'
+        if: steps.novo.outputs.novo != 'nao'
         with:
           path: dist
 
@@ -98,7 +105,7 @@ jobs:
   publicar:
     name: Publicar no GitHub Pages
     needs: validar
-    if: needs.validar.outputs.novo == 'sim'
+    if: needs.validar.outputs.novo != 'nao'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -109,7 +116,8 @@ jobs:
 
   salvar:
     name: Guardar como última coleta boa
-    needs: publicar
+    needs: [validar, publicar]
+    if: needs.validar.outputs.novo == 'sim'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

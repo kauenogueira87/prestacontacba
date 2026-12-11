@@ -71,7 +71,7 @@ def achar_rua(tb):
 
 # ---------- bairro ----------
 BAIRRO_RE = re.compile(r"\b(?:bairros?|comunidade)\s*:?\s*(?!de |do |da |dos |das )([a-z0-9][a-z0-9 .\-/]*?)\s*"
-    r"(?=,|;|\.(?!\w)|\s-\s|\s–\s|–|\(|:|\b(na|no|nas|nos|em|nesta|neste|cuiaba|proxim|para|localiz|com|que|onde|esquina|entre|ao lado|em frente|regiao|municipio|a ser|anualmente|comemorad|celebrad|realizad)\b|\bmt\b|$)")
+    r"(?=,|;|\.(?!\w)|\s-\s|\s–\s|–|\(|:|\b(na|no|nas|nos|em|nesta|neste|(?<!parque )(?<!jardim )(?<!nova )(?<!vila )cuiaba|proxim|para|localiz|com|que|onde|esquina|entre|ao lado|em frente|regiao|municipio|a ser|anualmente|comemorad|celebrad|realizad)\b|\bmt\b|$)")
 CPA_RE = re.compile(r"\b(cpa\s*(?:[ivx]+|\d)(?:\s*setor\s*(?:[ivx]+|\d))?)\b")
 
 def bairro_norm(s):

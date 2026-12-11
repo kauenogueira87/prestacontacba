@@ -6,6 +6,7 @@ import json, os, re, shutil, sys
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from classificar import classificar, GRUPOS
+from enderecos import analisar, tipo_pedido, base
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 ESTADO, SAIDA = sys.argv[1], sys.argv[2]
@@ -35,6 +36,15 @@ out_dir = os.path.join(SAIDA, "data")
 shutil.rmtree(out_dir, ignore_errors=True)
 idx, geral, por_motivo = {}, Counter(), Counter()
 tipos_vistos = Counter()
+PED_CACHE = {}
+def pedido(r):
+    """Tipo de pedido de uma indicação (vazio para os outros tipos)."""
+    if r[1] != 116: return ""
+    if r[0] not in PED_CACHE: PED_CACHE[r[0]] = tipo_pedido(base(r[5]))
+    return PED_CACHE[r[0]]
+VIDX0 = {v["autor"]: i for i, v in enumerate(META["V"])}
+cidade = defaultdict(list)   # grupo -> linhas da cidade inteira
+ped_cidade = Counter()
 for v in META["V"]:
     a = v["autor"]
     rows = d["by"].get(a, [])
@@ -47,27 +57,48 @@ for v in META["V"]:
         por_motivo[(g, m)] += 1
         grupos[g].append(r)
         r.append(motivo_id(m))
-    info = {"total_api": d["tot"].get(a), "baixado": len(rows), "g": {}}
+    ped_v = Counter(pedido(r) for r in rows if r[1] == 116)
+    ped_cidade.update(ped_v)
+    info = {"total_api": d["tot"].get(a), "baixado": len(rows), "g": {}, "p": dict(ped_v)}
     for g in ORDEM:
         lst = sorted(grupos.get(g, []), key=dkey, reverse=True)
         geral[g] += len(lst)
+        cidade[g].extend((VIDX0[a], r) for r in lst)
         n_chunks = (len(lst) + CHUNK - 1) // CHUNK
         info["g"][g] = [len(lst), n_chunks]
         for k in range(n_chunks):
             part = lst[k*CHUNK:(k+1)*CHUNK]
-            comp = [[r[4], r[1], r[2], r[3], SIT.get(r[6], 2), ementa(r[5]), r[7], r[9]] for r in part]
+            comp = [[r[4], r[1], r[2], r[3], SIT.get(r[6], 2), ementa(r[5]), r[7], r[9], pedido(r)] for r in part]
             p = os.path.join(out_dir, a)
             os.makedirs(p, exist_ok=True)
             with open(os.path.join(p, f"{g}-{k}.json"), "w", encoding="utf-8") as f:
                 json.dump(comp, f, ensure_ascii=False, separators=(",", ":"))
     idx[a] = info
 
-INDEX = {"coletado": d.get("coletado"), "M": motivos, "idx": idx, "geral": dict(geral),
-         "motivos": [[g, m, n] for (g, m), n in sorted(por_motivo.items(), key=lambda x: (ORDEM.index(x[0][0]), -x[1]))]}
-html = open(os.path.join(RAIZ, "template.html"), encoding="utf-8").read()
-html = html.replace("__META__", json.dumps(META, ensure_ascii=False, separators=(",", ":")))
-html = html.replace("__INDEX__", json.dumps(INDEX, ensure_ascii=False, separators=(",", ":")))
-open(os.path.join(SAIDA, "index.html"), "w", encoding="utf-8").write(html)
+# cidade inteira, por grupo (para o "Ver todas" da página inicial)
+cid_info = {}
+for g in ORDEM:
+    lst = sorted(cidade[g], key=lambda x: dkey(x[1]), reverse=True)
+    n_chunks = (len(lst) + CHUNK - 1) // CHUNK
+    cid_info[g] = [len(lst), n_chunks, dict(Counter(pedido(r) for _, r in lst if r[1] == 116))]
+    p = os.path.join(out_dir, "_cidade"); os.makedirs(p, exist_ok=True)
+    for k in range(n_chunks):
+        comp = [[vi, r[4], r[1], r[2], r[3], SIT.get(r[6], 2), ementa(r[5]), r[7], pedido(r)] for vi, r in lst[k*CHUNK:(k+1)*CHUNK]]
+        with open(os.path.join(p, f"{g}-{k}.json"), "w", encoding="utf-8") as f:
+            json.dump(comp, f, ensure_ascii=False, separators=(",", ":"))
+    if g == "bairro":   # também separado por tipo de pedido, para os filtros
+        por_p = defaultdict(list)
+        for vi, r in lst: por_p[pedido(r)].append((vi, r))
+        cid_info[g].append({})
+        for pk, pl in por_p.items():
+            nk = (len(pl) + CHUNK - 1) // CHUNK
+            cid_info[g][3][pk] = nk
+            for k in range(nk):
+                comp = [[vi, r[4], r[1], r[2], r[3], SIT.get(r[6], 2), ementa(r[5]), r[7], pk] for vi, r in pl[k*CHUNK:(k+1)*CHUNK]]
+                with open(os.path.join(p, f"{g}-{pk}-{k}.json"), "w", encoding="utf-8") as f:
+                    json.dump(comp, f, ensure_ascii=False, separators=(",", ":"))
+todas = sorted(((vi, r) for g in ORDEM for vi, r in cidade[g]), key=lambda x: dkey(x[1]), reverse=True)
+RECENTES = [[vi, r[4], r[1], r[2], r[3], SIT.get(r[6], 2), ementa(r[5]), r[7], pedido(r)] for vi, r in todas[:40]]
 
 # relatório
 nfiles = sum(len(fs) for _, _, fs in os.walk(out_dir))
@@ -81,7 +112,7 @@ print("diferenças total API x baixado:", falt)
 print("tipos:", dict(tipos_vistos))
 
 # ======================= busca por lugar e pedidos repetidos =======================
-from enderecos import analisar, generica, NOMES_PEDIDO, sem_acento
+from enderecos import generica, NOMES_PEDIDO, sem_acento
 VIDX = {v["autor"]: i for i, v in enumerate(META["V"])}
 acento = defaultdict(Counter)
 todos = []   # (autor, row, rua, bairro, pedido)
@@ -170,6 +201,19 @@ print("busca: propostas com endereço", len(todos), "| indicações com endereç
 print("repetidos: ruas", sum(1 for x in REP if x[0] == "r"), "bairro inteiro", sum(1 for x in REP if x[0] == "b"))
 for f in ("lugares.json", "repetidos.json"):
     print(f, round(os.path.getsize(os.path.join(SAIDA, f))/1e6, 2), "MB")
+
+# página inicial: resumo da cidade, eleição de 2024 e o índice geral
+TSE = json.load(open(os.path.join(RAIZ, "tse2024.json"), encoding="utf-8"))
+TOPB = [[nome(b), b, n, shard_of(None, b)] for b, n in bairros.most_common(12)]
+REPTOP = [x for x in REP if x[0] == "r"][:60]
+INDEX = {"coletado": d.get("coletado"), "M": motivos, "idx": idx, "geral": dict(geral),
+         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")},
+         "motivos": [[g, m, n] for (g, m), n in sorted(por_motivo.items(), key=lambda x: (ORDEM.index(x[0][0]), -x[1]))]}
+html = open(os.path.join(RAIZ, "template.html"), encoding="utf-8").read()
+html = html.replace("__META__", json.dumps(META, ensure_ascii=False, separators=(",", ":")))
+html = html.replace("__INDEX__", json.dumps(INDEX, ensure_ascii=False, separators=(",", ":")))
+open(os.path.join(SAIDA, "index.html"), "w", encoding="utf-8").write(html)
+
 
 # checagem final do site gerado
 falta = [f for f in ("index.html", "lugares.json", "repetidos.json") if not os.path.exists(os.path.join(SAIDA, f))]
