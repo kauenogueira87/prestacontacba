@@ -35,7 +35,7 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.0
 <style>
 .mini{border-top:8px solid var(--red);padding:14px 0 0}
 .mini a{text-decoration:none;font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:-.01em}
-.mini a span{color:var(--red)}
+.mini a span{color:#16a34a}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;font-weight:700;text-decoration:none;font-size:15px}
 .nav a.on{background:var(--ink);color:#fff}
@@ -173,9 +173,8 @@ select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 10px;bor
 .live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:var(--soft);border-radius:99px;padding:5px 12px}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;animation:pisca 1.6s infinite}
 @keyframes pisca{50%{opacity:.25}}
-.marca{margin:14px 0 0;font-stretch:125%;font-weight:900;line-height:.86;letter-spacing:-.03em;font-size:clamp(52px,15vw,104px)}
-.marca span{display:block}
-.marca .b{color:var(--red)}
+.marca{margin:14px 0 0;font-stretch:125%;font-weight:900;line-height:1;letter-spacing:-.03em;font-size:clamp(22px,7.2vw,56px);white-space:nowrap}
+.marca .b{color:#16a34a}
 .lead{margin:14px 0 0;font-size:19px;max-width:30em}
 .lead b{font-weight:800}
 .money{margin:22px 0 0;background:var(--ink);color:#fff;border-radius:18px;padding:18px 20px 16px}
@@ -560,7 +559,7 @@ function home(){
  app.innerHTML=`<div class="wrap">
   <header class="hero">
    <span class="live"><i></i>Ao vivo · dados conferidos ${esc(haQuanto())}</span>
-   <h1 class="marca"><span>PRESTA</span><span>CONTA</span><span class="b">CBA</span></h1>
+   <h1 class="marca">PRESTA CONTA <span class="b">CBA</span></h1>
    <p class="lead"><b>Os vereadores de Cuiabá em números oficiais.</b> O que cada um apresentou desde a posse, com o link da fonte em cada número, conferido todo dia na Câmara.</p>
    <div class="money"><div class="k">Já pago em salário aos ${CADEIRAS} vereadores desde a posse</div><div class="v" id="din">${brl(pagoDesdeAPosse())}</div>
     <p>e contando · estimativa: ${CADEIRAS} cadeiras × salário fixado na ${ext(LEI_SALARIO,'Lei nº 7.038/2024')} (R$ 24.754,79 em jan/2025 e ${brl(S_MES)} a partir de fev/2025), mais 13º</p></div>
