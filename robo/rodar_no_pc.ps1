@@ -1,7 +1,8 @@
 ﻿# Robô do PrestaConta CBA - parte que roda no computador.
 # Coleta na Câmara (que aceita o computador, mas não os servidores do GitHub) e envia o
 # arquivo para a branch "coleta". No GitHub, o workflow valida, gera e publica o site.
-# Agendado pelo instalar_robo.ps1 para todo dia às 03:23.
+# Agendado pelo instalar_robo.ps1: roda quando o usuário entra no Windows ou desbloqueia a tela,
+# no máximo uma vez por dia com sucesso (se falhar, tenta de novo na próxima entrada).
 
 param([switch]$Interativo)
 # -Interativo: usado pelo instalador; permite o GitHub abrir a janela de login.
@@ -11,6 +12,11 @@ $ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
 if (-not $Interativo) { $env:GCM_INTERACTIVE = 'never'; $env:GIT_TERMINAL_PROMPT = '0' }
 Set-Location $repo
+$marca = Join-Path $repo 'logs\ultimo_envio.txt'
+$hoje = Get-Date -Format 'yyyy-MM-dd'
+if ((-not $Interativo) -and (Test-Path $marca) -and ((Get-Content $marca -ErrorAction SilentlyContinue | Select-Object -First 1) -eq $hoje)) {
+    exit 0   # já enviou hoje
+}
 $env:PYTHONIOENCODING = 'utf-8'
 New-Item -ItemType Directory -Force -Path (Join-Path $repo 'logs') | Out-Null
 $log = Join-Path $repo ('logs\robo-' + (Get-Date -Format 'yyyy-MM-dd_HHmm') + '.log')
@@ -62,6 +68,13 @@ try {
         Pop-Location
         Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
     }
+    Set-Content -Path $marca -Value $hoje -Encoding ASCII
+    # avisa o GitHub que chegou coleta nova (ele valida e publica na hora)
+    Write-Host ''
+    Write-Host '== Avisar o GitHub'
+    git tag -f coleta-pronta HEAD | Out-Null
+    git push -f https://github.com/kauenogueira87/prestacontacba.git refs/tags/coleta-pronta
+    if ($LASTEXITCODE -ne 0) { Write-Host 'Não consegui avisar; o GitHub vai pegar a coleta na próxima checagem (a cada 4 horas).' }
     $ok = $true
     Write-Host ''
     Write-Host 'Coleta enviada. O GitHub agora valida e, se estiver tudo certo, publica o site.'

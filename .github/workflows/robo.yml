@@ -2,12 +2,11 @@ name: Robô da Câmara
 
 # A Câmara não aceita conexão dos servidores do GitHub. Por isso a COLETA roda no computador
 # (robo/rodar_no_pc.ps1, agendado para 03:23) e envia o arquivo para a branch "coleta".
-# Este workflow olha a branch "coleta" às 05:17 e às 08:47 (Cuiabá). Se houver coleta nova: valida,
-# gera o site e publica. Se reprovar, não publica. Se não houver nada novo, não faz nada.
+# Começa quando o computador avisa (workflow aviso.yml) e, de reserva, a cada 4 horas. Se houver coleta
+# nova na branch "coleta": valida, gera o site e publica. Se reprovar, não publica. Se não houver nada novo, não faz nada.
 on:
   schedule:
-    - cron: '17 9 * * *'
-    - cron: '47 12 * * *'
+    - cron: '17 1,5,9,13,17,21 * * *'
   push:
     branches: [main]
     paths: ['robo/**', '.github/workflows/robo.yml']

@@ -8,8 +8,8 @@ Não é um site da Câmara. Não dá nota, não compara e não recomenda ningué
 
 A Câmara não aceita conexão dos servidores do GitHub, só de computadores comuns. Por isso o robô tem duas partes:
 
-- **No computador** (`robo/rodar_no_pc.ps1`, agendado pelo `instalar_robo.ps1` para **todo dia às 03:23**): coleta os dados e envia o arquivo para a branch `coleta`.
-- **No GitHub** (`.github/workflows/robo.yml`): às 05:17 e às 08:47 olha se chegou coleta nova; se chegou, valida, gera o site e publica.
+- **No computador** (`robo/rodar_no_pc.ps1`, agendado pelo `instalar_robo.ps1`): **na primeira vez do dia que você entra no Windows** (ou desbloqueia a tela), coleta os dados, envia o arquivo para a branch `coleta` e avisa o GitHub.
+- **No GitHub** (`.github/workflows/robo.yml`): assim que o computador avisa (e, de reserva, a cada 4 horas), valida a coleta nova, gera o site e publica.
 
 Os passos:
 
@@ -26,7 +26,7 @@ Os passos:
 4. **Publicação**: envia para o GitHub Pages.
 5. **Guarda** a coleta aprovada na release `estado`, que vira a base de comparação do dia seguinte.
 
-**Se qualquer passo falhar, nada é publicado.** O site continua na última versão boa, a execução fica vermelha em Actions e o robô abre uma issue com o motivo. Se o computador não enviar coleta em 30 horas (por exemplo, desligado), o **Vigia do robô** (`.github/workflows/vigia.yml`) abre uma issue às 09:17.
+**Se qualquer passo falhar, nada é publicado.** O site continua na última versão boa, a execução fica vermelha em Actions e o robô abre uma issue com o motivo. Se o computador não enviar coleta em 30 horas (por exemplo, um dia sem ligar), o **Vigia do robô** (`.github/workflows/vigia.yml`) abre uma issue às 09:17.
 
 ## Instalar no computador
 
@@ -34,7 +34,7 @@ Os passos:
 2. Clique com o botão direito nele → **Executar com o PowerShell**.
 3. Ele instala Git e Python se faltarem, baixa o código em `Downloads\prestacontacba`, agenda a tarefa **PrestaContaCBA** e roda uma vez. No primeiro envio, o GitHub pede login no navegador.
 
-O computador precisa estar ligado (pode estar em suspensão) e com internet às 03:23. Os registros de cada execução ficam em `Downloads\prestacontacba\logs`.
+O robô roda uma vez por dia, 3 minutos depois que você entra no Windows, se houver internet. Se falhar, tenta de novo na próxima entrada. Os registros de cada execução ficam em `Downloads\prestacontacba\logs`.
 
 ## Rodar à mão
 

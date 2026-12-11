@@ -4,7 +4,7 @@
 #   1. instala Git e Python, se faltarem (via winget, a loja de programas do Windows);
 #   2. baixa o código em Downloads\prestacontacba;
 #   3. instala as duas bibliotecas que o robô usa;
-#   4. agenda o robô para todo dia às 03:23 (acorda o computador se estiver em suspensão);
+#   4. agenda o robô para rodar quando você entra no Windows ou desbloqueia a tela (uma vez por dia);
 #   5. pede o login do GitHub (uma vez) e confere se dá para enviar;
 #   6. roda o robô uma vez agora.
 
@@ -39,14 +39,20 @@ Write-Host '3/6 Instalando bibliotecas...'
 & $py -m pip install --user --upgrade requests beautifulsoup4
 if ($LASTEXITCODE -ne 0) { Pare 'não consegui instalar as bibliotecas do Python.' }
 
-Write-Host '4/6 Agendando para todo dia às 03:23...'
-$acao = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -ExecutionPolicy Bypass -File "' + $dir + '\robo\rodar_no_pc.ps1"') -WorkingDirectory $dir
-$quando = New-ScheduledTaskTrigger -Daily -At '03:23'
-$cfg = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 5)
-Register-ScheduledTask -TaskName 'PrestaContaCBA' -Action $acao -Trigger $quando -Settings $cfg -Description 'Coleta diária dos dados da Câmara de Cuiabá e envio ao GitHub (prestacontacba).' -Force | Out-Null
+Write-Host '4/6 Agendando: roda ao entrar no Windows ou desbloquear a tela, uma vez por dia...'
+$acao = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $dir + '\robo\rodar_no_pc.ps1"') -WorkingDirectory $dir
+$usuario = $env:USERDOMAIN + '\' + $env:USERNAME
+$aoEntrar = New-ScheduledTaskTrigger -AtLogOn -User $usuario
+$aoEntrar.Delay = 'PT3M'
+$cls = Get-CimClass -Namespace 'Root/Microsoft/Windows/TaskScheduler' -ClassName 'MSFT_TaskSessionStateChangeTrigger'
+$aoDesbloquear = New-CimInstance -CimClass $cls -ClientOnly
+$aoDesbloquear.StateChange = 8
+$aoDesbloquear.UserId = $usuario
+$aoDesbloquear.Delay = 'PT3M'
+$cfg = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 5)
+Register-ScheduledTask -TaskName 'PrestaContaCBA' -Action $acao -Trigger @($aoEntrar, $aoDesbloquear) -Settings $cfg -Description 'Coleta diária dos dados da Câmara de Cuiabá e envio ao GitHub (prestacontacba). Roda uma vez por dia, ao entrar no Windows.' -Force | Out-Null
 if (-not (Get-ScheduledTask -TaskName 'PrestaContaCBA' -ErrorAction SilentlyContinue)) { Pare 'não consegui criar a tarefa agendada.' }
-Write-Host '   Tarefa "PrestaContaCBA" criada no Agendador de Tarefas.'
-Write-Host '   Para o computador acordar sozinho às 03:23, deixe ligado em: Opções de Energia > Alterar configurações avançadas > Suspender > Permitir temporizadores de ativação.' -ForegroundColor Yellow
+Write-Host '   Tarefa "PrestaContaCBA" criada: roda 3 minutos depois que você entra no Windows (uma vez por dia).'
 
 Write-Host '5/6 Login no GitHub (só na primeira vez)...'
 Write-Host '   Se abrir uma janela ou o navegador pedindo login do GitHub, entre com a sua conta e autorize.'
