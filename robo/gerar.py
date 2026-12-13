@@ -204,6 +204,30 @@ for f in ("lugares.json", "repetidos.json"):
 
 # página inicial: resumo da cidade, eleição de 2024 e o índice geral
 TSE = json.load(open(os.path.join(RAIZ, "tse2024.json"), encoding="utf-8"))
+# presença nas sessões ordinárias, pelas atas (robo/presenca.py)
+PRES, PRESINFO = {}, None
+try:
+    PJ = json.load(open(os.path.join(ESTADO, "presenca.json"), encoding="utf-8"))
+    ses = sorted(((sid, x) for sid, x in PJ.get("sessoes", {}).items() if x.get("ok") and x.get("data")), key=lambda kv: kv[1]["data"])
+    lista_s = [[int(sid), x["data"], x.get("num"), x.get("url")] for sid, x in ses]
+    por_v = {}
+    for v in META["V"]:
+        st = []
+        for sid, x in ses:
+            vid = v["id"]
+            st.append("p" if vid in x["pres"] else (x["aus"].get(str(vid)) or "-"))
+        cont = Counter(st)
+        if cont["p"] + cont["j"] + cont["s"] + cont["l"]:
+            PRES[v["id"]] = [cont["p"], cont["j"], cont["s"], cont["l"]]
+            por_v[v["id"]] = "".join(st)
+    nao = sorted(((sid, x) for sid, x in PJ.get("sessoes", {}).items() if not x.get("ok")), key=lambda kv: kv[1].get("data") or "")
+    PRESINFO = {"lidas": len(ses), "total": len(PJ.get("sessoes", {})), "de": ses[0][1]["data"] if ses else None, "ate": ses[-1][1]["data"] if ses else None,
+                "nao": [[int(sid), x.get("data"), x.get("num"), x.get("url"), x.get("motivo")] for sid, x in nao]}
+    with open(os.path.join(SAIDA, "presenca.json"), "w", encoding="utf-8") as f:
+        json.dump({"s": lista_s, "v": por_v}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"presença: {len(ses)} atas lidas de {PRESINFO['total']}; {len(PRES)} vereadores com dados")
+except FileNotFoundError:
+    print("presença: ainda sem atas lidas")
 # fotos dos vereadores (robo/fotos/<id>.jpg), copiadas para o site
 FDIR = os.path.join(RAIZ, "fotos")
 shutil.rmtree(os.path.join(SAIDA, "fotos"), ignore_errors=True)
@@ -214,7 +238,7 @@ if os.path.isdir(FDIR):
 TOPB = [[nome(b), b, n, shard_of(None, b)] for b, n in bairros.most_common(12)]
 REPTOP = [x for x in REP if x[0] == "r"][:60]
 INDEX = {"coletado": d.get("coletado"), "M": motivos, "idx": idx, "geral": dict(geral),
-         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS,
+         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO,
          "motivos": [[g, m, n] for (g, m), n in sorted(por_motivo.items(), key=lambda x: (ORDEM.index(x[0][0]), -x[1]))]}
 html = open(os.path.join(RAIZ, "template.html"), encoding="utf-8").read()
 html = html.replace("__META__", json.dumps(META, ensure_ascii=False, separators=(",", ":")))

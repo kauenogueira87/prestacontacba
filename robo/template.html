@@ -276,8 +276,10 @@ img.av{object-fit:cover;background:var(--soft)}
 .bh .tg.l{background:#fff;color:var(--ink)}
 .bb{padding:14px 18px 16px}
 .pres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
-.ring{width:58px;height:58px;border-radius:50%;border:6px solid var(--soft);display:grid;place-items:center;font-weight:800;color:var(--mut);font-size:18px}
-.pres p{margin:0;font-size:14px;line-height:1.35}
+.ring{width:58px;height:58px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--mut);font-size:18px}
+.pres p{margin:0;font-size:14px;line-height:1.45}
+.ring span{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--ink)}
+.lkb{font:inherit;font-size:14px;font-weight:700;background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;cursor:pointer}
 .pres a{font-size:13px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
 .two>a,.two>div{display:block;background:var(--soft);border-radius:12px;padding:10px 12px;text-decoration:none}
@@ -368,6 +370,19 @@ const apiURL=a=>`${BASE}/api/publico/proposicao/?pag=1&qtd=1&autorID=${a}&dataIn
 const tseURL=id=>`https://divulgacandcontas.tse.jus.br/divulga/#/candidato/2024/2045202024/90670/${id}`;
 const app=document.getElementById('app');
 const FOTO=new Set(IX.fotos||[]);
+const PR=IX.pres||{},PI=IX.presinfo;
+const dataBR=iso=>{if(!iso)return '';const [a,m,d]=iso.split('-');return `${+d} ${MES[+m-1]} ${a}`};
+const ST={p:'Presente',j:'Ausência justificada',s:'Ausente, sem justificativa na ata',l:'Fora do cargo (licença ou afastamento)'};
+const STC={p:'#15803d',j:'#b45309',s:'#e4002b',l:'#64748b'};
+function presHTML(v,compacto){
+ const x=PR[v.id];
+ if(!x)return `<div class="pres"><div class="ring" aria-hidden="true">–</div><p><b>Presença nas sessões:</b> ${PI&&PI.lidas?'sem registro nas atas lidas.':'as atas ainda estão sendo lidas.'}<br>${ext(BASE+'/sessoes.aspx','Ver as atas na Câmara ↗')}</p></div>`;
+ const [p,j,s,l]=x,t=p+j+s,pct=t?Math.round(100*p/t):0;
+ return `<div class="pres"><div class="ring" style="background:conic-gradient(var(--ink) ${pct}%,var(--soft) 0)" aria-hidden="true"><span>${pct}%</span></div>
+  <p><b>${fmt(p)} de ${fmt(t)}</b> sessões ordinárias${PI&&PI.ate?` até ${esc(dataBR(PI.ate))}`:''}<br><span class="mut">${fmt(j)} ${j===1?'ausência justificada':'ausências justificadas'} · ${fmt(s)} sem justificativa na ata${l?` · fora do cargo em ${fmt(l)}`:''}</span><br><button type="button" class="lkb" data-pres="${v.i}">Ver sessão por sessão ›</button></p></div>`;
+}
+const presPct=v=>{const x=PR[v.id];if(!x)return -1;const t=x[0]+x[1]+x[2];return t?x[0]/t:-1};
+const ausencias=v=>{const x=PR[v.id];return x?x[1]+x[2]:-1};
 const temFoto=v=>v&&FOTO.has(+v.id);
 const miniAv=v=>temFoto(v)?`<img class="mav" src="fotos/${v.id}.jpg" alt="" width="26" height="26" loading="lazy">`:`<span class="mav ini" aria-hidden="true">${esc(iniciais(v.n))}</span>`;
 const tot=v=>{const I=IX.idx[v.autor];return I?(I.total_api??I.baixado):0};
@@ -467,6 +482,27 @@ function janelaRepetido(x){
   fontes:{'':{n,chunks:1,url:()=>'lugar/'+si+'.json',keep:r=>r[2]===116&&r[8]===p&&r[10]===ba&&(ru?r[9]===ru:!r[9])}}});
 }
 
+let PJ=null;
+async function janelaPresenca(v){
+ shVolta=document.activeElement;const tk=++shToken;
+ const x=PR[v.id]||[0,0,0,0];
+ document.getElementById('sh-t').textContent='Presença de '+v.n;
+ document.getElementById('sh-s').textContent=`Sessões ordinárias com ata lida${PI&&PI.de?`, de ${dataBR(PI.de)} a ${dataBR(PI.ate)}`:''}`;
+ document.getElementById('sh-ic').style.background='var(--ink)';
+ shC.innerHTML=[['','Todas',x[0]+x[1]+x[2]+x[3]],['a','Ausências',x[1]+x[2]],['p','Presente',x[0]],['j','Justificadas',x[1]],['s','Sem justificativa',x[2]],['l','Fora do cargo',x[3]]].filter(c=>c[0]===''||c[2]).map((c,i)=>`<button type="button" data-k="${c[0]}" aria-pressed="${i===0}">${c[1]}<small>${fmt(c[2])}</small></button>`).join('');
+ shF.innerHTML='';shM.hidden=true;shL.innerHTML='';shSt.textContent='Carregando…';
+ sheet.hidden=false;document.body.classList.add('travado');document.getElementById('sh-x').focus();
+ try{PJ=PJ||await getJSON('presenca.json')}catch(e){shSt.textContent='Não foi possível carregar.';return}
+ if(tk!==shToken)return;
+ const st=PJ.v[v.id]||'';const itens=PJ.s.map((s,i)=>({sid:s[0],data:s[1],num:s[2],url:s[3],st:st[i]||'-'})).filter(i=>i.st!=='-').reverse();
+ const desenhar=k=>{const L=itens.filter(i=>!k||(k==='a'?(i.st==='j'||i.st==='s'):i.st===k));
+  shL.innerHTML=L.map(i=>`<li><p class="em"><span class="dot" style="background:${STC[i.st]}"></span>${esc(ST[i.st])}</p><div class="mt"><span>Sessão ordinária${i.num?' nº '+esc(i.num):''}</span><span>·</span><span>${esc(dataBR(i.data))}</span></div><div class="ft"><span></span>${i.url?ext(i.url,'Abrir a ata ↗'):''}</div></li>`).join('');
+  shSt.textContent=`${fmt(L.length)} ${L.length===1?'sessão':'sessões'}, das mais novas para as mais antigas. A situação é a que está escrita na ata.`};
+ shC.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const c of shC.children)c.setAttribute('aria-pressed',c===b);desenhar(b.dataset.k)};
+ desenhar('');
+}
+document.addEventListener('click',e=>{const pb=e.target.closest('[data-pres]');if(pb&&!e.target.closest('.sheet'))janelaPresenca(V[+pb.dataset.pres])});
+
 /* ---------- página inicial ---------- */
 let LUG=null,REPD=null;
 const lugares=async()=>LUG||(LUG=await getJSON('lugares.json'));
@@ -549,7 +585,7 @@ function crachaHTML(v){
   <div class="bh" style="background:${tint}">${temFoto(v)?`<img class="av" src="fotos/${v.id}.jpg" alt="Foto de ${esc(v.n)}" width="78" height="78" loading="lazy">`:`<div class="av" aria-hidden="true">${esc(iniciais(v.n))}</div>`}<div><h3>${esc(v.n)}</h3>${t?`<div class="sub">Nome na urna: ${esc(titleCase(t[1]))}</div>`:''}
    <div class="tags"><span class="tg">${esc(v.partido)}</span>${MESA[v.id]?`<span class="tg l">${esc(MESA[v.id])}</span>`:''}${situ?`<span class="tg l">${esc(situ)}</span>`:''}</div></div></div>
   <div class="bb">
-   <div class="pres"><div class="ring" aria-hidden="true">?</div><p><b>Presença nas sessões:</b> a Câmara não publica por vereador.<br>${ext(BASE+'/sessoes.aspx','Ver as sessões na Câmara ↗')}</p></div>
+   ${presHTML(v)}
    <div class="two">${ext(LEI_SALARIO,`<b>${brl(S_MES)}</b><span>salário por mês · Lei 7.038/2024 ↗</span>`)}${elei?ext(tseURL(t[0]),`<b>${esc(elei.b)}</b><span>${esc(elei.s)} ↗</span>`):'<div><b>–</b><span>eleição de 2024</span></div>'}</div>
    <h4 class="h3s">O que apresentou desde 2025 · ${ext(apiURL(v.autor),fmt(tot(v)))}</h4>
    <div class="stack" style="margin-top:6px">${G.map(g=>`<i style="width:${(100*gnum(v,g.k)/total).toFixed(2)}%;background:var(--c-${g.k})"></i>`).join('')}</div>
@@ -607,7 +643,7 @@ function home(){
    <p class="sub">Um crachá para cada vereador em exercício. Toque nos números do crachá para ler as propostas.</p>
    <div class="flt2"><div><label for="fn">Buscar por nome</label><input id="fn" type="search" placeholder="Ex.: Maria, Chico" autocomplete="off"></div>
     <div><label for="fp">Partido</label><select id="fp"><option value="">Todos</option>${Object.entries(partidos).sort().map(([p,n])=>`<option value="${esc(p)}">${esc(p)} (${n})</option>`).join('')}</select></div>
-    <div><label for="fo">Ordenar por</label><select id="fo"><option value="nome">Nome (A–Z)</option><option value="total">Mais propostas no total</option><option value="bairro">Mais pedidos para os bairros</option><option value="cobranca">Mais perguntas e cobranças</option><option value="homenagem">Mais homenagens</option><option value="lei">Mais propostas de lei</option></select></div></div>
+    <div><label for="fo">Ordenar por</label><select id="fo"><option value="nome">Nome (A–Z)</option><option value="total">Mais propostas no total</option><option value="bairro">Mais pedidos para os bairros</option><option value="cobranca">Mais perguntas e cobranças</option><option value="homenagem">Mais homenagens</option><option value="lei">Mais propostas de lei</option>${PI&&PI.lidas?'<option value="aus">Mais ausências nas sessões</option><option value="pres">Mais presença nas sessões</option>':''}</select></div></div>
    <p class="cnt" id="fc"></p>
    <div id="crachas"></div>
    <details style="margin-top:22px"><summary style="cursor:pointer;font-weight:800;font-size:18px;min-height:44px">Também apresentaram propostas nesta legislatura (${OUTROS.length})</summary>
@@ -622,7 +658,10 @@ function home(){
     <details><summary>Pedido não é obra feita</summary><p>Uma indicação é um pedido do vereador à Prefeitura. O sistema da Câmara não informa se a Prefeitura atendeu. Por isso este site não diz se o pedido foi feito, nem se a Prefeitura ignorou.</p></details>
     <details><summary>Salário</summary><p>O valor por vereador está na ${ext(LEI_SALARIO,'Lei nº 7.038, de 17 de janeiro de 2024')}: R$ 24.754,79 em janeiro de 2025 e ${brl(S_MES)} a partir de fevereiro de 2025, com 13º salário. O contador do topo é uma <b>estimativa</b>: multiplica esse valor por ${CADEIRAS} cadeiras, mês a mês, desde 1º de janeiro de 2025. Ele não desconta faltas (a lei prevê desconto de 1/8 por sessão ordinária perdida), não inclui verba indenizatória e não acompanha reajustes posteriores ligados ao salário dos deputados estaduais.</p></details>
     <details><summary>Eleição de 2024</summary><p>O resultado de cada um (eleito pelo quociente partidário, eleito pela média ou suplente) vem do ${ext('https://divulgacandcontas.tse.jus.br/divulga/#/municipios/2024/2045202024/90670/candidatos','DivulgaCandContas, do TSE')}. O número de votos de cada candidato não está nessa consulta, então não aparece aqui.</p></details>
-    <details><summary>Presença e votos</summary><p>A Câmara não publica a presença nem o voto de cada vereador em formato aberto. No sistema de sessões existem só 5 fichas de presença (maio e junho de 2026), e a “Ficha de Votação” tem 0 arquivos. Quando a Câmara publicar, o site passa a mostrar.</p></details>
+    <details><summary>Presença nas sessões</summary><p>A Câmara não publica a presença de cada vereador em formato aberto. Por isso a presença vem das <b>atas das sessões ordinárias</b>, publicadas no ${ext(BASE+'/sessoes.aspx','sistema de sessões da Câmara')} como imagem escaneada. O robô lê o começo de cada ata com OCR (leitura automática de texto) e separa a lista de presentes e de ausentes, com o motivo escrito na ata: ausência justificada, férias e missão contam como justificada; licença e afastamento contam como “fora do cargo” e não entram na conta, porque o suplente ocupou a vaga.</p>
+     <p>A ata só entra na conta quando fecha: presentes mais ausentes que ocupavam a vaga precisam somar as 27 cadeiras. ${PI?`Hoje são ${fmt(PI.lidas)} atas lidas de ${fmt(PI.total)} baixadas${PI.nao.length?`; ${fmt(PI.nao.length)} não fecharam a conta e ficaram de fora (${PI.nao.slice(0,6).map(n=>n[3]?ext(n[3],esc(dataBR(n[1]))):esc(dataBR(n[1]))).join(', ')}${PI.nao.length>6?'…':''})`:''}.`:'As primeiras atas ainda estão sendo lidas.'}</p>
+     <p>Limites: a ata registra quem esteve na sessão, não em cada votação; quem chegou atrasado aparece como presente. A ata é publicada só depois de aprovada, uma ou duas semanas após a sessão. “Sem justificativa na ata” quer dizer que a ata não escreveu motivo; a justificativa pode ter sido entregue depois.</p></details>
+    <details><summary>Votos</summary><p>A Câmara não publica o voto de cada vereador. O tipo “Ficha de Votação” existe no sistema de sessões, mas não tem nenhum arquivo, e o painel de votação eletrônica é protegido contra robôs. Quando a Câmara publicar, o site passa a mostrar.</p></details>
     <details><summary>Fotos</summary><p>As fotos dos vereadores foram reunidas pelo responsável por este site. Quem não tiver foto aparece com as iniciais do nome.</p></details>
     <details><summary>Partidos</summary><p>O partido vem do cadastro da Câmara e pode estar desatualizado: a ata da sessão de 28/05/2026, por exemplo, traz siglas diferentes para alguns vereadores.</p></details>
     <details><summary>Achou um erro?</summary><p>${ext(REPO+'/issues/new','Avise no GitHub')}, dizendo qual número e onde está. O código e os dados ficam abertos no ${ext(REPO,'repositório')}.</p></details>
@@ -651,7 +690,7 @@ function home(){
  const fn=document.getElementById('fn'),fp=document.getElementById('fp'),fo=document.getElementById('fo'),box=document.getElementById('crachas'),fc=document.getElementById('fc');
  const desenhar=()=>{const s=slug(fn.value),p=fp.value,o=fo.value;
   let L=ATIVOS.filter(v=>(!s||slug(v.n+' '+v.nome).includes(s))&&(!p||v.partido===p));
-  L.sort(o==='nome'?byName:o==='total'?(a,b)=>tot(b)-tot(a)||byName(a,b):(a,b)=>gnum(b,o)-gnum(a,o)||byName(a,b));
+  L.sort(o==='nome'?byName:o==='total'?(a,b)=>tot(b)-tot(a)||byName(a,b):o==='aus'?(a,b)=>ausencias(b)-ausencias(a)||byName(a,b):o==='pres'?(a,b)=>presPct(b)-presPct(a)||byName(a,b):(a,b)=>gnum(b,o)-gnum(a,o)||byName(a,b));
   fc.textContent=L.length===ATIVOS.length?`Mostrando os ${L.length} vereadores.`:L.length?`Mostrando ${L.length} de ${ATIVOS.length} vereadores.`:'Nenhum vereador com esse filtro.';
   box.innerHTML=L.map(crachaHTML).join('')};
  fn.oninput=desenhar;fp.onchange=desenhar;fo.onchange=desenhar;desenhar();
@@ -755,7 +794,7 @@ function pessoa(v){
   <h2 class="h2x">Leis com autoria desta pessoa</h2>
   <p class="note">Propostas que já viraram lei ou norma, por ano.</p>
   ${leis}
-  <section class="miss" style="margin-top:32px"><h3>Presença nas sessões</h3><p>A Câmara não publica esse dado de cada vereador em formato aberto.</p>${ext(BASE+'/sessoes.aspx','Ver as sessões na Câmara ↗','lk')}</section>
+  <section style="margin-top:32px"><h3 style="font-size:22px;margin-bottom:10px">Presença nas sessões ordinárias</h3>${presHTML(v)}<p class="note" style="margin-top:8px">Pelas atas das sessões, lidas automaticamente. <a href="#">Veja como é feita a conta</a> no fim da página inicial.</p></section>
   <section class="miss"><h3>Como votou</h3><p>A Câmara não publica o voto de cada vereador. As pautas mostram só o resultado geral.</p>${ext(BASE+'/sessoes.aspx','Ver as pautas na Câmara ↗','lk')}</section>
   ${foot()}</div>`;
  for(const el of app.querySelectorAll('.gr')){const g=G.find(x=>x.k===el.dataset.g);const b=el.querySelector('.gh');let init=false;

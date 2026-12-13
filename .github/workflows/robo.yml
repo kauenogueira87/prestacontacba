@@ -73,6 +73,21 @@ jobs:
         if: steps.novo.outputs.novo == 'sim'
         run: python robo/validar.py estado_novo estado_bom
 
+      - name: Ler as atas e montar a presença (se falhar, fica a presença anterior)
+        if: steps.novo.outputs.novo != 'nao'
+        continue-on-error: true
+        run: |
+          if ls estado_novo/atas/*-1.jpg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por >/dev/null
+          fi
+          python robo/presenca.py estado_bom estado_novo | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar só o resultado da presença (sem as imagens)
+        if: steps.novo.outputs.novo != 'nao'
+        run: |
+          rm -rf estado_novo/atas
+          if [ ! -s estado_novo/presenca.json ] && [ -s estado_bom/presenca.json ]; then cp estado_bom/presenca.json estado_novo/; fi
+
       - name: Gerar o site
         if: steps.novo.outputs.novo != 'nao'
         run: python robo/gerar.py estado_novo dist
