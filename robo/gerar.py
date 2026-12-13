@@ -292,6 +292,10 @@ try:
     print(f"presença: {len(ses)} atas lidas de {PRESINFO['total']}; {len(PRES)} vereadores com dados")
 except FileNotFoundError:
     print("presença: ainda sem atas lidas")
+# logomarca e ícone
+for _f in ("logo.webp", "logo-p.webp", "icone.png"):
+    if os.path.exists(os.path.join(RAIZ, _f)):
+        shutil.copy(os.path.join(RAIZ, _f), SAIDA)
 # fotos dos vereadores (robo/fotos/<id>.jpg), copiadas para o site
 FDIR = os.path.join(RAIZ, "fotos")
 shutil.rmtree(os.path.join(SAIDA, "fotos"), ignore_errors=True)

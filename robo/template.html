@@ -6,6 +6,11 @@
 <title>Presta Conta CBA · Vereadores de Cuiabá</title>
 <meta name="description" content="O que cada vereador de Cuiabá apresentou desde a posse, só com dados oficiais da Câmara, conferido todo dia.">
 <meta name="claude:search" content="Presta Conta CBA: site independente de transparência sobre os vereadores de Cuiabá-MT, feito só com dados oficiais da Câmara Municipal e conferido por um robô todo dia. Mostra quanto já foi pago em salários desde a posse (estimativa pela lei), quantas propostas cada vereador apresentou desde 2025 separadas em pedidos de melhoria nos bairros, perguntas e cobranças, homenagens, propostas de lei e outros, busca por rua ou bairro, ruas onde o mesmo pedido se repete, e um crachá por vereador com filtro por partido e ordenação. Cada número leva à fonte oficial.">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<meta property="og:title" content="Presta Conta CBA · Vereadores de Cuiabá">
+<meta property="og:description" content="O que cada vereador de Cuiabá apresentou desde a posse, só com dados oficiais da Câmara.">
+<meta property="og:image" content="https://kauenogueira87.github.io/prestacontacba/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
@@ -33,15 +38,16 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.0
 <body>
 
 <style>
-.mini{border-top:8px solid var(--red);padding:14px 0 0}
+.mini{border-top:8px solid #0a8a3f;padding:14px 0 0}
 .mini a{text-decoration:none;font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:-.01em}
-.mini a span{color:#16a34a}
+.mini .mlogo{display:inline-block;line-height:0}
+.mini .mlogo img{height:56px;width:auto}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;font-weight:700;text-decoration:none;font-size:15px}
 .nav a.on{background:var(--ink);color:#fff}
 </style>
 <header class="mini" id="mini" hidden><div class="wrap">
-  <a href="#">PRESTA CONTA <span>CBA</span></a>
+  <a href="#" class="mlogo"><img src="logo-p.webp" alt="Presta Conta CBA · página inicial" width="700" height="211"></a>
   <nav class="nav" aria-label="Seções"><a href="#" data-nav="">Início</a><a href="#busca" data-nav="busca">Buscar rua ou bairro</a><a href="#repetidos" data-nav="repetidos">Pedidos repetidos</a><a href="#regra" data-nav="regra">A regra</a></nav>
 </div></header>
 
@@ -169,12 +175,13 @@ select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 10px;bor
 </style>
 <style>
 /* ---------- topo ---------- */
-.hero{border-top:8px solid var(--red);padding:18px 0 0}
+.hero{border-top:8px solid #0a8a3f;padding:18px 0 0}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:var(--soft);border-radius:99px;padding:5px 12px}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;animation:pisca 1.6s infinite}
 @keyframes pisca{50%{opacity:.25}}
-.marca{margin:14px 0 0;font-stretch:125%;font-weight:900;line-height:1;letter-spacing:-.03em;font-size:clamp(20px,6.8vw,56px);white-space:nowrap}
-.marca .b{color:#16a34a}
+.marca{margin:14px 0 0;line-height:0}
+.marca img{display:block;width:100%;max-width:620px;height:auto}
+.indep{margin:6px 0 0;font-size:13px;color:var(--mut)}
 .lead{margin:14px 0 0;font-size:19px;max-width:30em}
 .lead b{font-weight:800}
 .money{margin:22px 0 0;background:var(--ink);color:#fff;border-radius:18px;padding:18px 20px 16px}
@@ -668,7 +675,7 @@ function home(){
  app.innerHTML=`<div class="wrap">
   <header class="hero">
    <span class="live"><i></i>Ao vivo · dados conferidos ${esc(haQuanto())}</span>
-   <h1 class="marca" title="Presta Conta CBA">PRESTA CONTA <span class="b">CBA</span></h1>
+   <h1 class="marca"><img src="logo.webp" alt="Presta Conta CBA" width="1400" height="423"></h1><p class="indep">Site independente · não é da Câmara nem da Prefeitura de Cuiabá</p>
    <p class="lead"><b>Os vereadores de Cuiabá em números oficiais.</b> O que cada um apresentou desde a posse, com o link da fonte em cada número, conferido todo dia na Câmara.</p>
    <div class="money"><div class="k">Já pago em salário aos ${CADEIRAS} vereadores desde a posse</div><div class="v" id="din">${brl(pagoDesdeAPosse())}</div>
     <p>e contando · estimativa: ${CADEIRAS} cadeiras × salário fixado na ${ext(LEI_SALARIO,'Lei nº 7.038/2024')} (R$ 24.754,79 em jan/2025 e ${brl(S_MES)} a partir de fev/2025), mais 13º</p></div>
