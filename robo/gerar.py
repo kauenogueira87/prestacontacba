@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from classificar import classificar, GRUPOS
 from enderecos import analisar, tipo_pedido, base
+from orcamento import categoria_norma, TIPOS_LEI, NOMES_NAO_CONTA, ORCAMENTO, alvo_emenda, destino_emenda
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 ESTADO, SAIDA = sys.argv[1], sys.argv[2]
@@ -204,6 +205,60 @@ for f in ("lugares.json", "repetidos.json"):
 
 # página inicial: resumo da cidade, eleição de 2024 e o índice geral
 TSE = json.load(open(os.path.join(RAIZ, "tse2024.json"), encoding="utf-8"))
+# leis aprovadas desde 2025 (robo/documentos.py): de autoria própria, sem nome de rua, título, utilidade pública e data comemorativa
+NORMAS, NORMASINFO = {}, None
+try:
+    NJ = json.load(open(os.path.join(ESTADO, "normas.json"), encoding="utf-8"))
+    ids_v = {v["id"] for v in META["V"]}
+    lst = []
+    for n in sorted(NJ, key=lambda n: (n.get("ano") or "", int(n.get("numero") or 0)), reverse=True):
+        aut = [a for a in n.get("autores", []) if a in ids_v]
+        if not aut:
+            continue
+        cat = categoria_norma(n["tipo"], n["ementa"])
+        lst.append([n["id"], n["tipo"], n["numero"], n["ano"], n["data"], n["situacao"], n["ementa"], n["html"], aut, n.get("outros", []), cat])
+    for v in META["V"]:
+        mine = [x for x in lst if v["id"] in x[8]]
+        lei = [x for x in mine if x[10] == "lei"]
+        if mine:
+            NORMAS[v["id"]] = [len(lei), sum(1 for x in lei if len(x[8]) == 1 and not x[9]), sum(1 for x in mine if x[10] in NOMES_NAO_CONTA),
+                               sum(1 for x in lei if (x[5] or "").lower().startswith("em vigor"))]
+    NORMASINFO = {"total": len(lst), "leis": sum(1 for x in lst if x[10] == "lei"), "sem_autor_vereador": len(NJ) - len(lst),
+                  "tipos": {str(k): v for k, v in TIPOS_LEI.items()}, "nao": NOMES_NAO_CONTA}
+    with open(os.path.join(SAIDA, "normas.json"), "w", encoding="utf-8") as f:
+        json.dump(lst, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"leis: {len(lst)} normas com vereador autor; {NORMASINFO['leis']} contam como lei")
+except FileNotFoundError:
+    print("leis: ainda sem a lista de normas")
+
+# emendas ao orçamento desde 2025 (texto extraído por robo/documentos.py)
+EMENDAS, EMENDASINFO = {}, None
+try:
+    EJ = json.load(open(os.path.join(ESTADO, "emendas.json"), encoding="utf-8"))
+except FileNotFoundError:
+    EJ = {}
+lst_e = []
+for vi, v in enumerate(META["V"]):
+    for r in d["by"].get(v["autor"], []):
+        if r[1] == 108 and (r[4] or "")[-4:] >= "2025" and ORCAMENTO.search(r[5] or ""):
+            txt = (EJ.get(str(r[0])) or {}).get("txt", "")
+            dest, val = destino_emenda(txt)
+            lst_e.append([vi, r[4], r[2], r[3], ementa(r[5]), r[7], alvo_emenda(r[5], txt), dest, val, 1 if txt else 0])
+lst_e.sort(key=lambda x: dkey([0, 0, 0, 0, x[1]]), reverse=True)
+for vi, v in enumerate(META["V"]):
+    mine = [x for x in lst_e if x[0] == vi]
+    if mine:
+        EMENDAS[v["id"]] = [len(mine), round(sum(x[8] or 0 for x in mine), 2), sum(1 for x in mine if x[8])]
+por_dest = Counter()
+for x in lst_e:
+    if x[7] and x[8]:
+        por_dest[x[7].split(" · ")[0].split(";")[0].strip()] += x[8]
+EMENDASINFO = {"total": len(lst_e), "lidas": sum(x[9] for x in lst_e), "com_destino": sum(1 for x in lst_e if x[7]),
+               "alvos": dict(Counter(x[6] for x in lst_e)), "por_destino": [[k, round(v, 2)] for k, v in por_dest.most_common(12)]}
+with open(os.path.join(SAIDA, "emendas.json"), "w", encoding="utf-8") as f:
+    json.dump(lst_e, f, ensure_ascii=False, separators=(",", ":"))
+print(f"emendas ao orçamento: {len(lst_e)}; com texto lido: {EMENDASINFO['lidas']}; com destino: {EMENDASINFO['com_destino']}")
+
 # presença nas sessões ordinárias, pelas atas (robo/presenca.py)
 PRES, PRESINFO = {}, None
 try:
@@ -238,7 +293,7 @@ if os.path.isdir(FDIR):
 TOPB = [[nome(b), b, n, shard_of(None, b)] for b, n in bairros.most_common(12)]
 REPTOP = [x for x in REP if x[0] == "r"][:60]
 INDEX = {"coletado": d.get("coletado"), "M": motivos, "idx": idx, "geral": dict(geral),
-         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO,
+         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO, "normas": NORMAS, "normasinfo": NORMASINFO, "emendas": EMENDAS, "emendasinfo": EMENDASINFO,
          "motivos": [[g, m, n] for (g, m), n in sorted(por_motivo.items(), key=lambda x: (ORDEM.index(x[0][0]), -x[1]))]}
 html = open(os.path.join(RAIZ, "template.html"), encoding="utf-8").read()
 html = html.replace("__META__", json.dumps(META, ensure_ascii=False, separators=(",", ":")))

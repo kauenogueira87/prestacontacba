@@ -52,6 +52,14 @@ try {
     Write-Host ('   detalhes da coleta em ' + $logPy)
     Passo 'Coletar na Câmara' { & $py -u robo\coletar.py --anterior estado_bom --saida estado_novo 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $logPy | Out-Null }
 
+    # Leis aprovadas (com autores) e texto das emendas ao orçamento. Nunca derruba a coleta.
+    Write-Host ''
+    Write-Host ('== ' + (Get-Date -Format 'HH:mm:ss') + ' Baixar leis aprovadas e emendas ao orçamento')
+    $logDoc = $log -replace '\.log$', '-documentos.log'
+    & $py -m pip install --user --quiet --disable-pip-version-check pypdf pillow 2>&1 | Out-Null
+    & $py -u robo\documentos.py --anterior estado_bom --saida estado_novo 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $logDoc | Out-Null
+    Write-Host ('   detalhes em ' + $logDoc)
+
     # Atas das sessões (para a presença). Nunca derruba a coleta: se der erro, o site fica com a presença anterior.
     Write-Host ''
     Write-Host ('== ' + (Get-Date -Format 'HH:mm:ss') + ' Baixar as atas novas (presença)')

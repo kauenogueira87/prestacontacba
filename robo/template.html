@@ -299,6 +299,20 @@ img.av{object-fit:cover;background:var(--soft)}
 .badge.hl{outline:3px solid var(--red)}
 .cnt{font-size:14px;color:var(--mut);margin:10px 0 0}
 
+.linha{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;font:inherit;text-align:left;background:var(--soft);border:0;border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;color:var(--ink)}
+.linha b{font-stretch:105%;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums}
+.linha span{font-size:14px;line-height:1.35}
+.linha i{font-style:normal;color:var(--mut)}
+.linha:hover span{text-decoration:underline}
+.tbl{overflow-x:auto;margin-top:12px}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:11px;white-space:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tbl td{padding:4px;border-bottom:1px solid var(--soft)}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tn{font:inherit;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;display:inline-flex;align-items:center;min-height:40px}
+.tn:hover{text-decoration:underline}
+.tn:disabled{cursor:default;color:var(--mut);text-decoration:none}
+
 /* de onde vêm os números */
 .fonte{margin:14px 0 0}
 .fonte details{border-top:1px solid var(--line);padding:4px 0}
@@ -380,6 +394,20 @@ function presHTML(v,compacto){
  const [p,j,s,l]=x,t=p+j+s,pct=t?Math.round(100*p/t):0;
  return `<div class="pres"><div class="ring" style="background:conic-gradient(var(--ink) ${pct}%,var(--soft) 0)" aria-hidden="true"><span>${pct}%</span></div>
   <p><b>${fmt(p)} de ${fmt(t)}</b> sessões ordinárias${PI&&PI.ate?` até ${esc(dataBR(PI.ate))}`:''}<br><span class="mut">${fmt(j)} ${j===1?'ausência justificada':'ausências justificadas'} · ${fmt(s)} sem justificativa na ata${l?` · fora do cargo em ${fmt(l)}`:''}</span><br><button type="button" class="lkb" data-pres="${v.i}">Ver sessão por sessão ›</button></p></div>`;
+}
+const NM=IX.normas||{},NI=IX.normasinfo,EM=IX.emendas||{},EI=IX.emendasinfo;
+const ele=v=>/a$/i.test((IX.tse[v.id]||[])[1]||'')&&!/[ou]$/i.test(v.n.split(' ')[0])?'dela':'dele';
+const valorBR=n=>n>=1e6?'R$ '+(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e3?'R$ '+Math.round(n/1e3).toLocaleString('pt-BR')+' mil':brl(n);
+function leisHTML(v){
+ const x=NM[v.id];
+ if(!NI)return `<div class="vote">A lista de leis ainda está sendo baixada.</div>`;
+ if(!x||!x[0]&&!x[2])return `<div class="vote">Nenhuma lei de autoria publicada desde 2025.</div>`;
+ return `<button type="button" class="linha" data-leis="${v.i}"><b>${fmt(x[0])}</b><span>${x[0]===1?'lei':'leis'} de autoria · ${fmt(x[1])} só ${ele(v)}${x[2]?` · ${fmt(x[2])} nomes, títulos e datas não contados`:''}</span><i>›</i></button>`;
+}
+function emendasHTML(v){
+ const x=EM[v.id];
+ if(!x)return `<div class="vote">Nenhuma emenda ao orçamento desde 2025.</div>`;
+ return `<button type="button" class="linha" data-emendas="${v.i}"><b>${fmt(x[0])}</b><span>${x[0]===1?'emenda':'emendas'} à LOA/LDO${x[2]?` · ${valorBR(x[1])} em ${fmt(x[2])} com valor identificado`:''}</span><i>›</i></button>`;
 }
 const presPct=v=>{const x=PR[v.id];if(!x)return -1;const t=x[0]+x[1]+x[2];return t?x[0]/t:-1};
 const ausencias=v=>{const x=PR[v.id];return x?x[1]+x[2]:-1};
@@ -503,6 +531,40 @@ async function janelaPresenca(v){
 }
 document.addEventListener('click',e=>{const pb=e.target.closest('[data-pres]');if(pb&&!e.target.closest('.sheet'))janelaPresenca(V[+pb.dataset.pres])});
 
+let NJ=null,EJ=null;
+function janelaSimples(titulo,sub,cor,chips,itens,render){
+ shVolta=document.activeElement;++shToken;
+ document.getElementById('sh-t').textContent=titulo;document.getElementById('sh-s').textContent=sub;document.getElementById('sh-ic').style.background=cor;
+ shF.innerHTML='';shM.hidden=true;
+ shC.innerHTML=chips.filter(c=>c[2]).map((c,i)=>`<button type="button" data-k="${c[0]}" aria-pressed="${i===0}">${esc(c[1])}<small>${fmt(c[2])}</small></button>`).join('');
+ const desenhar=k=>{const L=itens.filter(i=>chips.find(c=>c[0]===k)[3](i));let n=0;shL.innerHTML='';
+  const mais=()=>{shL.insertAdjacentHTML('beforeend',L.slice(n,n+40).map(render).join(''));n+=40;shM.hidden=n>=L.length;shM.textContent=`Mostrar mais ${fmt(Math.min(40,L.length-n))}`};
+  shM.onclick=mais;mais();shSt.textContent=`${fmt(L.length)} no total.`};
+ shC.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const c of shC.children)c.setAttribute('aria-pressed',c===b);desenhar(b.dataset.k)};
+ sheet.hidden=false;document.body.classList.add('travado');document.getElementById('sh-x').focus();
+ desenhar(chips.filter(c=>c[2])[0][0]);
+}
+const TIPO_NORMA={5:'Lei',3:'Lei Complementar',1:'Emenda à Lei Orgânica',4:'Decreto Legislativo',2:'Resolução'};
+async function janelaLeis(v){
+ shSt.textContent='Carregando…';
+ try{NJ=NJ||await getJSON('normas.json')}catch(e){shSt.textContent='Não foi possível carregar.';return}
+ const it=NJ.filter(x=>x[8].includes(+v.id));const c=k=>it.filter(x=>x[10]===k).length;
+ const chips=[['lei','Contam como lei',c('lei'),x=>x[10]==='lei'],['so','Só '+ele(v),it.filter(x=>x[10]==='lei'&&x[8].length===1&&!x[9].length).length,x=>x[10]==='lei'&&x[8].length===1&&!x[9].length],
+  ['nome','Nome de rua ou prédio',c('nome'),x=>x[10]==='nome'],['titulo','Títulos e honrarias',c('titulo'),x=>x[10]==='titulo'],['data','Datas comemorativas',c('data'),x=>x[10]==='data'],['utilidade','Utilidade pública',c('utilidade'),x=>x[10]==='utilidade'],['outra','Resoluções e decretos',c('outra'),x=>x[10]==='outra']];
+ janelaSimples('Leis de '+v.n,'Normas publicadas desde 2025 em que '+v.n+' aparece como autor(a)','var(--c-lei)',chips,it,x=>{
+  const co=x[8].filter(i=>i!==+v.id).map(i=>{const w=V.find(z=>+z.id===i);return w?w.n:''}).filter(Boolean).concat(x[9]);
+  return `<li><p class="em">${esc(x[6])}</p><div class="mt"><span class="pill" style="background:var(--t-lei)">${esc(TIPO_NORMA[x[1]]||'Norma')} nº ${esc(x[2])}/${esc(x[3])}</span><span>${esc(dcurta(x[4]))}</span><span>·</span><span>${esc(x[5]||'')}</span></div>${co.length?`<div class="why">Em conjunto com: ${esc(co.join(', '))}</div>`:''}<div class="ft"><span></span>${x[7]?ext(x[7],'Ler a norma ↗'):''}</div></li>`});
+}
+async function janelaEmendas(v){
+ shSt.textContent='Carregando…';
+ try{EJ=EJ||await getJSON('emendas.json')}catch(e){shSt.textContent='Não foi possível carregar.';return}
+ const it=v?EJ.filter(x=>x[0]===v.i):EJ;const alvos=[...new Set(it.map(x=>x[6]))].sort().reverse();
+ const chips=[['','Todas',it.length,()=>true],...alvos.map(a=>[a,a,it.filter(x=>x[6]===a).length,x=>x[6]===a])];
+ janelaSimples(v?'Emendas de '+v.n:'Emendas ao orçamento','Emendas à LOA, LDO e PPA apresentadas desde 2025','var(--c-cobranca)',chips,it,x=>
+  `<li><p class="em">${x[7]?'Para: '+esc(x[7]):'Destino: veja no documento'}${x[8]?` · <span class="num">${brl(x[8])}</span>`:''}</p><div class="mt"><span class="pill" style="background:var(--t-cobranca)">${esc(x[6])}</span><span>${esc(dcurta(x[1]))}</span><span>·</span><span>EME ${esc(x[2])}/${esc(x[3])}</span></div><div class="why">${esc(x[4])}</div><div class="ft">${!v&&V[x[0]]?`<a class="quem" href="#${esc(V[x[0]].s)}" data-cracha="${x[0]}">${miniAv(V[x[0]])}${esc(V[x[0]].n)}</a>`:'<span></span>'}${x[5]?ext(encodeURI(DOCS+x[5]),'Abrir a emenda ↗'):''}</div></li>`);
+}
+document.addEventListener('click',e=>{if(e.target.closest('.sheet'))return;const l=e.target.closest('[data-leis]');if(l){janelaLeis(V[+l.dataset.leis]);return}const m=e.target.closest('[data-emendas]');if(m){janelaEmendas(m.dataset.emendas===''?null:V[+m.dataset.emendas])}});
+
 /* ---------- página inicial ---------- */
 let LUG=null,REPD=null;
 const lugares=async()=>LUG||(LUG=await getJSON('lugares.json'));
@@ -590,6 +652,8 @@ function crachaHTML(v){
    <h4 class="h3s">O que apresentou desde 2025 · ${ext(apiURL(v.autor),fmt(tot(v)))}</h4>
    <div class="stack" style="margin-top:6px">${G.map(g=>`<i style="width:${(100*gnum(v,g.k)/total).toFixed(2)}%;background:var(--c-${g.k})"></i>`).join('')}</div>
    <ul class="glist">${G.map(g=>{const n=gnum(v,g.k);return `<li><button type="button" data-g="${g.k}" ${n?'':'disabled'}><span class="dot" style="background:var(--c-${g.k})"></span><span class="gn">${esc(g.t)}</span><b>${fmt(n)}</b><span class="ch">${n?'›':''}</span></button></li>`}).join('')}</ul>
+   <h4 class="h3s">Leis aprovadas desde 2025</h4>${leisHTML(v)}
+   <h4 class="h3s">Emendas ao orçamento desde 2025</h4>${emendasHTML(v)}
    <h4 class="h3s">Como votou</h4>
    <div class="vote">A Câmara não publica o voto de cada vereador; as pautas mostram só o resultado geral. ${ext(BASE+'/sessoes.aspx','Ver as pautas ↗')}</div>
    <div class="blinks"><a href="#${esc(v.s)}">Página completa, com as leis aprovadas ›</a>${ext(BASE+'/spl/parlamentar.aspx?id='+v.id,'Ficha oficial na Câmara ↗')}</div>
@@ -638,6 +702,8 @@ function home(){
    <div class="stack">${G.map(g=>`<i style="width:${(100*(IX.geral[g.k]||0)/TOTAL).toFixed(2)}%;background:var(--c-${g.k})"></i>`).join('')}</div>
    <div class="ggrid">${G.map(g=>`<button class="gcard" type="button" data-cid="${g.k}" style="background:var(--t-${g.k})"><b style="color:var(--c-${g.k})">${fmt(IX.geral[g.k]||0)}</b><span class="gt">${esc(g.t)}</span><span class="gd">${esc(g.d)}</span><span class="gv" style="color:var(--c-${g.k})">Ver todas →</span></button>`).join('')}</div>
   </section>
+
+  ${analisesHTML()}
 
   <section class="sec2" id="vereadores"><p class="eb">Um a um</p><h2>Os ${ATIVOS.length} vereadores</h2>
    <p class="sub">Um crachá para cada vereador em exercício. Toque nos números do crachá para ler as propostas.</p>
@@ -708,6 +774,27 @@ function irAoCracha(el){
  if(!el)return;el.scrollIntoView({block:'start',behavior:'smooth'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2200);
 }
 app.addEventListener('click',homeClique);
+
+function analisesHTML(){
+ const L=ATIVOS.map(v=>({v,x:NM[v.id]||[0,0,0,0]})).sort((a,b)=>b.x[0]-a.x[0]||byName(a.v,b.v));
+ const E=ATIVOS.map(v=>({v,x:EM[v.id]||[0,0,0]})).sort((a,b)=>b.x[1]-a.x[1]||b.x[0]-a.x[0]||byName(a.v,b.v));
+ const tabela=(cab,linhas)=>`<div class="tbl"><table><thead><tr>${cab.map((c,i)=>`<th${i?' class="n"':''}>${c}</th>`).join('')}</tr></thead><tbody>${linhas.join('')}</tbody></table></div>`;
+ const pd=EI&&EI.por_destino||[];const maxd=Math.max(1,...pd.map(x=>x[1]));
+ return `<section class="sec2" id="analises"><p class="eb">Análises</p><h2>Leis aprovadas e emendas ao orçamento</h2>
+  <p class="sub">Duas contas separadas, com a mesma regra para todos. Toque em um nome para ver a lista com o link de cada documento.</p>
+  <div class="card"><h3 style="font-size:24px">Leis de autoria aprovadas desde 2025</h3>
+   <p class="note" style="margin-top:6px">Leis, leis complementares e emendas à Lei Orgânica publicadas desde 2025 em que o vereador aparece como autor. <b>Não contam:</b> nome de rua, praça ou prédio, títulos e honrarias, utilidade pública e datas comemorativas. A Câmara não informa se uma lei está sendo cumprida; o que aparece é a situação oficial (“Em vigor”, “Revogada”).</p>
+   ${NI?tabela(['Vereador','Leis','Só dele(a)','Não contadas'],L.map(({v,x})=>`<tr><td><button type="button" class="tn" data-leis="${v.i}">${miniAv(v)}${esc(v.n)}</button></td><td class="n"><b>${fmt(x[0])}</b></td><td class="n">${fmt(x[1])}</td><td class="n mut">${fmt(x[2])}</td></tr>`)):'<p class="status">A lista de leis ainda está sendo baixada pelo robô.</p>'}
+  </div>
+  <div class="card"><h3 style="font-size:24px">Emendas ao orçamento desde 2025</h3>
+   <p class="note" style="margin-top:6px">Emendas à Lei Orçamentária (LOA), à Lei de Diretrizes (LDO) e ao Plano Plurianual (PPA). O destino e o valor são lidos do documento oficial de cada emenda; quando o documento não segue o modelo, aparece “veja no documento”. Valor proposto não é valor pago.</p>
+   ${EI?`<p style="margin:12px 0 0"><button type="button" class="lkb" data-emendas="">Ver as ${fmt(EI.total)} emendas, uma por uma ›</button>${EI.total?` <span class="mut" style="font-size:14px">· destino identificado em ${fmt(EI.com_destino)}</span>`:''}</p>`:''}
+   ${pd.length?`<h4 class="h3s" style="margin-top:16px">Para onde vai o dinheiro proposto</h4><ul class="rank">${pd.map(x=>`<li><div class="r1"><span>${esc(x[0])}</span><b>${esc(valorBR(x[1]))}</b></div><div class="bar"><i style="width:${(100*x[1]/maxd).toFixed(1)}%;background:var(--c-cobranca)"></i></div></li>`).join('')}</ul>`:''}
+   ${tabela(['Vereador','Emendas','Valor identificado'],E.map(({v,x})=>`<tr><td><button type="button" class="tn" data-emendas="${v.i}" ${x[0]?'':'disabled'}>${miniAv(v)}${esc(v.n)}</button></td><td class="n"><b>${fmt(x[0])}</b></td><td class="n">${x[2]?esc(valorBR(x[1])):'–'}</td></tr>`))}
+  </div>
+  <p class="note" style="margin-top:12px">Ainda não estão aqui: como cada um votou a LOA e os vetos do Executivo (exige ler as atas inteiras), contratos fiscalizados (só existem os pedidos de informação, no grupo “Perguntas e cobranças”) e gastos do gabinete (o portal da transparência da Câmara não abriu na última tentativa).</p>
+ </section>`;
+}
 
 function regra(){
  const nomes=Object.fromEntries(G.map(g=>[g.k,g.t]));
