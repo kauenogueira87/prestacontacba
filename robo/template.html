@@ -413,7 +413,8 @@ const presPct=v=>{const x=PR[v.id];if(!x)return -1;const t=x[0]+x[1]+x[2];return
 const ausencias=v=>{const x=PR[v.id];return x?x[1]+x[2]:-1};
 const temFoto=v=>v&&FOTO.has(+v.id);
 const miniAv=v=>temFoto(v)?`<img class="mav" src="fotos/${v.id}.jpg" alt="" width="26" height="26" loading="lazy">`:`<span class="mav ini" aria-hidden="true">${esc(iniciais(v.n))}</span>`;
-const tot=v=>{const I=IX.idx[v.autor];return I?(I.total_api??I.baixado):0};
+const tot=v=>{const I=IX.idx[v.autor];return I?I.baixado:0};
+const notaAntes=v=>{const I=IX.idx[v.autor];return I&&I.antes?`<span class="mut" style="font-size:12px;font-weight:400;text-transform:none;letter-spacing:0"> · a consulta oficial mostra ${fmt(I.total_api)}: ${fmt(I.antes)} ${I.antes===1?'tem':'têm'} data anterior a 2025 e ${I.antes===1?'fica':'ficam'} fora</span>`:''};
 const gnum=(v,g)=>((IX.idx[v.autor]||{g:{}}).g[g]||[0])[0];
 const iniciais=n=>n.replace(/^(Prof\.?|Dra?\.?|T\.|Sargento)\s+/i,'').split(/\s+/).filter(w=>w.length>1||/\d/.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
@@ -649,7 +650,7 @@ function crachaHTML(v){
   <div class="bb">
    ${presHTML(v)}
    <div class="two">${ext(LEI_SALARIO,`<b>${brl(S_MES)}</b><span>salário por mês · Lei 7.038/2024 ↗</span>`)}${elei?ext(tseURL(t[0]),`<b>${esc(elei.b)}</b><span>${esc(elei.s)} ↗</span>`):'<div><b>–</b><span>eleição de 2024</span></div>'}</div>
-   <h4 class="h3s">O que apresentou desde 2025 · ${ext(apiURL(v.autor),fmt(tot(v)))}</h4>
+   <h4 class="h3s">O que apresentou desde 2025 · ${fmt(tot(v))} ${ext(apiURL(v.autor),'↗')}${notaAntes(v)}</h4>
    <div class="stack" style="margin-top:6px">${G.map(g=>`<i style="width:${(100*gnum(v,g.k)/total).toFixed(2)}%;background:var(--c-${g.k})"></i>`).join('')}</div>
    <ul class="glist">${G.map(g=>{const n=gnum(v,g.k);return `<li><button type="button" data-g="${g.k}" ${n?'':'disabled'}><span class="dot" style="background:var(--c-${g.k})"></span><span class="gn">${esc(g.t)}</span><b>${fmt(n)}</b><span class="ch">${n?'›':''}</span></button></li>`}).join('')}</ul>
    <h4 class="h3s">Leis aprovadas desde 2025</h4>${leisHTML(v)}
@@ -720,6 +721,7 @@ function home(){
   <section class="sec2" id="fontes"><p class="eb">Transparência deste site</p><h2>De onde vêm os números</h2>
    <div class="fonte">
     <details open><summary>Propostas</summary><p>Tudo vem da <a href="${BASE}/dados-abertos.aspx" target="_blank" rel="noopener">API de dados abertos</a> da Câmara Municipal de Cuiabá. Nada é digitado à mão. Um robô confere uma vez por dia; se a coleta vier incompleta ou estranha, o site não muda e fica com a última versão boa. Cada proposta tem o link do documento oficial. Se a Câmara corrigir algo, a correção aparece na próxima conferência.</p></details>
+    <details><summary>Propostas com data anterior a 2025</summary><p>A consulta oficial da Câmara “desde 01/01/2025” também devolve algumas propostas com data de 2021 a 2024 (o filtro da Câmara usa outra data, provavelmente a do cadastro). O site só conta as que têm data de 2025 em diante. Hoje ficam fora ${fmt(Object.values(IX.idx).reduce((a,i)=>a+(i.antes||0),0))} propostas; no crachá de quem tem alguma, aparece a diferença ao lado do link oficial.</p></details>
     <details><summary>Pedido, cobrança, homenagem ou lei</summary><p>Os grupos são deste site, não da Câmara. A separação usa o tipo oficial e a ementa de cada proposta, com a mesma regra para todos. <a href="#regra">Leia a regra completa</a>.</p></details>
     <details><summary>Pedido não é obra feita</summary><p>Uma indicação é um pedido do vereador à Prefeitura. O sistema da Câmara não informa se a Prefeitura atendeu. Por isso este site não diz se o pedido foi feito, nem se a Prefeitura ignorou.</p></details>
     <details><summary>Salário</summary><p>O valor por vereador está na ${ext(LEI_SALARIO,'Lei nº 7.038, de 17 de janeiro de 2024')}: R$ 24.754,79 em janeiro de 2025 e ${brl(S_MES)} a partir de fevereiro de 2025, com 13º salário. O contador do topo é uma <b>estimativa</b>: multiplica esse valor por ${CADEIRAS} cadeiras, mês a mês, desde 1º de janeiro de 2025. Ele não desconta faltas (a lei prevê desconto de 1/8 por sessão ordinária perdida), não inclui verba indenizatória e não acompanha reajustes posteriores ligados ao salário dos deputados estaduais.</p></details>
@@ -874,7 +876,7 @@ function pessoa(v){
   <div class="who">${temFoto(v)?`<img class="whoimg" src="fotos/${v.id}.jpg" alt="Foto de ${esc(v.n)}" width="96" height="96">`:''}<h2>${esc(v.n)}</h2><p>${esc(v.partido)} · ${esc(situ)}${MESA[v.id]?' · '+esc(MESA[v.id]):''}</p>
    <p class="mut">Mandatos no sistema da Câmara: ${v.legs.slice().sort().map(anos).join(' e ')}</p>
    <p>${ext(BASE+'/spl/parlamentar.aspx?id='+v.id,'Página oficial na Câmara ↗')}</p></div>
-  <div class="tot"><span><b style="font-size:20px">Propostas apresentadas desde janeiro de 2025</b><br><span class="note">Todas as propostas com autoria desta pessoa no sistema da Câmara.</span></span><span><b>${ext(apiURL(v.autor),esc(fmt(I.total_api??I.baixado)))}</b><small>ver na API oficial ↗</small></span></div>
+  <div class="tot"><span><b style="font-size:20px">Propostas apresentadas desde janeiro de 2025</b><br><span class="note">Todas as propostas com autoria desta pessoa no sistema da Câmara, com data de 2025 em diante.${I.antes?` A consulta oficial mostra ${esc(fmt(I.total_api))}: ${esc(fmt(I.antes))} têm data anterior a 2025 e ficam fora.`:''}</span></span><span><b>${ext(apiURL(v.autor),esc(fmt(I.baixado)))}</b><small>ver na API oficial ↗</small></span></div>
   <h2 class="h2x">Separadas em grupos</h2>
   <p class="note">Toque em um grupo para ler proposta por proposta. A separação segue <a href="#regra">esta regra</a>, igual para todos.</p>
   ${grs}

@@ -18,6 +18,15 @@ ORDEM = ["bairro", "cobranca", "homenagem", "lei", "outros"]
 SIT = {"Tramitando": 0, "Arquivado": 1}
 
 d = json.load(open(BRUTO, encoding="utf-8"))
+# A consulta oficial "desde 01/01/2025" também devolve propostas com data anterior (o filtro da API usa outra data).
+# O site só conta as que têm data de 2025 em diante; as outras ficam registradas em ANTES.
+ANTES = {}
+for _a, _rows in d["by"].items():
+    _ok = [r for r in _rows if (r[4] or "")[-4:] >= "2025"]
+    if len(_ok) != len(_rows):
+        ANTES[_a] = len(_rows) - len(_ok)
+    d["by"][_a] = _ok
+print("propostas com data anterior a 2025 (fora da conta):", sum(ANTES.values()))
 motivos, mid = [], {}
 def motivo_id(m):
     if m not in mid:
@@ -60,7 +69,7 @@ for v in META["V"]:
         r.append(motivo_id(m))
     ped_v = Counter(pedido(r) for r in rows if r[1] == 116)
     ped_cidade.update(ped_v)
-    info = {"total_api": d["tot"].get(a), "baixado": len(rows), "g": {}, "p": dict(ped_v)}
+    info = {"total_api": d["tot"].get(a), "baixado": len(rows), "antes": ANTES.get(a, 0), "g": {}, "p": dict(ped_v)}
     for g in ORDEM:
         lst = sorted(grupos.get(g, []), key=dkey, reverse=True)
         geral[g] += len(lst)
@@ -108,7 +117,7 @@ print("arquivos de dados:", nfiles, "tamanho MB:", round(size/1e6, 1))
 print("geral:", dict(geral), "total:", sum(geral.values()))
 for (g, m), n in sorted(por_motivo.items(), key=lambda x: -x[1]):
     print(f"  {g:10s} {n:7d}  {m}")
-falt = {a: (i["total_api"], i["baixado"]) for a, i in idx.items() if i["total_api"] != i["baixado"]}
+falt = {a: (i["total_api"], i["baixado"]) for a, i in idx.items() if (i["total_api"] or 0) - i["antes"] != i["baixado"]}
 print("diferenças total API x baixado:", falt)
 print("tipos:", dict(tipos_vistos))
 
