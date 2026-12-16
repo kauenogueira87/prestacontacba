@@ -1,0 +1,50 @@
+== https://transparencia.cuiaba.mt.gov.br/api/empenhos?codigo_entidade=1113125&exercicio=2026&per_page=1&page=1
+200 5659
+{"current_page":1,"data":[{"id":213946,"exercicio":"2026","numero":"16601002118","data":"2026-12-15T00:00:00.000000Z","tipo":"G","orgao_codigo":"16","orgao_nome":"SECRETARIA MUNICIPAL DE SA\u00daDE","unidade_codigo":"601","unidade_nome":"FUNDO \u00daNICO MUNICIPAL DE SA\u00daDE","funcao_codigo":"10"
+== https://transparencia.cuiaba.mt.gov.br/api/credores?per_page=1
+200 2656
+{"success":true,"exercicio":"2026","filtros_aplicados":[],"dados":{"current_page":1,"data":[{"id":31120,"codigo":"26562272000179","descricao":"FUNDO MUNICIPAL DE PREVIDENCIA SOCIAL DOS SERVIDORES DE CUIABA - CUIABA-PREV","credor":"FUNDO MUNICIPAL DE PREVIDENCIA SOCIAL DOS SERVIDORES DE CUIABA - CUIA
+== https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2003&co_esfera=M&id_ente=5103403
+200 160474
+{"items":[{"exercicio":2026,"demonstrativo":"RREO","periodo":5,"periodicidade":"B","instituicao":"Prefeitura Municipal de Cuiabá - MT","cod_ibge":5103403,"uf":"MT","populacao":691875,"anexo":"RREO-Anexo 03","esfera":"M","rotulo":"Padrão","coluna":"<MR-11>","cod_conta":"ReceitasCorrentesLiquidasExc
+== https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=E&id_ente=5103403
+200 82854
+{"items":[{"exercicio":2026,"periodo":2,"periodicidade":"Q","instituicao":"Prefeitura Municipal de Cuiabá - MT","cod_ibge":5103403,"uf":"MT","co_poder":"E","populacao":691875,"anexo":"RGF-Anexo 01","esfera":"M","rotulo":"Padrão","coluna":"<MR-11>","cod_conta":"DespesaComPessoalBruta","conta":"DESP
+== https://legislativo.camaracuiaba.mt.gov.br/api/publico/spl/sessoes?pag=1&qtd=1
+000 0
+
+== https://portaldatransparencia.gov.br/download-de-dados/ceis
+200 86148
+
+
+
+
+    <!DOCTYPE HTML>
+    <html lang="pt-br">
+    <head>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {dataLayer.push(arguments);}
+
+            function getCookie() {
+                let cookies = document.cookie.split("; ");
+                f
+== https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2024_MT.zip
+404 196
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+</body></html>
+
+== https://minhareceita.org/26562272000179
+200 1484
+{"uf": "MT", "cep": "78008405", "qsa": [], "cnpj": "26562272000179", "pais": null, "email": null, "porte": "DEMAIS", "bairro": "LIXEIRA", "numero": "645", "ddd_fax": "00656246554", "municipio": "CUIABA", "logradouro": "SAO BENEDITO", "cnae_fiscal": 8430200, "codigo_pais": null, "complemento": "", "c
+== https://brasilapi.com.br/api/cnpj/v1/26562272000179
+200 1389
+{"uf":"MT","cep":"78008405","qsa":[],"cnpj":"26562272000179","pais":null,"email":null,"porte":"DEMAIS","bairro":"LIXEIRA","numero":"645","ddd_fax":"00656246554","municipio":"CUIABA","logradouro":"SAO BENEDITO","cnae_fiscal":8430200,"codigo_pais":null,"complemento":"","codigo_porte":5,"razao_social":
+== https://transparencia.camaracuiaba.mt.gov.br/
+000 0
+
