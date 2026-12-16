@@ -1,0 +1,2344 @@
+{
+"rreo3_2026_5": {
+"colunas": [
+"<MR-11>",
+"<MR-10>",
+"<MR-9>",
+"<MR-8>",
+"<MR-7>",
+"<MR-6>",
+"<MR-5>",
+"<MR-4>",
+"<MR-3>",
+"<MR-2>",
+"<MR-1>",
+"<MR>",
+"TOTAL (ÚLTIMOS 12 MESES)",
+"PREVISÃO ATUALIZADA 2026"
+],
+"contas": [
+[
+"ReceitasCorrentesLiquidasExcetoTransferenciasEFUNDEB",
+"RECEITAS CORRENTES (I)",
+{
+"<MR-11>": 359156100.1,
+"<MR-10>": 517742805.61,
+"<MR-9>": 379491932.67,
+"<MR-8>": 359553272.95,
+"<MR-7>": 516030161.8,
+"<MR-6>": 373434593.54,
+"<MR-5>": 386648949.32,
+"<MR-4>": 379619900.36,
+"<MR-3>": 433121523.48,
+"<MR-2>": 383103972.93,
+"<MR-1>": 404615420.18,
+"<MR>": 363053773.72,
+"TOTAL (ÚLTIMOS 12 MESES)": 4855572406.66,
+"PREVISÃO ATUALIZADA 2026": 4981326177.17
+}
+],
+[
+"ReceitaTributariaLiquidaExcetoTransferenciasEFUNDEB",
+"Impostos, Taxas e Contribuições de Melhoria",
+{
+"<MR-11>": 108926505.19,
+"<MR-10>": 128238263.48,
+"<MR-9>": 127649889.93,
+"<MR-8>": 92866698.99,
+"<MR-7>": 252924786.13,
+"<MR-6>": 123473960.83,
+"<MR-5>": 121150102.95,
+"<MR-4>": 123521935.6,
+"<MR-3>": 139404024.02,
+"<MR-2>": 120202269.82,
+"<MR-1>": 127888110.05,
+"<MR>": 129932749.8,
+"TOTAL (ÚLTIMOS 12 MESES)": 1596179296.79,
+"PREVISÃO ATUALIZADA 2026": 1601682087
+}
+],
+[
+"IPTULiquidoExcetoTransferenciasEFUNDEB",
+"IPTU",
+{
+"<MR-11>": 10158098.36,
+"<MR-10>": 19827039.87,
+"<MR-9>": 11447343.29,
+"<MR-8>": 7438895.06,
+"<MR-7>": 151783405.17,
+"<MR-6>": 32771930.23,
+"<MR-5>": 25947242.41,
+"<MR-4>": 25442040.31,
+"<MR-3>": 31936786.7,
+"<MR-2>": 21723294.9,
+"<MR-1>": 24250495.6,
+"<MR>": 25614638.85,
+"TOTAL (ÚLTIMOS 12 MESES)": 388341210.75,
+"PREVISÃO ATUALIZADA 2026": 395702883
+}
+],
+[
+"ISSLiquidoExcetoTransferenciasEFUNDEB",
+"ISS",
+{
+"<MR-11>": 67940956.75,
+"<MR-10>": 69392721.24,
+"<MR-9>": 64294123.5,
+"<MR-8>": 61755079.99,
+"<MR-7>": 66989875.28,
+"<MR-6>": 63488586.99,
+"<MR-5>": 66282253.09,
+"<MR-4>": 70756374.27,
+"<MR-3>": 71675949.66,
+"<MR-2>": 71020885.18,
+"<MR-1>": 74648178.47,
+"<MR>": 72013079.06,
+"TOTAL (ÚLTIMOS 12 MESES)": 820258063.48,
+"PREVISÃO ATUALIZADA 2026": 759097654
+}
+],
+[
+"ITBILiquidoExcetoTransferenciasEFUNDEB",
+"ITBI",
+{
+"<MR-11>": 6621705.71,
+"<MR-10>": 10679521.25,
+"<MR-9>": 7134217.28,
+"<MR-8>": 6759999.7,
+"<MR-7>": 9689180.05,
+"<MR-6>": 5850010.88,
+"<MR-5>": 8094730.7,
+"<MR-4>": 7069081.57,
+"<MR-3>": 9552737.84,
+"<MR-2>": 9806601.21,
+"<MR-1>": 8829551.51,
+"<MR>": 7242061.71,
+"TOTAL (ÚLTIMOS 12 MESES)": 97329399.41,
+"PREVISÃO ATUALIZADA 2026": 87486294
+}
+],
+[
+"IRRFLiquidoExcetoTransferenciasEFUNDEB",
+"IRRF",
+{
+"<MR-11>": 18342144.2,
+"<MR-10>": 22523454.12,
+"<MR-9>": 9809380.14,
+"<MR-8>": 8854090.89,
+"<MR-7>": 14801506.07,
+"<MR-6>": 15065751.3,
+"<MR-5>": 14292839.53,
+"<MR-4>": 13855399.91,
+"<MR-3>": 20651895.46,
+"<MR-2>": 13083617.67,
+"<MR-1>": 14960562.8,
+"<MR>": 19613000.1,
+"TOTAL (ÚLTIMOS 12 MESES)": 185853642.19,
+"PREVISÃO ATUALIZADA 2026": 210868242
+}
+],
+[
+"OutrasReceitasTributarias",
+"Outros Impostos, Taxas e Contribuições de Melhoria",
+{
+"<MR-11>": 5863600.17,
+"<MR-10>": 5815527,
+"<MR-9>": 34964825.72,
+"<MR-8>": 8058633.35,
+"<MR-7>": 9660819.56,
+"<MR-6>": 6297681.43,
+"<MR-5>": 6533037.22,
+"<MR-4>": 6399039.54,
+"<MR-3>": 5586654.36,
+"<MR-2>": 4567870.86,
+"<MR-1>": 5199321.67,
+"<MR>": 5449970.08,
+"TOTAL (ÚLTIMOS 12 MESES)": 104396980.96,
+"PREVISÃO ATUALIZADA 2026": 148527014
+}
+],
+[
+"RREO3ReceitaDeContribuicoes",
+"Contribuições",
+{
+"<MR-11>": 21066815.81,
+"<MR-10>": 28278865.1,
+"<MR-9>": 23452891.13,
+"<MR-8>": 19888218.68,
+"<MR-7>": 19448148.83,
+"<MR-6>": 20307216.92,
+"<MR-5>": 20217455.11,
+"<MR-4>": 20791564.34,
+"<MR-3>": 20741352.24,
+"<MR-2>": 20267887.02,
+"<MR-1>": 20652933.08,
+"<MR>": 20912006.3,
+"TOTAL (ÚLTIMOS 12 MESES)": 256025354.56,
+"PREVISÃO ATUALIZADA 2026": 343977215
+}
+],
+[
+"RREO3ReceitaPatrimonial",
+"Receita Patrimonial",
+{
+"<MR-11>": 18710833.84,
+"<MR-10>": 90415080.55,
+"<MR-9>": 16094066.42,
+"<MR-8>": 23689591.8,
+"<MR-7>": 5248988.08,
+"<MR-6>": 6986487.72,
+"<MR-5>": 10389755.53,
+"<MR-4>": 10331228.22,
+"<MR-3>": 15037165.78,
+"<MR-2>": 13507486.49,
+"<MR-1>": 18994429.82,
+"<MR>": 5708975.06,
+"TOTAL (ÚLTIMOS 12 MESES)": 235114089.31,
+"PREVISÃO ATUALIZADA 2026": 180926122
+}
+],
+[
+"RendimentosDeAplicacaoFinanceira",
+"Rendimentos de Aplicação Financeira",
+{
+"<MR-11>": 15916344.15,
+"<MR-10>": 26676898.86,
+"<MR-9>": 13071354.79,
+"<MR-8>": 21085577.92,
+"<MR-7>": 2882905.43,
+"<MR-6>": 3292330.09,
+"<MR-5>": 7831993.12,
+"<MR-4>": 7966124.85,
+"<MR-3>": 11535276.3,
+"<MR-2>": 10352881.59,
+"<MR-1>": 16100902.23,
+"<MR>": 2691092.98,
+"TOTAL (ÚLTIMOS 12 MESES)": 139403682.31,
+"PREVISÃO ATUALIZADA 2026": 87364208
+}
+],
+[
+"OutrasReceitasPatrimoniais",
+"Outras Receitas Patrimoniais",
+{
+"<MR-11>": 2794489.69,
+"<MR-10>": 63738181.69,
+"<MR-9>": 3022711.63,
+"<MR-8>": 2604013.88,
+"<MR-7>": 2366082.65,
+"<MR-6>": 3694157.63,
+"<MR-5>": 2557762.41,
+"<MR-4>": 2365103.37,
+"<MR-3>": 3501889.48,
+"<MR-2>": 3154604.9,
+"<MR-1>": 2893527.59,
+"<MR>": 3017882.08,
+"TOTAL (ÚLTIMOS 12 MESES)": 95710407,
+"PREVISÃO ATUALIZADA 2026": 93561914
+}
+],
+[
+"RREO3ReceitaDeServicos",
+"Receita de Serviços",
+{
+"<MR-11>": 193484,
+"<MR-10>": 1032017.41,
+"<MR-9>": 529304.29,
+"<MR-8>": 451844.54,
+"<MR-7>": 713074.68,
+"<MR-6>": 374146.99,
+"<MR-5>": 311545.35,
+"<MR-4>": 344921.32,
+"<MR-3>": 437595.12,
+"<MR-2>": 453865.08,
+"<MR-1>": 519179.6,
+"<MR>": 747088.53,
+"TOTAL (ÚLTIMOS 12 MESES)": 6108066.91,
+"PREVISÃO ATUALIZADA 2026": 3066882.8
+}
+],
+[
+"RREO3TransferenciasCorrentes",
+"Transferências Correntes",
+{
+"<MR-11>": 196425295.02,
+"<MR-10>": 255722556.84,
+"<MR-9>": 201676574.75,
+"<MR-8>": 212574672.75,
+"<MR-7>": 227425049.02,
+"<MR-6>": 207843345.75,
+"<MR-5>": 220379734.92,
+"<MR-4>": 209134082.93,
+"<MR-3>": 244734521.89,
+"<MR-2>": 216676878.52,
+"<MR-1>": 221755933.13,
+"<MR>": 196971102.18,
+"TOTAL (ÚLTIMOS 12 MESES)": 2611319747.7,
+"PREVISÃO ATUALIZADA 2026": 2597029572.41
+}
+],
+[
+"RREO3CotaParteDoFPM",
+"Cota-Parte do FPM",
+{
+"<MR-11>": 23729359.2,
+"<MR-10>": 38213110.42,
+"<MR-9>": 24277043.92,
+"<MR-8>": 30523517.05,
+"<MR-7>": 18483837.06,
+"<MR-6>": 21762922.57,
+"<MR-5>": 26340045.74,
+"<MR-4>": 27751644.72,
+"<MR-3>": 29511347.55,
+"<MR-2>": 16418954.8,
+"<MR-1>": 37960622.07,
+"<MR>": 19050248.59,
+"TOTAL (ÚLTIMOS 12 MESES)": 314022653.69,
+"PREVISÃO ATUALIZADA 2026": 257352482
+}
+],
+[
+"RREO3CotaParteDoICMS",
+"Cota-Parte do ICMS",
+{
+"<MR-11>": 42129867.22,
+"<MR-10>": 51987719.56,
+"<MR-9>": 41676913.02,
+"<MR-8>": 34859555.93,
+"<MR-7>": 47951954.34,
+"<MR-6>": 42048950.86,
+"<MR-5>": 38688368.57,
+"<MR-4>": 34077028.75,
+"<MR-3>": 53271104.71,
+"<MR-2>": 44501696.75,
+"<MR-1>": 47687415.79,
+"<MR>": 47060284.99,
+"TOTAL (ÚLTIMOS 12 MESES)": 525940860.49,
+"PREVISÃO ATUALIZADA 2026": 498999999
+}
+],
+[
+"RREO3CotaParteDoIPVA",
+"Cota-Parte do IPVA",
+{
+"<MR-11>": 7784043.57,
+"<MR-10>": 8582739.95,
+"<MR-9>": 10878295.15,
+"<MR-8>": 10929437.85,
+"<MR-7>": 31039857.93,
+"<MR-6>": 31524699.81,
+"<MR-5>": 34395666.51,
+"<MR-4>": 26435691.78,
+"<MR-3>": 22929715.47,
+"<MR-2>": 16558109.62,
+"<MR-1>": 15788124.33,
+"<MR>": 12222580.95,
+"TOTAL (ÚLTIMOS 12 MESES)": 229068962.92,
+"PREVISÃO ATUALIZADA 2026": 208106483
+}
+],
+[
+"RREO3CotaParteDoITR",
+"Cota-Parte do ITR",
+{
+"<MR-11>": 36054.99,
+"<MR-10>": 21857.43,
+"<MR-9>": 13860.09,
+"<MR-8>": 4763.69,
+"<MR-7>": 52262.94,
+"<MR-6>": 8343.61,
+"<MR-5>": 12193.26,
+"<MR-4>": 15519.6,
+"<MR-3>": 9289.09,
+"<MR-2>": 34079.74,
+"<MR-1>": 36327.32,
+"<MR>": 514258.26,
+"TOTAL (ÚLTIMOS 12 MESES)": 758810.02,
+"PREVISÃO ATUALIZADA 2026": 156822
+}
+],
+[
+"RREO3TransferenciasDaLC611989",
+"Transferências da LC nº 61/1989",
+{
+"<MR-11>": 392597.17,
+"<MR-10>": 337363.8,
+"<MR-9>": 310009.15,
+"<MR-8>": 294146.99,
+"<MR-7>": 263418.41,
+"<MR-6>": 283404.36,
+"<MR-5>": 263854.88,
+"<MR-4>": 414815.75,
+"<MR-3>": 388496.84,
+"<MR-2>": 361777.31,
+"<MR-1>": 285889.09,
+"<MR>": 351135.29,
+"TOTAL (ÚLTIMOS 12 MESES)": 3946909.04,
+"PREVISÃO ATUALIZADA 2026": 4300000
+}
+],
+[
+"RREO3TransferenciasDoFUNDEB",
+"Transferências do FUNDEB",
+{
+"<MR-11>": 46255674.99,
+"<MR-10>": 56082799.88,
+"<MR-9>": 50288163.83,
+"<MR-8>": 46514084.82,
+"<MR-7>": 55583378.17,
+"<MR-6>": 51468326.54,
+"<MR-5>": 50445023.79,
+"<MR-4>": 46455006.75,
+"<MR-3>": 57367269.29,
+"<MR-2>": 52027774.74,
+"<MR-1>": 52676112.95,
+"<MR>": 56465551.03,
+"TOTAL (ÚLTIMOS 12 MESES)": 621629166.78,
+"PREVISÃO ATUALIZADA 2026": 612549205.57
+}
+],
+[
+"RREO3OutrasTransferenciasCorrentes",
+"Outras Transferências Correntes",
+{
+"<MR-11>": 76097697.88,
+"<MR-10>": 100496965.8,
+"<MR-9>": 74232289.59,
+"<MR-8>": 89449166.42,
+"<MR-7>": 74050340.17,
+"<MR-6>": 60746698,
+"<MR-5>": 70234582.17,
+"<MR-4>": 73984375.58,
+"<MR-3>": 81257298.94,
+"<MR-2>": 86774485.56,
+"<MR-1>": 67321441.58,
+"<MR>": 61307043.07,
+"TOTAL (ÚLTIMOS 12 MESES)": 915952384.76,
+"PREVISÃO ATUALIZADA 2026": 1015564580.84
+}
+],
+[
+"RREO3OutrasReceitasCorrentes",
+"Outras Receitas Correntes",
+{
+"<MR-11>": 13833166.24,
+"<MR-10>": 14056022.23,
+"<MR-9>": 10089206.15,
+"<MR-8>": 10082246.19,
+"<MR-7>": 10270115.06,
+"<MR-6>": 14449435.33,
+"<MR-5>": 14200355.46,
+"<MR-4>": 15496167.95,
+"<MR-3>": 12766864.43,
+"<MR-2>": 11995586,
+"<MR-1>": 14804834.5,
+"<MR>": 8781851.85,
+"TOTAL (ÚLTIMOS 12 MESES)": 150825851.39,
+"PREVISÃO ATUALIZADA 2026": 254644297.96
+}
+],
+[
+"DeducoesDaReceitaCorrenteLiquida",
+"DEDUÇÕES (II)",
+{
+"<MR-11>": 42610223.68,
+"<MR-10>": 59145380.41,
+"<MR-9>": 42651364.59,
+"<MR-8>": 47253478.6,
+"<MR-7>": 32672594.01,
+"<MR-6>": 32224351.34,
+"<MR-5>": 37833973.83,
+"<MR-4>": 33593304.45,
+"<MR-3>": 40395663.79,
+"<MR-2>": 37765538.84,
+"<MR-1>": 46256901.4,
+"<MR>": 27389610.75,
+"TOTAL (ÚLTIMOS 12 MESES)": 479792385.69,
+"PREVISÃO ATUALIZADA 2026": 547186603
+}
+],
+[
+"ContribuicaoDoServidorParaOPlanoDePrevidencia",
+"Contrib. do Servidor para o Plano de Previdência",
+{
+"<MR-11>": 12530939.28,
+"<MR-10>": 19705666.52,
+"<MR-9>": 14052623.6,
+"<MR-8>": 11620488.68,
+"<MR-7>": 11577453.49,
+"<MR-6>": 11623604.57,
+"<MR-5>": 11943281.48,
+"<MR-4>": 12070172.66,
+"<MR-3>": 12338534.12,
+"<MR-2>": 12280413.5,
+"<MR-1>": 12752802.33,
+"<MR>": 12050634.95,
+"TOTAL (ÚLTIMOS 12 MESES)": 154546615.18,
+"PREVISÃO ATUALIZADA 2026": 249777215
+}
+],
+[
+"CompensacaoFinanceiraEntreRegimesPrevidencia",
+"Compensações Financ. entre Regimes Previdência",
+{
+"<MR-11>": 1181024.38,
+"<MR-10>": 2209974.18,
+"<MR-9>": 1756325.94,
+"<MR-8>": 1101732.58,
+"<MR-7>": 1282477.53,
+"<MR-6>": 1142402.21,
+"<MR-5>": 1138186.39,
+"<MR-4>": 1137350.69,
+"<MR-3>": 1351937.3,
+"<MR-2>": 2743706.05,
+"<MR-1>": 2400191.65,
+"<MR>": 12133.19,
+"TOTAL (ÚLTIMOS 12 MESES)": 17457442.09,
+"PREVISÃO ATUALIZADA 2026": 32795000
+}
+],
+[
+"RendimentosDeAplicacoesDeRecursosPrevidenciarios",
+"Rendimentos de Aplicações de Recursos Previdenciários",
+{
+"<MR-11>": 14083875.97,
+"<MR-10>": 19687034.91,
+"<MR-9>": 11411190.9,
+"<MR-8>": 19208973.16,
+"<MR-7>": 254397.02,
+"<MR-6>": 332680.5,
+"<MR-5>": 4812480.3,
+"<MR-4>": 2646841.14,
+"<MR-3>": 7892493.98,
+"<MR-2>": 7166495.8,
+"<MR-1>": 13196838.7,
+"<MR>": -512858.89,
+"TOTAL (ÚLTIMOS 12 MESES)": 100180443.49,
+"PREVISÃO ATUALIZADA 2026": 75260000
+}
+],
+[
+"DeducaoDeReceitaParaFormacaoDoFUNDEB",
+"Dedução de Receita para Formação do FUNDEB",
+{
+"<MR-11>": 14814384.05,
+"<MR-10>": 17542704.8,
+"<MR-9>": 15431224.15,
+"<MR-8>": 15322284.18,
+"<MR-7>": 19558265.97,
+"<MR-6>": 19125664.06,
+"<MR-5>": 19940025.66,
+"<MR-4>": 17738939.96,
+"<MR-3>": 18812698.39,
+"<MR-2>": 15574923.49,
+"<MR-1>": 17907068.72,
+"<MR>": 15839701.5,
+"TOTAL (ÚLTIMOS 12 MESES)": 207607884.93,
+"PREVISÃO ATUALIZADA 2026": 189354388
+}
+],
+[
+"RREO3ReceitaCorrenteLiquida",
+"RECEITA CORRENTE LÍQUIDA (III) = (I - II)",
+{
+"<MR-11>": 316545876.42,
+"<MR-10>": 458597425.2,
+"<MR-9>": 336840568.08,
+"<MR-8>": 312299794.35,
+"<MR-7>": 483357567.79,
+"<MR-6>": 341210242.2,
+"<MR-5>": 348814975.49,
+"<MR-4>": 346026595.91,
+"<MR-3>": 392725859.69,
+"<MR-2>": 345338434.09,
+"<MR-1>": 358358518.78,
+"<MR>": 335664162.97,
+"TOTAL (ÚLTIMOS 12 MESES)": 4375780020.97,
+"PREVISÃO ATUALIZADA 2026": 4434139574.17
+}
+],
+[
+"RREO3TransferenciasObrigatoriasDaUniaoRelativasAsEmendasIndividuais",
+"( - ) Transferências obrigatórias da União relativas às emendas individuais (art. 166-A, § 1º, da CF) (IV)",
+{
+"<MR-10>": 4537992,
+"<MR-8>": 22275984,
+"<MR-4>": 2950000,
+"TOTAL (ÚLTIMOS 12 MESES)": 29763976,
+"PREVISÃO ATUALIZADA 2026": 57500000
+}
+],
+[
+"RREO3ReceitaCorrenteLiquidaAjustadaParaCalculoDosLimitesDeEndividamento",
+"RECEITA CORRENTE LÍQUIDA AJUSTADA PARA CÁLCULO DOS LIMITES DE ENDIVIDAMENTO (V) = (III - IV)",
+{
+"<MR-11>": 316545876.42,
+"<MR-10>": 454059433.2,
+"<MR-9>": 336840568.08,
+"<MR-8>": 290023810.35,
+"<MR-7>": 483357567.79,
+"<MR-6>": 341210242.2,
+"<MR-5>": 348814975.49,
+"<MR-4>": 343076595.91,
+"<MR-3>": 392725859.69,
+"<MR-2>": 345338434.09,
+"<MR-1>": 358358518.78,
+"<MR>": 335664162.97,
+"TOTAL (ÚLTIMOS 12 MESES)": 4346016044.97,
+"PREVISÃO ATUALIZADA 2026": 4376639574.17
+}
+],
+[
+"RREO3TransferenciasObrigatoriasDaUniaoRelativasAsEmendasDeBancada",
+"( - ) Transferências obrigatórias da União relativas às emendas de bancada (art. 166, § 16, da CF) (VI)",
+{
+"<MR-11>": 13902972,
+"<MR-10>": 27794263,
+"<MR-8>": 4490851,
+"TOTAL (ÚLTIMOS 12 MESES)": 46188086,
+"PREVISÃO ATUALIZADA 2026": 41500000
+}
+],
+[
+"RREO3TransferenciasDaUniaoRelativasARemuneracaoDosAgentesComunitariosDeSaude",
+"( - ) Transferências da União relativas  a remuneração dos agentes comunitários de saúde e de combate às endemias (CF, art. 198, §11) (VII)",
+{
+"<MR-11>": 2689896,
+"<MR-10>": 5610528,
+"<MR-9>": 2995608,
+"<MR-8>": 2904832,
+"<MR-7>": 2914558,
+"<MR-6>": 2914558,
+"<MR-5>": 3031270,
+"<MR-4>": 3031270,
+"<MR-3>": 3031270,
+"<MR-2>": 3031270,
+"<MR-1>": 3031270,
+"<MR>": 3031270,
+"TOTAL (ÚLTIMOS 12 MESES)": 38217600,
+"PREVISÃO ATUALIZADA 2026": 33814000
+}
+],
+[
+"RREO3ReceitaCorrenteLiquidaAjustadaParaCalculoDosLimitesDaDespesaComPessoal",
+"RECEITA CORRENTE LÍQUIDA AJUSTADA PARA CÁLCULO DOS LIMITES DA DESPESA COM PESSOAL (IX) = (V - VI - VII - VIII)",
+{
+"<MR-11>": 299953008.42,
+"<MR-10>": 420654642.2,
+"<MR-9>": 333844960.08,
+"<MR-8>": 282628127.35,
+"<MR-7>": 480443009.79,
+"<MR-6>": 338295684.2,
+"<MR-5>": 345783705.49,
+"<MR-4>": 340045325.91,
+"<MR-3>": 389694589.69,
+"<MR-2>": 342307164.09,
+"<MR-1>": 355327248.78,
+"<MR>": 332632892.97,
+"TOTAL (ÚLTIMOS 12 MESES)": 4261610358.97,
+"PREVISÃO ATUALIZADA 2026": 4301325574.17
+}
+]
+]
+},
+"rreo1_2026_5": {
+"colunas": [
+"PREVISÃO INICIAL",
+"PREVISÃO ATUALIZADA (a)",
+"No Bimestre (b)",
+"% (b/a)",
+"Até o Bimestre (c)",
+"% (c/a)",
+"SALDO (a-c)",
+"DOTAÇÃO INICIAL (d)",
+"DOTAÇÃO ATUALIZADA (e)",
+"DESPESAS EMPENHADAS NO BIMESTRE",
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)",
+"SALDO (g) = (e-f)",
+"DESPESAS LIQUIDADAS NO BIMESTRE",
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)",
+"SALDO (i) = (e-h)",
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)"
+],
+"contas": [
+[
+"ReceitasExcetoIntraOrcamentarias",
+"RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)",
+{
+"PREVISÃO INICIAL": 4784900099,
+"PREVISÃO ATUALIZADA (a)": 4880141430.09,
+"No Bimestre (b)": 735602947.12,
+"% (b/a)": 15.07,
+"Até o Bimestre (c)": 3838526720.23,
+"% (c/a)": 78.66,
+"SALDO (a-c)": 1041614709.86
+}
+],
+[
+"ReceitasCorrentes",
+"RECEITAS CORRENTES",
+{
+"PREVISÃO INICIAL": 4716077765,
+"PREVISÃO ATUALIZADA (a)": 4791971789.17,
+"No Bimestre (b)": 733922423.68,
+"% (b/a)": 15.32,
+"Até o Bimestre (c)": 3808103060.9,
+"% (c/a)": 79.47,
+"SALDO (a-c)": 983868728.27
+}
+],
+[
+"ReceitaTributaria",
+"IMPOSTOS, TAXAS E CONTRIBUIÇÕES DE MELHORIA",
+{
+"PREVISÃO INICIAL": 1601682087,
+"PREVISÃO ATUALIZADA (a)": 1601682087,
+"No Bimestre (b)": 257820859.85,
+"% (b/a)": 16.1,
+"Até o Bimestre (c)": 1359014528.12,
+"% (c/a)": 84.85,
+"SALDO (a-c)": 242667558.88
+}
+],
+[
+"Impostos",
+"Impostos",
+{
+"PREVISÃO INICIAL": 1453155073,
+"PREVISÃO ATUALIZADA (a)": 1453155073,
+"No Bimestre (b)": 247171568.1,
+"% (b/a)": 17.01,
+"Até o Bimestre (c)": 1266296674.33,
+"% (c/a)": 87.14,
+"SALDO (a-c)": 186858398.67
+}
+],
+[
+"Taxas",
+"Taxas",
+{
+"PREVISÃO INICIAL": 148527014,
+"PREVISÃO ATUALIZADA (a)": 148527014,
+"No Bimestre (b)": 10649291.75,
+"% (b/a)": 7.17,
+"Até o Bimestre (c)": 92717853.79,
+"% (c/a)": 62.42,
+"SALDO (a-c)": 55809160.21
+}
+],
+[
+"ReceitaDeContribuicoes",
+"CONTRIBUIÇÕES",
+{
+"PREVISÃO INICIAL": 343977215,
+"PREVISÃO ATUALIZADA (a)": 343977215,
+"No Bimestre (b)": 41564939.38,
+"% (b/a)": 12.08,
+"Até o Bimestre (c)": 206679673.65,
+"% (c/a)": 60.09,
+"SALDO (a-c)": 137297541.35
+}
+],
+[
+"ContribuicoesSociais",
+"Contribuições Sociais",
+{
+"PREVISÃO INICIAL": 249777215,
+"PREVISÃO ATUALIZADA (a)": 249777215,
+"No Bimestre (b)": 24803437.28,
+"% (b/a)": 9.93,
+"Até o Bimestre (c)": 122310009.38,
+"% (c/a)": 48.97,
+"SALDO (a-c)": 127467205.62
+}
+],
+[
+"ContribuicaoDeIluminacaoPublica",
+"Contribuição para o Custeio do Serviço de Iluminação Pública",
+{
+"PREVISÃO INICIAL": 94200000,
+"PREVISÃO ATUALIZADA (a)": 94200000,
+"No Bimestre (b)": 16761502.1,
+"% (b/a)": 17.79,
+"Até o Bimestre (c)": 84369664.27,
+"% (c/a)": 89.56,
+"SALDO (a-c)": 9830335.73
+}
+],
+[
+"ReceitaPatrimonial",
+"RECEITA PATRIMONIAL",
+{
+"PREVISÃO INICIAL": 180926122,
+"PREVISÃO ATUALIZADA (a)": 180926122,
+"No Bimestre (b)": 24703404.88,
+"% (b/a)": 13.65,
+"Até o Bimestre (c)": 130670029.97,
+"% (c/a)": 72.22,
+"SALDO (a-c)": 50256092.03
+}
+],
+[
+"ReceitasImobiliarias",
+"Exploração do Patrimônio Imobiliário do Estado",
+{
+"PREVISÃO INICIAL": 9452452,
+"PREVISÃO ATUALIZADA (a)": 9452452,
+"No Bimestre (b)": 791544.4,
+"% (b/a)": 8.37,
+"Até o Bimestre (c)": 3824962.9,
+"% (c/a)": 40.47,
+"SALDO (a-c)": 5627489.1
+}
+],
+[
+"ReceitasDeValoresMobiliarios",
+"Valores Mobiliários",
+{
+"PREVISÃO INICIAL": 87364208,
+"PREVISÃO ATUALIZADA (a)": 87364208,
+"No Bimestre (b)": 18792045.67,
+"% (b/a)": 21.51,
+"Até o Bimestre (c)": 101493185.81,
+"% (c/a)": 116.17,
+"SALDO (a-c)": -14128977.81
+}
+],
+[
+"ReceitaDeConcessoesEPermissoes",
+"Delegação de Serviços Públicos Mediante Concessão, Permissão, Autorização ou Licença",
+{
+"PREVISÃO INICIAL": 24523786,
+"PREVISÃO ATUALIZADA (a)": 24523786,
+"No Bimestre (b)": 4861336.18,
+"% (b/a)": 19.82,
+"Até o Bimestre (c)": 23836104.33,
+"% (c/a)": 97.2,
+"SALDO (a-c)": 687681.67
+}
+],
+[
+"ExploracaoDeRecursosNaturais",
+"Exploração de Recursos Naturais",
+{
+"No Bimestre (b)": 10440,
+"Até o Bimestre (c)": 337077.6,
+"SALDO (a-c)": -337077.6
+}
+],
+[
+"ReceitaDaCessaoDeDireitos",
+"Cessão de Direitos",
+{
+"PREVISÃO INICIAL": 14711000,
+"PREVISÃO ATUALIZADA (a)": 14711000,
+"No Bimestre (b)": 248038.63,
+"% (b/a)": 1.69,
+"Até o Bimestre (c)": 1178699.33,
+"% (c/a)": 8.01,
+"SALDO (a-c)": 13532300.67
+}
+],
+[
+"OutrasReceitasPatrimoniais",
+"Demais Receitas Patrimoniais",
+{
+"PREVISÃO INICIAL": 44874676,
+"PREVISÃO ATUALIZADA (a)": 44874676,
+"SALDO (a-c)": 44874676
+}
+],
+[
+"ReceitaDeServicos",
+"RECEITA DE SERVIÇOS",
+{
+"PREVISÃO INICIAL": 1190000,
+"PREVISÃO ATUALIZADA (a)": 3066882.8,
+"No Bimestre (b)": 1266268.13,
+"% (b/a)": 41.29,
+"Até o Bimestre (c)": 4882565.5,
+"% (c/a)": 159.2,
+"SALDO (a-c)": -1815682.7
+}
+],
+[
+"ServicosAdministrativosEComerciaisGerais",
+"Serviços Administrativos e Comerciais Gerais",
+{
+"PREVISÃO INICIAL": 48582,
+"PREVISÃO ATUALIZADA (a)": 1925464.8,
+"No Bimestre (b)": 129706.24,
+"% (b/a)": 6.74,
+"Até o Bimestre (c)": 131689.07,
+"% (c/a)": 6.84,
+"SALDO (a-c)": 1793775.73
+}
+],
+[
+"ServicosEAtividadesFinanceiras",
+"Serviços e Atividades Financeiras",
+{
+"No Bimestre (b)": 48274.03,
+"Até o Bimestre (c)": 189882.2,
+"SALDO (a-c)": -189882.2
+}
+],
+[
+"OutrosServicos",
+"Outros Serviços",
+{
+"PREVISÃO INICIAL": 1141418,
+"PREVISÃO ATUALIZADA (a)": 1141418,
+"No Bimestre (b)": 1088287.86,
+"% (b/a)": 95.35,
+"Até o Bimestre (c)": 4560994.23,
+"% (c/a)": 399.59,
+"SALDO (a-c)": -3419576.23
+}
+],
+[
+"TransferenciasCorrentes",
+"TRANSFERÊNCIAS CORRENTES",
+{
+"PREVISÃO INICIAL": 2333668473,
+"PREVISÃO ATUALIZADA (a)": 2407675184.41,
+"No Bimestre (b)": 384980265.09,
+"% (b/a)": 15.99,
+"Até o Bimestre (c)": 1983919600.74,
+"% (c/a)": 82.4,
+"SALDO (a-c)": 423755583.67
+}
+],
+[
+"TransferenciasCorrentesDaUniaoEDeSuasEntidades",
+"Transferências da União e de suas Entidades",
+{
+"PREVISÃO INICIAL": 987806959,
+"PREVISÃO ATUALIZADA (a)": 993606959,
+"No Bimestre (b)": 149155341.22,
+"% (b/a)": 15.01,
+"Até o Bimestre (c)": 746607630.07,
+"% (c/a)": 75.14,
+"SALDO (a-c)": 246999328.93
+}
+],
+[
+"TransferenciasCorrentesDosEstadosEDoDistritoFederalEDeSuasEntidades",
+"Transferências dos Estados e do Distrito Federal e de suas Entidades",
+{
+"PREVISÃO INICIAL": 768873799,
+"PREVISÃO ATUALIZADA (a)": 796251019.84,
+"No Bimestre (b)": 126585306.81,
+"% (b/a)": 15.9,
+"Até o Bimestre (c)": 717093649.31,
+"% (c/a)": 90.06,
+"SALDO (a-c)": 79157370.53
+}
+],
+[
+"TransferenciasCorrentesDeInstituicoesPrivadas",
+"Transferências de Instituições Privadas",
+{
+"PREVISÃO INICIAL": 1488000,
+"PREVISÃO ATUALIZADA (a)": 1488000,
+"No Bimestre (b)": 8100.99,
+"% (b/a)": 0.54,
+"Até o Bimestre (c)": 39872.19,
+"% (c/a)": 2.68,
+"SALDO (a-c)": 1448127.81
+}
+],
+[
+"TransferenciasCorrentesDeOutrasInstituicoesPublicas",
+"Transferências de Outras Instituições Públicas",
+{
+"PREVISÃO INICIAL": 571719715,
+"PREVISÃO ATUALIZADA (a)": 612549205.57,
+"No Bimestre (b)": 109141663.98,
+"% (b/a)": 17.82,
+"Até o Bimestre (c)": 519290691.91,
+"% (c/a)": 84.78,
+"SALDO (a-c)": 93258513.66
+}
+],
+[
+"OutrasTransferenciasCorrentes",
+"Demais Transferências Correntes",
+{
+"PREVISÃO INICIAL": 3780000,
+"PREVISÃO ATUALIZADA (a)": 3780000,
+"No Bimestre (b)": 89852.09,
+"% (b/a)": 2.38,
+"Até o Bimestre (c)": 887757.26,
+"% (c/a)": 23.49,
+"SALDO (a-c)": 2892242.74
+}
+],
+[
+"OutrasReceitasCorrentes",
+"OUTRAS RECEITAS CORRENTES",
+{
+"PREVISÃO INICIAL": 254633868,
+"PREVISÃO ATUALIZADA (a)": 254644297.96,
+"No Bimestre (b)": 23586686.35,
+"% (b/a)": 9.26,
+"Até o Bimestre (c)": 122936662.92,
+"% (c/a)": 48.28,
+"SALDO (a-c)": 131707635.04
+}
+],
+[
+"MultasEJurosDeMora",
+"Multas Administrativas, Contratuais e Judiciais",
+{
+"PREVISÃO INICIAL": 81509372,
+"PREVISÃO ATUALIZADA (a)": 81509372,
+"No Bimestre (b)": 13215602.32,
+"% (b/a)": 16.21,
+"Até o Bimestre (c)": 78628703.86,
+"% (c/a)": 96.47,
+"SALDO (a-c)": 2880668.14
+}
+],
+[
+"IndenizacoesERestituicoes",
+"Indenizações, Restituições e Ressarcimentos",
+{
+"PREVISÃO INICIAL": 25375204,
+"PREVISÃO ATUALIZADA (a)": 25385633.96,
+"No Bimestre (b)": 1804995.58,
+"% (b/a)": 7.11,
+"Até o Bimestre (c)": 10696237.1,
+"% (c/a)": 42.14,
+"SALDO (a-c)": 14689396.86
+}
+],
+[
+"ReceitasCorrentesDiversas",
+"Demais Receitas Correntes",
+{
+"PREVISÃO INICIAL": 147749292,
+"PREVISÃO ATUALIZADA (a)": 147749292,
+"No Bimestre (b)": 8566088.45,
+"% (b/a)": 5.8,
+"Até o Bimestre (c)": 33611721.96,
+"% (c/a)": 22.75,
+"SALDO (a-c)": 114137570.04
+}
+],
+[
+"ReceitasDeCapital",
+"RECEITAS DE CAPITAL",
+{
+"PREVISÃO INICIAL": 68822334,
+"PREVISÃO ATUALIZADA (a)": 88169640.92,
+"No Bimestre (b)": 1680523.44,
+"% (b/a)": 1.91,
+"Até o Bimestre (c)": 30423659.33,
+"% (c/a)": 34.51,
+"SALDO (a-c)": 57745981.59
+}
+],
+[
+"ReceitasDeOperacoesDeCredito",
+"OPERAÇÕES DE CRÉDITO",
+{
+"PREVISÃO ATUALIZADA (a)": 10847306.92,
+"No Bimestre (b)": 252524.69,
+"% (b/a)": 2.33,
+"Até o Bimestre (c)": 11099836.61,
+"% (c/a)": 102.33,
+"SALDO (a-c)": -252529.69
+}
+],
+[
+"OperacoesDeCreditoInternas",
+"Operações de Crédito - Mercado Interno",
+{
+"PREVISÃO ATUALIZADA (a)": 10847306.92,
+"No Bimestre (b)": 252524.69,
+"% (b/a)": 2.33,
+"Até o Bimestre (c)": 11099836.61,
+"% (c/a)": 102.33,
+"SALDO (a-c)": -252529.69
+}
+],
+[
+"AlienacaoDeBens",
+"ALIENAÇÃO DE BENS",
+{
+"Até o Bimestre (c)": 1180500,
+"SALDO (a-c)": -1180500
+}
+],
+[
+"AlienacaoDeBensMoveis",
+"Alienação de Bens Móveis",
+{
+"Até o Bimestre (c)": 1180500,
+"SALDO (a-c)": -1180500
+}
+],
+[
+"TransferenciasDeCapital",
+"TRANSFERÊNCIAS DE CAPITAL",
+{
+"PREVISÃO INICIAL": 68822334,
+"PREVISÃO ATUALIZADA (a)": 77322334,
+"No Bimestre (b)": 1427998.75,
+"% (b/a)": 1.85,
+"Até o Bimestre (c)": 18143322.72,
+"% (c/a)": 23.46,
+"SALDO (a-c)": 59179011.28
+}
+],
+[
+"TransferenciasDeCapitalDaUniaoEDeSuasEntidades",
+"Transferências da União e de suas Entidades",
+{
+"PREVISÃO INICIAL": 68812334,
+"PREVISÃO ATUALIZADA (a)": 68812334,
+"No Bimestre (b)": 917998.75,
+"% (b/a)": 1.33,
+"Até o Bimestre (c)": 3180054.4,
+"% (c/a)": 4.62,
+"SALDO (a-c)": 65632279.6
+}
+],
+[
+"TransferenciasDeCapitalDosEstadosEDoDistritoFederalEDeSuasEntidades",
+"Transferências dos Estados e do Distrito Federal e de suas Entidades",
+{
+"PREVISÃO INICIAL": 10000,
+"PREVISÃO ATUALIZADA (a)": 8510000,
+"No Bimestre (b)": 510000,
+"% (b/a)": 5.99,
+"Até o Bimestre (c)": 14963268.32,
+"% (c/a)": 175.83,
+"SALDO (a-c)": -6453268.32
+}
+],
+[
+"ReceitasIntraOrcamentariasTotal",
+"RECEITAS (INTRA-ORÇAMENTÁRIAS) (II)",
+{
+"PREVISÃO INICIAL": 681727968,
+"PREVISÃO ATUALIZADA (a)": 681727968,
+"No Bimestre (b)": 112896832.38,
+"% (b/a)": 16.56,
+"Até o Bimestre (c)": 576928325.14,
+"% (c/a)": 84.63,
+"SALDO (a-c)": 104799642.86
+}
+],
+[
+"SubtotalDasReceitas",
+"SUBTOTAL DAS RECEITAS (III) = (I + II)",
+{
+"PREVISÃO INICIAL": 5466628067,
+"PREVISÃO ATUALIZADA (a)": 5561869398.09,
+"No Bimestre (b)": 848499779.5,
+"% (b/a)": 15.26,
+"Até o Bimestre (c)": 4415455045.37,
+"% (c/a)": 79.39,
+"SALDO (a-c)": 1146414352.72
+}
+],
+[
+"TotalReceitas",
+"TOTAL DAS RECEITAS (V) = (III + IV)",
+{
+"PREVISÃO INICIAL": 5466628067,
+"PREVISÃO ATUALIZADA (a)": 5561869398.09,
+"No Bimestre (b)": 848499779.5,
+"% (b/a)": 15.26,
+"Até o Bimestre (c)": 4415455045.37,
+"% (c/a)": 79.39,
+"SALDO (a-c)": 1146414352.72
+}
+],
+[
+"TotalReceitasComDeficit",
+"TOTAL COM DÉFICIT (VII) = (V + VI)",
+{
+"PREVISÃO INICIAL": 5466628067,
+"PREVISÃO ATUALIZADA (a)": 5561869398.09,
+"No Bimestre (b)": 848499779.5,
+"% (b/a)": 15.26,
+"Até o Bimestre (c)": 4415455045.37,
+"% (c/a)": 79.39
+}
+],
+[
+"SaldoDeExerciciosAnterioresUtilizadosParaCreditosAdicionais",
+"SALDOS DE EXERCÍCIOS ANTERIORES",
+{
+"PREVISÃO ATUALIZADA (a)": 14719687.31,
+"Até o Bimestre (c)": 14719687.31
+}
+],
+[
+"SuperavitFinanceiro",
+"Superávit Financeiro Utilizado para Créditos Adicionais",
+{
+"PREVISÃO ATUALIZADA (a)": 14719687.31,
+"Até o Bimestre (c)": 14719687.31
+}
+],
+[
+"DespesasExcetoIntraOrcamentarias",
+"DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)",
+{
+"DOTAÇÃO INICIAL (d)": 4762025384,
+"DOTAÇÃO ATUALIZADA (e)": 4866928299.3,
+"DESPESAS EMPENHADAS NO BIMESTRE": 496986641.36,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 3999026209.5,
+"SALDO (g) = (e-f)": 867902089.8,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 724124209.17,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 3540020515.57,
+"SALDO (i) = (e-h)": 1326907783.73,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 3370697826.95
+}
+],
+[
+"DespesasCorrentes",
+"DESPESAS CORRENTES",
+{
+"DOTAÇÃO INICIAL (d)": 4291499565,
+"DOTAÇÃO ATUALIZADA (e)": 4418105277.24,
+"DESPESAS EMPENHADAS NO BIMESTRE": 462185936.59,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 3684717806.55,
+"SALDO (g) = (e-f)": 733387470.69,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 674394549.16,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 3298712245.44,
+"SALDO (i) = (e-h)": 1119393031.8,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 3153552164.48
+}
+],
+[
+"PessoalEEncargosSociais",
+"PESSOAL E ENCARGOS SOCIAIS",
+{
+"DOTAÇÃO INICIAL (d)": 2194645978,
+"DOTAÇÃO ATUALIZADA (e)": 2366708344.66,
+"DESPESAS EMPENHADAS NO BIMESTRE": 258101487.67,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 1976104056.44,
+"SALDO (g) = (e-f)": 390604288.22,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 386516937.82,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 1867239071.84,
+"SALDO (i) = (e-h)": 499469272.82,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 1855202366.17
+}
+],
+[
+"JurosEEncargosDaDivida",
+"JUROS E ENCARGOS DA DÍVIDA",
+{
+"DOTAÇÃO INICIAL (d)": 34632000,
+"DOTAÇÃO ATUALIZADA (e)": 31112000,
+"DESPESAS EMPENHADAS NO BIMESTRE": 6442768.29,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 25554012.55,
+"SALDO (g) = (e-f)": 5557987.45,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 4642768.29,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 23754012.55,
+"SALDO (i) = (e-h)": 7357987.45,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 23754012.55
+}
+],
+[
+"OutrasDespesasCorrentes",
+"OUTRAS DESPESAS CORRENTES",
+{
+"DOTAÇÃO INICIAL (d)": 2062221587,
+"DOTAÇÃO ATUALIZADA (e)": 2020284932.58,
+"DESPESAS EMPENHADAS NO BIMESTRE": 197641680.63,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 1683059737.56,
+"SALDO (g) = (e-f)": 337225195.02,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 283234843.05,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 1407719161.05,
+"SALDO (i) = (e-h)": 612565771.53,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 1274595785.76
+}
+],
+[
+"DespesasDeCapital",
+"DESPESAS DE CAPITAL",
+{
+"DOTAÇÃO INICIAL (d)": 467173819,
+"DOTAÇÃO ATUALIZADA (e)": 448823022.06,
+"DESPESAS EMPENHADAS NO BIMESTRE": 34800704.77,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 314308402.95,
+"SALDO (g) = (e-f)": 134514619.11,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 49729660.01,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 241308270.13,
+"SALDO (i) = (e-h)": 207514751.93,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 217145662.47
+}
+],
+[
+"Investimentos",
+"INVESTIMENTOS",
+{
+"DOTAÇÃO INICIAL (d)": 271036819,
+"DOTAÇÃO ATUALIZADA (e)": 295051622.22,
+"DESPESAS EMPENHADAS NO BIMESTRE": -3724364.57,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 171039815.28,
+"SALDO (g) = (e-f)": 124011806.94,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 24078854.95,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 110913946.74,
+"SALDO (i) = (e-h)": 184137675.48,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 91720140.53
+}
+],
+[
+"AmortizacaoDaDivida",
+"AMORTIZAÇÃO DA DÍVIDA",
+{
+"DOTAÇÃO INICIAL (d)": 196137000,
+"DOTAÇÃO ATUALIZADA (e)": 153771399.84,
+"DESPESAS EMPENHADAS NO BIMESTRE": 38525069.34,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 143268587.67,
+"SALDO (g) = (e-f)": 10502812.17,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 25650805.06,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 130394323.39,
+"SALDO (i) = (e-h)": 23377076.45,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 125425521.94
+}
+],
+[
+"ReservaDeContingencia",
+"RESERVA DE CONTINGÊNCIA",
+{
+"DOTAÇÃO INICIAL (d)": 3352000
+}
+],
+[
+"DespesasIntraOrcamentariasTotal",
+"DESPESAS (INTRA-ORÇAMENTÁRIAS) (IX)",
+{
+"DOTAÇÃO INICIAL (d)": 681808968,
+"DOTAÇÃO ATUALIZADA (e)": 686867071.1,
+"DESPESAS EMPENHADAS NO BIMESTRE": 36965473.99,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 600954526.87,
+"SALDO (g) = (e-f)": 85912544.23,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 119824775.14,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 571835723.91,
+"SALDO (i) = (e-h)": 115031347.19,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 545883346.1
+}
+],
+[
+"SubtotalDasDespesas",
+"SUBTOTAL DAS DESPESAS (X) = (VIII + IX)",
+{
+"DOTAÇÃO INICIAL (d)": 5443834352,
+"DOTAÇÃO ATUALIZADA (e)": 5553795370.4,
+"DESPESAS EMPENHADAS NO BIMESTRE": 533952115.35,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 4599980736.37,
+"SALDO (g) = (e-f)": 953814634.03,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 843948984.31,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 4111856239.48,
+"SALDO (i) = (e-h)": 1441939130.92,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 3916581173.05
+}
+],
+[
+"TotalDespesas",
+"TOTAL DAS DESPESAS (XII) = (X + XI)",
+{
+"DOTAÇÃO INICIAL (d)": 5443834352,
+"DOTAÇÃO ATUALIZADA (e)": 5553795370.4,
+"DESPESAS EMPENHADAS NO BIMESTRE": 533952115.35,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 4599980736.37,
+"SALDO (g) = (e-f)": 953814634.03,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 843948984.31,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 4111856239.48,
+"SALDO (i) = (e-h)": 1441939130.92,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 3916581173.05
+}
+],
+[
+"Superavit",
+"SUPERÁVIT (XIII)",
+{
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 303598805.89,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 498873872.32
+}
+],
+[
+"TotalDespesasComSuperavit",
+"TOTAL COM SUPERÁVIT (XIV) = (XII + XIII)",
+{
+"DOTAÇÃO INICIAL (d)": 5443834352,
+"DOTAÇÃO ATUALIZADA (e)": 5553795370.4,
+"DESPESAS EMPENHADAS NO BIMESTRE": 533952115.35,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 4599980736.37,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 843948984.31,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 4415455045.37,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 4415455045.37
+}
+],
+[
+"ReservaDoRPPS",
+"RESERVA DO RPPS",
+{
+"DOTAÇÃO INICIAL (d)": 22793715,
+"DOTAÇÃO ATUALIZADA (e)": 22793715,
+"SALDO (g) = (e-f)": 22793715,
+"SALDO (i) = (e-h)": 22793715
+}
+],
+[
+"ReceitasIntraOrcamentarias",
+"RECEITAS (INTRA-ORÇAMENTÁRIAS) (II)",
+{
+"PREVISÃO INICIAL": 681727968,
+"PREVISÃO ATUALIZADA (a)": 681727968,
+"No Bimestre (b)": 112896832.38,
+"% (b/a)": 16.56,
+"Até o Bimestre (c)": 576928325.14,
+"% (c/a)": 84.63,
+"SALDO (a-c)": 104799642.86
+}
+],
+[
+"ReceitasCorrentesIntra",
+"RECEITAS CORRENTES",
+{
+"PREVISÃO INICIAL": 681727968,
+"PREVISÃO ATUALIZADA (a)": 681727968,
+"No Bimestre (b)": 112896832.38,
+"% (b/a)": 16.56,
+"Até o Bimestre (c)": 576928325.14,
+"% (c/a)": 84.63,
+"SALDO (a-c)": 104799642.86
+}
+],
+[
+"ReceitaDeContribuicoesIntra",
+"CONTRIBUIÇÕES",
+{
+"PREVISÃO INICIAL": 176653782,
+"PREVISÃO ATUALIZADA (a)": 176653782,
+"No Bimestre (b)": 32606146.44,
+"% (b/a)": 18.46,
+"Até o Bimestre (c)": 163284991.12,
+"% (c/a)": 92.43,
+"SALDO (a-c)": 13368790.88
+}
+],
+[
+"ContribuicoesSociaisIntra",
+"Contribuições Sociais",
+{
+"PREVISÃO INICIAL": 176653782,
+"PREVISÃO ATUALIZADA (a)": 176653782,
+"No Bimestre (b)": 32606146.44,
+"% (b/a)": 18.46,
+"Até o Bimestre (c)": 163284991.12,
+"% (c/a)": 92.43,
+"SALDO (a-c)": 13368790.88
+}
+],
+[
+"ReceitaDeServicosIntra",
+"RECEITA DE SERVIÇOS",
+{
+"PREVISÃO INICIAL": 493855000,
+"PREVISÃO ATUALIZADA (a)": 493855000,
+"No Bimestre (b)": 80290685.94,
+"% (b/a)": 16.26,
+"Até o Bimestre (c)": 405130526.25,
+"% (c/a)": 82.03,
+"SALDO (a-c)": 88724473.75
+}
+],
+[
+"ServicosEAtividadesReferentesASaudeIntra",
+"Serviços e Atividades Referentes à Saúde",
+{
+"PREVISÃO INICIAL": 334355000,
+"PREVISÃO ATUALIZADA (a)": 334355000,
+"No Bimestre (b)": 59416745.28,
+"% (b/a)": 17.77,
+"Até o Bimestre (c)": 296091849.92,
+"% (c/a)": 88.56,
+"SALDO (a-c)": 38263150.08
+}
+],
+[
+"OutrosServicosIntra",
+"Outros Serviços",
+{
+"PREVISÃO INICIAL": 159500000,
+"PREVISÃO ATUALIZADA (a)": 159500000,
+"No Bimestre (b)": 20873940.66,
+"% (b/a)": 13.09,
+"Até o Bimestre (c)": 109038676.33,
+"% (c/a)": 68.36,
+"SALDO (a-c)": 50461323.67
+}
+],
+[
+"OutrasReceitasCorrentesIntra",
+"OUTRAS RECEITAS CORRENTES",
+{
+"PREVISÃO INICIAL": 11219186,
+"PREVISÃO ATUALIZADA (a)": 11219186,
+"Até o Bimestre (c)": 8512807.77,
+"% (c/a)": 75.88,
+"SALDO (a-c)": 2706378.23
+}
+],
+[
+"ReceitasCorrentesDiversasIntra",
+"Demais Receitas Correntes",
+{
+"PREVISÃO INICIAL": 11219186,
+"PREVISÃO ATUALIZADA (a)": 11219186,
+"Até o Bimestre (c)": 8512807.77,
+"% (c/a)": 75.88,
+"SALDO (a-c)": 2706378.23
+}
+],
+[
+"DespesasIntraOrcamentarias",
+"DESPESAS (INTRA-ORÇAMENTÁRIAS) (IX)",
+{
+"DOTAÇÃO INICIAL (d)": 681808968,
+"DOTAÇÃO ATUALIZADA (e)": 686867071.1,
+"DESPESAS EMPENHADAS NO BIMESTRE": 36965473.99,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 600954526.87,
+"SALDO (g) = (e-f)": 85912544.23,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 119824775.14,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 571835723.91,
+"SALDO (i) = (e-h)": 115031347.19,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 545883346.1
+}
+],
+[
+"DespesasCorrentesIntra",
+"DESPESAS CORRENTES",
+{
+"DOTAÇÃO INICIAL (d)": 681808968,
+"DOTAÇÃO ATUALIZADA (e)": 679807071.1,
+"DESPESAS EMPENHADAS NO BIMESTRE": 30311138.5,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 594200266.62,
+"SALDO (g) = (e-f)": 85606804.48,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 116637616.62,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 568648565.39,
+"SALDO (i) = (e-h)": 111158505.71,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 542696187.58
+}
+],
+[
+"PessoalEEncargosSociaisIntra",
+"PESSOAL E ENCARGOS SOCIAIS",
+{
+"DOTAÇÃO INICIAL (d)": 187953968,
+"DOTAÇÃO ATUALIZADA (e)": 193066585.01,
+"DESPESAS EMPENHADAS NO BIMESTRE": 16651255.27,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 164619804.01,
+"SALDO (g) = (e-f)": 28446781,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 30177533.93,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 149828530.63,
+"SALDO (i) = (e-h)": 43238054.38,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 134542875.43
+}
+],
+[
+"JurosEEncargosDaDividaIntra",
+"JUROS E ENCARGOS DA DÍVIDA",
+{
+"DOTAÇÃO ATUALIZADA (e)": 1180000,
+"DESPESAS EMPENHADAS NO BIMESTRE": 157679.78,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 157679.78,
+"SALDO (g) = (e-f)": 1022320.22,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 157679.78,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 157679.78,
+"SALDO (i) = (e-h)": 1022320.22,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 157679.78
+}
+],
+[
+"OutrasDespesasCorrentesIntra",
+"OUTRAS DESPESAS CORRENTES",
+{
+"DOTAÇÃO INICIAL (d)": 493855000,
+"DOTAÇÃO ATUALIZADA (e)": 485560486.09,
+"DESPESAS EMPENHADAS NO BIMESTRE": 13502203.45,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 429422782.83,
+"SALDO (g) = (e-f)": 56137703.26,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 86302402.91,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 418662354.98,
+"SALDO (i) = (e-h)": 66898131.11,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 407995632.37
+}
+],
+[
+"DespesasDeCapitalIntra",
+"DESPESAS DE CAPITAL",
+{
+"DOTAÇÃO ATUALIZADA (e)": 7060000,
+"DESPESAS EMPENHADAS NO BIMESTRE": 6654335.49,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 6754260.25,
+"SALDO (g) = (e-f)": 305739.75,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 3187158.52,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 3187158.52,
+"SALDO (i) = (e-h)": 3872841.48,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 3187158.52
+}
+],
+[
+"InvestimentosIntra",
+"INVESTIMENTOS",
+{
+"DOTAÇÃO ATUALIZADA (e)": 200000,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 99924.76,
+"SALDO (g) = (e-f)": 100075.24,
+"SALDO (i) = (e-h)": 200000
+}
+],
+[
+"AmortizacaoDaDividaIntra",
+"AMORTIZAÇÃO DA DÍVIDA",
+{
+"DOTAÇÃO ATUALIZADA (e)": 6860000,
+"DESPESAS EMPENHADAS NO BIMESTRE": 6654335.49,
+"DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)": 6654335.49,
+"SALDO (g) = (e-f)": 205664.51,
+"DESPESAS LIQUIDADAS NO BIMESTRE": 3187158.52,
+"DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)": 3187158.52,
+"SALDO (i) = (e-h)": 3672841.48,
+"DESPESAS PAGAS ATÉ O BIMESTRE (j)": 3187158.52
+}
+]
+]
+},
+"rgf1_2026_2": {
+"colunas": [
+"<MR-11>",
+"<MR-10>",
+"<MR-9>",
+"<MR-8>",
+"<MR-7>",
+"<MR-6>",
+"<MR-5>",
+"<MR-4>",
+"<MR-3>",
+"<MR-2>",
+"<MR-1>",
+"<MR>",
+"TOTAL (ÚLTIMOS 12 MESES) (a)",
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)",
+"Valor",
+"% sobre a RCL Ajustada"
+],
+"contas": [
+[
+"DespesaComPessoalBruta",
+"DESPESA BRUTA COM PESSOAL (I)",
+{
+"<MR-11>": 187467662.49,
+"<MR-10>": 186487485.11,
+"<MR-9>": 162530334.29,
+"<MR-8>": 407312141.73,
+"<MR-7>": 167858596.47,
+"<MR-6>": 184170725.35,
+"<MR-5>": 225145826.85,
+"<MR-4>": 200346458.37,
+"<MR-3>": 203465074.99,
+"<MR-2>": 203785139.41,
+"<MR-1>": 203366218.82,
+"<MR>": 210325297.1,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 2542260960.98,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 5571706
+}
+],
+[
+"DespesaComPessoalAtivoBruta",
+"Pessoal Ativo",
+{
+"<MR-11>": 142258523.83,
+"<MR-10>": 139925996.31,
+"<MR-9>": 118322777.49,
+"<MR-8>": 319172126.5,
+"<MR-7>": 126839972.51,
+"<MR-6>": 140044970.81,
+"<MR-5>": 177483902.74,
+"<MR-4>": 151865860.18,
+"<MR-3>": 151412921.75,
+"<MR-2>": 155037751.43,
+"<MR-1>": 154154011.26,
+"<MR>": 160103509.2,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 1936622324.01,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 921712.51
+}
+],
+[
+"VencimentosVantagensEOutrasDespesasVariaveis",
+"Vencimentos, Vantagens e Outras Despesas Variáveis",
+{
+"<MR-11>": 121946226.68,
+"<MR-10>": 105376054.8,
+"<MR-9>": 102896356.38,
+"<MR-8>": 274904439.27,
+"<MR-7>": 112494296.16,
+"<MR-6>": 128757726.79,
+"<MR-5>": 142974630.69,
+"<MR-4>": 125760545.73,
+"<MR-3>": 132695803.24,
+"<MR-2>": 131747991.61,
+"<MR-1>": 132782320.01,
+"<MR>": 132077482.61,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 1644413873.97,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 838297.17
+}
+],
+[
+"ObrigacoesPatronais",
+"Obrigações Patronais",
+{
+"<MR-11>": 20312297.15,
+"<MR-10>": 34549941.51,
+"<MR-9>": 15426421.11,
+"<MR-8>": 44267687.23,
+"<MR-7>": 14345676.35,
+"<MR-6>": 11287244.02,
+"<MR-5>": 34509272.05,
+"<MR-4>": 26105314.45,
+"<MR-3>": 18717118.51,
+"<MR-2>": 23289759.82,
+"<MR-1>": 21371691.25,
+"<MR>": 28026026.59,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 292208450.04,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 83415.34
+}
+],
+[
+"DespesaComPessoalInativoEPensionistasBruta",
+"Pessoal Inativo e Pensionistas",
+{
+"<MR-11>": 38263318.37,
+"<MR-10>": 38742787.15,
+"<MR-9>": 38717804.88,
+"<MR-8>": 77740064.85,
+"<MR-7>": 39014132.01,
+"<MR-6>": 39726594.66,
+"<MR-5>": 39800526.45,
+"<MR-4>": 39957362.15,
+"<MR-3>": 41533538.71,
+"<MR-2>": 41757485.06,
+"<MR-1>": 41933028.86,
+"<MR>": 42135662.63,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 519322305.78,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 12139.29
+}
+],
+[
+"AposentadoriasReservaEReformas",
+"Aposentadorias, Reserva e Reformas",
+{
+"<MR-11>": 33722574.59,
+"<MR-10>": 33960678.96,
+"<MR-9>": 34093927.79,
+"<MR-8>": 67813367.94,
+"<MR-7>": 34378880.32,
+"<MR-6>": 34852258.99,
+"<MR-5>": 34950812.38,
+"<MR-4>": 35116406.22,
+"<MR-3>": 36510124.89,
+"<MR-2>": 36763347.62,
+"<MR-1>": 36939001.87,
+"<MR>": 37081047.98,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 456182429.55,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 12139.29
+}
+],
+[
+"DespesasPensoesInativosEPensionistas",
+"Pensões",
+{
+"<MR-11>": 4540743.78,
+"<MR-10>": 4782108.19,
+"<MR-9>": 4623877.09,
+"<MR-8>": 9926696.91,
+"<MR-7>": 4635251.69,
+"<MR-6>": 4874335.67,
+"<MR-5>": 4849714.07,
+"<MR-4>": 4840955.93,
+"<MR-3>": 5023413.82,
+"<MR-2>": 4994137.44,
+"<MR-1>": 4994026.99,
+"<MR>": 5054614.65,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 63139876.23
+}
+],
+[
+"DespesaComPessoalDecorrenteDeTerceirizacaoPorSubstituicaoBruta",
+"Outras Despesas de Pessoal decorrentes de Contratos de Terceirização ou de contratação de forma indireta (§ 1º do art. 18 da LRF)",
+{
+"<MR-11>": 6945820.29,
+"<MR-10>": 7818701.65,
+"<MR-9>": 5489751.92,
+"<MR-8>": 10399950.38,
+"<MR-7>": 2004491.95,
+"<MR-6>": 4399159.88,
+"<MR-5>": 7861397.66,
+"<MR-4>": 8523236.04,
+"<MR-3>": 10518614.53,
+"<MR-2>": 6989902.92,
+"<MR-1>": 7279178.7,
+"<MR>": 8086125.27,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 86316331.19,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 4637854.2
+}
+],
+[
+"DespesaComPessoalNaoComputada",
+"DESPESAS NÃO COMPUTADAS (§ 1º do art. 19 da LRF) (II)",
+{
+"<MR-11>": 29149988.56,
+"<MR-10>": 30450284.03,
+"<MR-9>": 32145050.91,
+"<MR-8>": 92563395.73,
+"<MR-7>": 20660998.11,
+"<MR-6>": 24608801.85,
+"<MR-5>": 25717479.61,
+"<MR-4>": 26745619.31,
+"<MR-3>": 27428296.62,
+"<MR-2>": 29245472.75,
+"<MR-1>": 29269712.11,
+"<MR>": 38545394.38,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 406530493.97,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 12139.29
+}
+],
+[
+"DespesaComPessoalNaoComputadaIndenizacaoDemissaoVoluntaria",
+"Indenizações por Demissão e Incentivos à Demissão Voluntária",
+{
+"<MR-11>": 3744273.65,
+"<MR-10>": 2812934.98,
+"<MR-9>": 1238653.21,
+"<MR-8>": 3566234.79,
+"<MR-7>": 1381269.71,
+"<MR-6>": 1902364.16,
+"<MR-5>": 1870471.17,
+"<MR-4>": 2050375.1,
+"<MR-3>": 2510693.79,
+"<MR-2>": 2811837.43,
+"<MR-1>": 2463473.25,
+"<MR>": 3071553.83,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 29424135.07
+}
+],
+[
+"DespesaComPessoalNaoComputadaExerciciosAnterioresAoPeriodoDaApuracao",
+"Despesas de Exercícios Anteriores de Período Anterior ao da Apuração",
+{
+"<MR-11>": 21114.61,
+"<MR-10>": 589177.82,
+"<MR-9>": 40693.55,
+"<MR-8>": 7857330.53,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 8508316.51
+}
+],
+[
+"DespesaComPessoalNaoComputadaInativosEPensionistasComRecursosVinculados",
+"Inativos e Pensionistas com Recursos Vinculados",
+{
+"<MR-11>": 24395346.37,
+"<MR-10>": 24248282.07,
+"<MR-9>": 28065257.92,
+"<MR-8>": 58290824.8,
+"<MR-7>": 18304630.17,
+"<MR-6>": 19994221.92,
+"<MR-5>": 21216923.86,
+"<MR-4>": 22026179.98,
+"<MR-3>": 22206937.64,
+"<MR-2>": 23751058.4,
+"<MR-1>": 24189771.73,
+"<MR>": 32960263.06,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 319649697.92,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 12139.29
+}
+],
+[
+"AgentesComunitariosDeSaudeEDeCombateAsEndemiasComRecursosVinculados",
+"Agentes Comunitários de Saúde e de Combate às Endemias com Recursos Vinculados (CF, art. 198, §11)",
+{
+"<MR-11>": 965997.32,
+"<MR-10>": 957863.33,
+"<MR-9>": 967026.64,
+"<MR-8>": 17130361.64,
+"<MR-7>": 950168.54,
+"<MR-6>": 997654.24,
+"<MR-5>": 915991.67,
+"<MR-4>": 956967.91,
+"<MR-3>": 994402.73,
+"<MR-2>": 1020507.73,
+"<MR-1>": 1001872.34,
+"<MR>": 986286.73,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 27845100.82
+}
+],
+[
+"ParcelaDedutivelReferenteAoPisoSalarialDoEnfermeiroTecnicoDeEnfermagemAuxiliarDeEnfermagemEParteira",
+"Parcela dedutível referente ao piso salarial do Enfermeiro, Técnico de Enfermagem, Auxiliar de Enfermagem e Parteira (ADCT, art. 38, §2º)",
+{
+"<MR-11>": 23256.61,
+"<MR-10>": 1842025.83,
+"<MR-9>": 1833419.59,
+"<MR-8>": 5718643.97,
+"<MR-7>": 24929.69,
+"<MR-6>": 1714561.53,
+"<MR-5>": 1714092.91,
+"<MR-4>": 1712096.32,
+"<MR-3>": 1716262.46,
+"<MR-2>": 1662069.19,
+"<MR-1>": 1614594.79,
+"<MR>": 1527290.76,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 21103243.65
+}
+],
+[
+"DespesaComPessoalLiquida",
+"DESPESA LÍQUIDA COM PESSOAL (III) = (I - II)",
+{
+"<MR-11>": 158317673.93,
+"<MR-10>": 156037201.08,
+"<MR-9>": 130385283.38,
+"<MR-8>": 314748746,
+"<MR-7>": 147197598.36,
+"<MR-6>": 159561923.5,
+"<MR-5>": 199428347.24,
+"<MR-4>": 173600839.06,
+"<MR-3>": 176036778.37,
+"<MR-2>": 174539666.66,
+"<MR-1>": 174096506.71,
+"<MR>": 171779902.72,
+"TOTAL (ÚLTIMOS 12 MESES) (a)": 2135730467.01,
+"INSCRITAS EM RESTOS A PAGAR NÃO PROCESSADOS (b)": 5559566.71
+}
+],
+[
+"ReceitaCorrenteLiquidaLimiteLegal",
+"RECEITA CORRENTE LIQUIDA - RCL (IV)",
+{
+"Valor": 4337474805.4
+}
+],
+[
+"TransferenciasObrigatoriasDaUniaoRelativasAsEmendasIndividuais",
+"(-) Transferências Obrigatórias da União Relativas às Emendas Individuais (art. 166-A, §1º, da CF)",
+{
+"Valor": 40263976
+}
+],
+[
+"TransferenciasObrigatoriasDaUniaoRelativasAsEmendasDeBancada",
+"(-) Transferências obrigatórias da União relativas às emendas de bancada (art. 166, § 16, da CF)",
+{
+"Valor": 63188261
+}
+],
+[
+"TransferenciasDaUniaoRelativasARemuneracaoDosAgentesComunitariosDeSaude",
+"(-) Transferências da União relativas à remuneração dos agentes comunitários de saúde e de combate às endemias (CF, art. 198, §11)",
+{
+"Valor": 37534852
+}
+],
+[
+"ReceitaCorrenteLiquidaAjustada",
+"= RECEITA CORRENTE LÍQUIDA AJUSTADA PARA CÁLCULO DOS LIMITES DA DESPESA COM PESSOAL (V)",
+{
+"Valor": 4196487716.4
+}
+],
+[
+"DespesaComPessoalTotal",
+"DESPESA TOTAL COM PESSOAL - DTP (VI) = (IIIa + IIIb)",
+{
+"Valor": 2141290033.72,
+"% sobre a RCL Ajustada": 51.03
+}
+],
+[
+"LimiteMaximoDespesaComPessoalTotal",
+"LIMITE MÁXIMO (VII) (incisos I, II e III, art. 20 da LRF)",
+{
+"Valor": 2266103366.86,
+"% sobre a RCL Ajustada": 54
+}
+],
+[
+"LimitePrudencialDespesaComPessoalTotal",
+"LIMITE PRUDENCIAL (VIII) = (0,95 x VII) (parágrafo único do art. 22 da LRF)",
+{
+"Valor": 2152798198.52,
+"% sobre a RCL Ajustada": 51.3
+}
+],
+[
+"LimiteDeAlertaDespesaComPessoalTotal",
+"LIMITE DE ALERTA (IX) = (0,90 x VII) (inciso II do §1º do art. 59 da LRF)",
+{
+"Valor": 2039493030.17,
+"% sobre a RCL Ajustada": 48.6
+}
+]
+]
+},
+"rgf2_2026_2": {
+"colunas": [
+"SALDO DO EXERCÍCIO ANTERIOR",
+"Até o 1º Quadrimestre",
+"Até o 2º Quadrimestre"
+],
+"contas": [
+[
+"DividaConsolidada",
+"DÍVIDA CONSOLIDADA - DC (I)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 1258375585.82,
+"Até o 1º Quadrimestre": 1210384222.41,
+"Até o 2º Quadrimestre": 1156068450.05
+}
+],
+[
+"DividaContratual",
+"Dívida Contratual",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 505436539.14,
+"Até o 1º Quadrimestre": 473718434.5,
+"Até o 2º Quadrimestre": 439821373.79
+}
+],
+[
+"RGF2Emprestimos",
+"Empréstimos",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 217747727.9,
+"Até o 1º Quadrimestre": 198885783.07,
+"Até o 2º Quadrimestre": 184287603.76
+}
+],
+[
+"RGF2EmprestimosInternos",
+"Internos",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 217747727.9,
+"Até o 1º Quadrimestre": 198885783.07,
+"Até o 2º Quadrimestre": 184287603.76
+}
+],
+[
+"RGF2Financiamentos",
+"Financiamentos",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 110006810.04,
+"Até o 1º Quadrimestre": 105984994.51,
+"Até o 2º Quadrimestre": 101764785.8
+}
+],
+[
+"RGF2FinanciamentosInternos",
+"Internos",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 110006810.04,
+"Até o 1º Quadrimestre": 105984994.51,
+"Até o 2º Quadrimestre": 101764785.8
+}
+],
+[
+"RGF2ParcelamentoERenegociacaoDeDividas",
+"Parcelamento e Renegociação de Dívidas",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 177682001.2,
+"Até o 1º Quadrimestre": 168847656.92,
+"Até o 2º Quadrimestre": 153768984.23
+}
+],
+[
+"RGF2ParcelamentoERenegociacaoDeDividasDeTributos",
+"De Tributos",
+{
+"Até o 1º Quadrimestre": 201060.05,
+"Até o 2º Quadrimestre": 185780.85
+}
+],
+[
+"RGF2ParcelamentoERenegociacaoDeDividasDeContribuicoesSociaisPrevidenciarias",
+"De Contribuições Previdenciárias",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 130529284.41,
+"Até o 1º Quadrimestre": 125008475.98,
+"Até o 2º Quadrimestre": 113572682.45
+}
+],
+[
+"RGF2ParcelamentoERenegociacaoDeDividasDeContribuicoesSociaisDemaisContribuicoesSociais",
+"De Demais Contribuições Sociais",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 47152716.79,
+"Até o 1º Quadrimestre": 43638120.89,
+"Até o 2º Quadrimestre": 40010520.93
+}
+],
+[
+"PrecatoriosPosterioresA05052000VencidosENaoPagos",
+"Precatórios Posteriores a 05/05/2000 (inclusive) Vencidos e Não Pagos",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 752939046.68,
+"Até o 1º Quadrimestre": 736665787.91,
+"Até o 2º Quadrimestre": 716247076.26
+}
+],
+[
+"DeducoesDaDividaConsolidada",
+"DEDUÇÕES (II)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": -446726855.17,
+"Até o 1º Quadrimestre": -133889340.6,
+"Até o 2º Quadrimestre": -110747027.23
+}
+],
+[
+"RGF2DisponibilidadeDeCaixa",
+"Disponibilidade de Caixa",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": -447110617.17,
+"Até o 1º Quadrimestre": -134273102.6,
+"Até o 2º Quadrimestre": -111130789.23
+}
+],
+[
+"DisponibilidadeDeCaixaBrutaAnexo02",
+"Disponibilidade de Caixa Bruta",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 212838005.7,
+"Até o 1º Quadrimestre": 363764752.22,
+"Até o 2º Quadrimestre": 376910010.22
+}
+],
+[
+"RestosAPagarProcessadosExcetoPrecatorios",
+"(-) Restos a Pagar Processados",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 531937741.8,
+"Até o 1º Quadrimestre": 365257572.07,
+"Até o 2º Quadrimestre": 355761930.18
+}
+],
+[
+"DepositosRestituiveisEValoresVinculados",
+"(-) Depósitos Restituíveis e Valores Vinculados",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 128010881.07,
+"Até o 1º Quadrimestre": 132780282.75,
+"Até o 2º Quadrimestre": 132278869.27
+}
+],
+[
+"DemaisHaveresFinanceiros",
+"Demais Haveres Financeiros",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 383762,
+"Até o 1º Quadrimestre": 383762,
+"Até o 2º Quadrimestre": 383762
+}
+],
+[
+"DividaConsolidadaLiquida",
+"DÍVIDA CONSOLIDADA LÍQUIDA (DCL) (III) = (I - II)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 1705102440.99,
+"Até o 1º Quadrimestre": 1344273563.01,
+"Até o 2º Quadrimestre": 1266815477.28
+}
+],
+[
+"RGF2ReceitaCorrenteLiquida",
+"RECEITA CORRENTE LÍQUIDA - RCL (IV)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 4115970463.59,
+"Até o 1º Quadrimestre": 4197723555.82,
+"Até o 2º Quadrimestre": 4337474805.4
+}
+],
+[
+"TransferenciasObrigatoriasDaUniaoRelativasAsEmendasIndividuais",
+"(-) Transferências Obrigatórias da União Relativas às Emendas Individuais (art. 166-A, § 1º, da CF) (V)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 20375081,
+"Até o 1º Quadrimestre": 39414020,
+"Até o 2º Quadrimestre": 40263976
+}
+],
+[
+"ReceitaCorrenteLiquidaAjustadaParaCalculoDosLimitesDeEndividamento",
+"RECEITA CORRENTE LÍQUIDA AJUSTADA PARA CÁLCULO DOS LIMITES DE ENDIVIDAMENTO (VI) = (IV - V)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 4095595382.59,
+"Até o 1º Quadrimestre": 4158309535.82,
+"Até o 2º Quadrimestre": 4297210829.4
+}
+],
+[
+"PercentualDaDCSobreARCL",
+"% da DC sobre a RCL AJUSTADA (I/VI)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 30.73,
+"Até o 1º Quadrimestre": 29.11,
+"Até o 2º Quadrimestre": 26.9
+}
+],
+[
+"PercentualDaDCLSobreARCL",
+"% da DCL sobre a RCL AJUSTADA (III/VI)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 41.63,
+"Até o 1º Quadrimestre": 32.33,
+"Até o 2º Quadrimestre": 29.48
+}
+],
+[
+"LimiteDefinidoPorResolucaoDoSenadoFederal",
+"LIMITE DEFINIDO POR RESOLUÇÃO DO SENADO FEDERAL",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 4914714459.11,
+"Até o 1º Quadrimestre": 4989971442.98,
+"Até o 2º Quadrimestre": 5156652995.28
+}
+],
+[
+"LimiteDeAlerta",
+"LIMITE DE ALERTA (inciso III do § 1º do art. 59 da LRF)",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 4423243013.2,
+"Até o 1º Quadrimestre": 4490974298.69,
+"Até o 2º Quadrimestre": 4640987695.75
+}
+],
+[
+"RGF2DividaConsolidadaPrevidenciariaPassivoAtuarial",
+"Passivo Atuarial",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 8331122053.97,
+"Até o 1º Quadrimestre": 8331122053.97,
+"Até o 2º Quadrimestre": 8331122053.97
+}
+],
+[
+"RPNaoProcessadosDeExerciciosAnteriores",
+"RP Não-Processados",
+{
+"SALDO DO EXERCÍCIO ANTERIOR": 91826768.12,
+"Até o 1º Quadrimestre": 20473925.98,
+"Até o 2º Quadrimestre": 20473925.98
+}
+]
+]
+},
+"rgf4_2026_2": {
+"colunas": [
+"No Quadrimestre de Referência",
+"Até o Quadrimestre de Referência (a)",
+"VALOR",
+"% SOBRE A RCL AJUSTADA"
+],
+"contas": [
+[
+"OperacoesDeCreditoContratual",
+"Contratual",
+{
+"No Quadrimestre de Referência": 7523288.7,
+"Até o Quadrimestre de Referência (a)": 10847311.92
+}
+],
+[
+"OperacoesDeCreditoContratualInterna",
+"Interna",
+{
+"No Quadrimestre de Referência": 7523288.7,
+"Até o Quadrimestre de Referência (a)": 10847311.92
+}
+],
+[
+"RGF4OperacoesDeCreditoContratualInternaEmprestimos",
+"Empréstimos",
+{
+"No Quadrimestre de Referência": 7523288.7,
+"Até o Quadrimestre de Referência (a)": 10847311.92
+}
+],
+[
+"RGF4OperacoesDeCreditoTotal",
+"TOTAL (III)",
+{
+"No Quadrimestre de Referência": 7523288.7,
+"Até o Quadrimestre de Referência (a)": 10847311.92
+}
+],
+[
+"RGF4ReceitaCorrenteLiquida",
+"RECEITA CORRENTE LÍQUIDA - RCL (IV)",
+{
+"VALOR": 4337474805.4
+}
+],
+[
+"TransferenciasObrigatoriasDaUniaoRelativasAsEmendasIndividuais",
+"(-) Transferências Obrigatórias da União Relativas às Emendas Individuais (art. 166-A, §1º, da CF) (V)",
+{
+"VALOR": 40263976
+}
+],
+[
+"ReceitaCorrenteLiquidaAjustadaParaCalculoDosLimitesDeEndividamento",
+"RECEITA CORRENTE LÍQUIDA AJUSTADA PARA CÁLCULO DOS LIMITES DE ENDIVIDAMENTO (VI) = (IV - V)",
+{
+"VALOR": 4297210829.4
+}
+],
+[
+"TotalConsideradoParaFinsDaApuracaoDoCumprimentoDoLimiteOperacoesDeCredito",
+"TOTAL CONSIDERADO PARA FINS DA APURAÇÃO DO CUMPRIMENTO DO LIMITE (VIII) = (IIIa + VII - Ia - IIa)",
+{
+"VALOR": 10847311.92,
+"% SOBRE A RCL AJUSTADA": 0.25
+}
+],
+[
+"LimiteGeralDefinidoPorResolucaoDoSenadoFederalParaAsOperacoesDeCreditoInternasEExternas",
+"LIMITE GERAL DEFINIDO POR RESOLUÇÃO DO SENADO FEDERAL PARA AS OPERAÇÕES DE CRÉDITO INTERNAS E EXTERNAS",
+{
+"VALOR": 687553732.7,
+"% SOBRE A RCL AJUSTADA": 16
+}
+],
+[
+"LimiteDeAlertaOperacoesCredito",
+"LIMITE DE ALERTA (inciso III do § 1º do art. 59 da LRF)",
+{
+"VALOR": 618798359.43,
+"% SOBRE A RCL AJUSTADA": 14.4
+}
+],
+[
+"LimiteDefinidoPorResolucaoDoSenadoFederalParaAsOperacoesDeCreditoPorAntecipacaoDaReceitaOrcamentaria",
+"LIMITE DEFINIDO POR RESOLUÇÃO DO SENADO FEDERAL PARA AS OPERAÇÕES DE CRÉDITO POR ANTECIPAÇÃO DA RECEITA ORÇAMENTÁRIA",
+{
+"VALOR": 300804758.06,
+"% SOBRE A RCL AJUSTADA": 7
+}
+]
+]
+},
+"rreo3_2026_6": {
+"colunas": [],
+"contas": []
+}
+}

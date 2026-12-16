@@ -1,0 +1,51 @@
+rreo3_2026_5 430
+rreo1_2026_5 502
+rgf1_2026_2 210
+rgf2_2026_2 80
+rgf4_2026_2 19
+rreo3_2026_6 0
+== credores?per_page=3&exercicio=2025 200
+{"success":true,"exercicio":"2025","filtros_aplicados":[],"dados":{"current_page":1,"data":[{"id":27025,"codigo":"26562272000179","descricao":"FUNDO MUNICIPAL DE PREVIDENCIA SOCIAL DOS SERVIDORES DE CUIABA - CUIABA-PREV","credor":"FUNDO MUNICIPAL DE PREVIDENCIA SOCIAL DOS SERVIDORES DE CUIABA - CUIABA-PREV","cpf_cnpj":"26562272000179","valor_empenhado":"693211262.68","valor_liquidado":"693190041.04","valor_pago":"540067083.36","valor_retencao":"142705367.24","exercicio":"2025","codigo_entidade":"1113125","codigo_entidade_portal":"1","ativo":true,"sincronizado_em":"2026-08-26T12:34:19.000000Z","created_at":"2026-04-20T15:36:52.000000Z","updated_at":"2026-08-26T12:34:19.000000Z"},{"id":26616,"codigo":"15084338000146","descricao":"SECRETARIA MUNICIPAL DE SAUDE","credor":"SECRETARIA MUNICIPAL DE SAUDE","cpf_cnpj":"15084338000146","valor_empenhado":"604957835.35","valor_liquidado":"604957835.35","valor_pago":"453951610.06","valor_retencao":"148482300.26","exercicio":"2025","codigo_entidade":"1113125","codigo_entidade_portal":"1","ativo":true,"sincronizado_em":"2026-08-26T12:34:10.000000Z","created_at":"2026-04-20T15:36:51.000000Z","updated_at":"2026-08-26T12:34:10.000000Z"},{"id":27995,"codigo":"00724394000120","descricao":"FUNDO \u00daNICO MUNCIPAL DE EDUCA\u00c7\u00c3O","credor":"FUNDO \u00daNICO MUNCIPAL DE EDUCA\u00c7\u00c3O","cpf_cnpj":"00724394000120","valor_empenhado":"591940718.73","valor_liquidado":"591011375.47","valor_pago":"399969716.13","valor_retencao":"180393817.60"
+== credores?per_page=3&ordem=valor_pago&direcao=desc 200
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Transparencia</title>
+  <base href="/portaltransparencia/transparencia/">  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="https://www.google.com/recaptcha/api.js?render=reCAPTCHA_site_key"></script>
+  
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <script>
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+    ga('create', 'UA-123875924-1', 'auto');
+    ga('send', 'pageview');
+  </script>
+
+  <script src='https://www.google.com/recaptcha/api.js' async defer></script>
+
+<link rel="stylesheet" href="styles.d4b22eab4f5513d9901c.css"></head>
+<body>
+	<div vw class="enabled">
+		<div vw-access-button class="active"></div>
+			<div vw-plugin-wrapper>
+				<div class="vw-plugin-top-wrapper">
+			</div>
+		</div>
+	</div>
+	<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+	<script>
+		new window.VLibras.Widget('https://vlibras.gov.br/app');
+	</script>
+
+	<app-root></app-root>
+<script type="text/javascript" src="runtime.26209474bfa8dc87a77c.js"></script><script type="text/javascript" src="po
+== despesa-funcional-hierarquia?exercicio=2026&codigo_entidade=1113125 200
+[{"ColunaId":4,"ColunaIdChar":"04","ColunaDescricao":"ADMINISTRA\u00c7\u00c3O","ColunaValor1":424222753.68,"ColunaValor2":459418812.34,"ColunaValor3":310438746.8,"ColunaValor4":283654973.12,"ColunaValor5":269328495.11,"ColunaValor6":0,"ColunaValor7":0,"hasChildren":true,"children":[]},{"ColunaId":20,"ColunaIdChar":"20","ColunaDescricao":"AGRICULTURA","ColunaValor1":3812009,"ColunaValor2":4315964.38,"ColunaValor3":1942700.18,"ColunaValor4":1016351.54,"ColunaValor5":689446.45,"ColunaValor6":0,"ColunaValor7":0,"hasChildren":true,"children":[]},{"ColunaId":8,"ColunaIdChar":"08","ColunaDescricao":"ASSIST\u00caNCIA SOCIAL","ColunaValor1":131531520,"ColunaValor2":143026141.38,"ColunaValor3":106876827.92,"ColunaValor4":101625221.97,"ColunaValor5":95101202.77,"ColunaValor6":0,"ColunaValor7":0,"hasChildren":true,"children":[]},{"ColunaId":23,"ColunaIdChar":"23","ColunaDescricao":"COM\u00c9RCIO E SERVI\u00c7OS","ColunaValor1":22902379,"ColunaValor2":24203430.07,"ColunaValor3":17419698.85,"ColunaValor4":15643042.28,"ColunaValor5":14956709.48,"ColunaValor6":0,"ColunaValor7":0,"hasChildren":true,"children":[]},{"ColunaId":13,"ColunaIdChar":"13","ColunaDescricao":"CULTURA","ColunaValor1":15054000,"ColunaValor2":20593777.76,"ColunaValor3":17848657.13,"ColunaValor4":16012750.11,"ColunaValor5":14198037.89,"ColunaValor6":0,"ColunaValor7":0,"hasChildren":true,"children":[]},{"ColunaId":27,"ColunaIdChar":"27","ColunaDescricao":"DESPORTO E LAZER","ColunaValor1":6246000,"ColunaValor2":7999455.91,"C
+5 páginas de empenhos em 2.9 s 1099359 bytes
