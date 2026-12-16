@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from classificar import classificar, GRUPOS
 from enderecos import analisar, tipo_pedido, base
+from site_prefeitura import montar as montar_prefeitura
 from orcamento import categoria_norma, TIPOS_LEI, NOMES_NAO_CONTA, ORCAMENTO, alvo_emenda, destino_emenda
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
@@ -220,6 +221,13 @@ print("repetidos: ruas", sum(1 for x in REP if x[0] == "r"), "bairro inteiro", s
 for f in ("lugares.json", "repetidos.json"):
     print(f, round(os.path.getsize(os.path.join(SAIDA, f))/1e6, 2), "MB")
 
+# Prefeitura (robo/prefeitura.py, release "prefeitura")
+try:
+    PREF = montar_prefeitura(os.path.join(ESTADO, "prefeitura"), SAIDA)
+except Exception as e:
+    print("prefeitura: ERRO", e, "(a seção fica sem dados nesta versão)")
+    PREF = None
+
 # agenda das sessões (robo/documentos.py)
 AGENDA = None
 try:
@@ -244,6 +252,39 @@ MESES_OUT = {ym: {"t": m["t"], "g": dict(m["g"]), "p": {k: [n, len(m["pv"][k])] 
 
 # página inicial: resumo da cidade, eleição de 2024 e o índice geral
 TSE = json.load(open(os.path.join(RAIZ, "tse2024.json"), encoding="utf-8"))
+# comissões e contato do gabinete (robo/documentos.py), votos de 2024 (TSE, robo/prefeitura.py)
+GAB, VOTOS = {}, {}
+try:
+    _g = os.path.join(ESTADO, "gabinetes.json")
+    GJ = json.load(open(_g if os.path.exists(_g) else os.path.join(RAIZ, "gabinetes_semente.json"), encoding="utf-8"))
+    for _cnome, membros in GJ.get("comissoes", []):
+        for vid, cargo in membros:
+            GAB.setdefault(str(vid), {"c": []})["c"].append([_cnome.title().replace(" E ", " e ").replace(" Da ", " da ").replace(" Do ", " do ").replace(" Dos ", " dos ").replace(" De ", " de "), cargo])
+    for vid, ct in GJ.get("contato", {}).items():
+        GAB.setdefault(str(vid), {"c": []}).update({"tel": ct[0], "em": ct[1]})
+except FileNotFoundError:
+    print("gabinetes: sem dados ainda")
+try:
+    VJ = json.load(open(os.path.join(ESTADO, "prefeitura", "votos2024.json"), encoding="utf-8"))
+    for vid, t in TSE.items():
+        if not vid.startswith("_") and str(t[0]) in VJ:
+            VOTOS[vid] = VJ[str(t[0])][1]
+    print(f"votos 2024: {len(VOTOS)} vereadores")
+except FileNotFoundError:
+    print("votos 2024: ainda sem o arquivo do TSE")
+
+# falas nas atas inteiras (robo/ler_atas.py + robo/falas.py)
+FALAS = None
+try:
+    import falas as _falas
+    _pj = json.load(open(os.path.join(ESTADO, "presenca.json"), encoding="utf-8")).get("sessoes", {}) if os.path.exists(os.path.join(ESTADO, "presenca.json")) else {}
+    FALAS = _falas.analisar(ESTADO, META, TSE, {v["id"]: i for i, v in enumerate(META["V"])}, _pj)
+    if FALAS:
+        print(f"falas: {FALAS['natas']} atas com texto de {FALAS['total']}; {len(FALAS['v'])} vereadores com fala")
+except Exception as e:
+    print("falas: ERRO", e)
+
+
 # leis aprovadas desde 2025 (robo/documentos.py): de autoria própria, sem nome de rua, título, utilidade pública e data comemorativa
 NORMAS, NORMASINFO = {}, None
 try:
@@ -343,7 +384,7 @@ if os.path.isdir(FDIR):
 TOPB = [[nome(b), b, n, shard_of(None, b)] for b, n in bairros.most_common(12)]
 REPTOP = [x for x in REP if x[0] == "r"][:60]
 INDEX = {"coletado": d.get("coletado"), "M": motivos, "idx": idx, "geral": dict(geral),
-         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO, "normas": NORMAS, "normasinfo": NORMASINFO, "emendas": EMENDAS, "emendasinfo": EMENDASINFO, "agenda": AGENDA, "meses": MESES_OUT,
+         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO, "normas": NORMAS, "normasinfo": NORMASINFO, "emendas": EMENDAS, "emendasinfo": EMENDASINFO, "agenda": AGENDA, "meses": MESES_OUT, "pref": PREF, "gab": GAB, "votos": VOTOS, "falas": FALAS,
          "motivos": [[g, m, n] for (g, m), n in sorted(por_motivo.items(), key=lambda x: (ORDEM.index(x[0][0]), -x[1]))]}
 html = open(os.path.join(RAIZ, "template.html"), encoding="utf-8").read()
 html = html.replace("__META__", json.dumps(META, ensure_ascii=False, separators=(",", ":")))

@@ -89,7 +89,7 @@ def siconfi():
             a1 = itens("rreo", an_exercicio=ano, nr_periodo=per, co_tipo_demonstrativo="RREO", no_anexo="RREO-Anexo%2001")
             if a1:
                 a3 = itens("rreo", an_exercicio=ano, nr_periodo=per, co_tipo_demonstrativo="RREO", no_anexo="RREO-Anexo%2003")
-                out[f"rreo_{ano}"] = {"periodo": per, "anexo01": tabela(a1), "anexo03": tabela(a3)}
+                out[f"rreo_{ano}"] = {"periodo": per, "anexo01": tabela(a1), "anexo03": tabela(a3), "populacao": a1[0].get("populacao")}
                 log(f"siconfi RREO {ano}: bimestre {per}")
                 break
         for per in range(3, 0, -1):
@@ -179,10 +179,43 @@ def ceis():
         json.dump({"baixado": HOJE.isoformat(), "empresas": out}, f, ensure_ascii=False, separators=(",", ":"))
 
 
+def votos2024():
+    """Votos de cada candidato a vereador de Cuiabá em 2024 (TSE, resultado por zona). Baixa uma vez só."""
+    arq = os.path.join(PASTA, "votos2024.json")
+    if os.path.exists(arq):
+        return
+    base = "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/"
+    for nome in ("votacao_candidato_munzona_2024_MT.zip", "votacao_candidato_munzona_2024.zip"):
+        tmp = os.path.join(PASTA, "_tse.zip")
+        r = S.get(base + nome, timeout=900, stream=True)
+        if r.status_code != 200:
+            log("tse", nome, r.status_code); continue
+        with open(tmp, "wb") as f:
+            for b in r.iter_content(1 << 20):
+                f.write(b)
+        z = zipfile.ZipFile(tmp)
+        membro = next((m for m in z.namelist() if m.endswith("_MT.csv")), None)
+        if not membro:
+            os.remove(tmp); continue
+        votos = {}
+        with z.open(membro) as fh:
+            for row in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter=";"):
+                if row.get("CD_MUNICIPIO") == "90670" and row.get("DS_CARGO", "").upper() == "VEREADOR" and row.get("NR_TURNO") == "1":
+                    k = row["SQ_CANDIDATO"]
+                    votos.setdefault(k, [row.get("NM_URNA_CANDIDATO"), 0])
+                    votos[k][1] += int(row.get("QT_VOTOS_NOMINAIS") or row.get("QT_VOTOS_NOMINAIS_VALIDOS") or 0)
+        os.remove(tmp)
+        if votos:
+            json.dump(votos, open(arq, "w", encoding="utf-8"), ensure_ascii=False)
+            log(f"tse: votos de {len(votos)} candidatos a vereador em Cuiabá")
+            return
+    raise RuntimeError("tse: não achei o arquivo de votos")
+
+
 if __name__ == "__main__":
     erros = 0
     for nome, f in [("empenhos atual", lambda: empenhos(HOJE.year)), ("empenhos anterior", lambda: empenhos(HOJE.year - 1)),
-                    ("siconfi", siconfi), ("cnpj", cnpjs), ("ceis", ceis)]:
+                    ("siconfi", siconfi), ("cnpj", cnpjs), ("ceis", ceis), ("votos 2024", votos2024)]:
         try:
             f()
         except Exception as e:

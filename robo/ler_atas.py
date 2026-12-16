@@ -17,7 +17,7 @@ os.makedirs(dest, exist_ok=True)
 ind_arq = os.path.join(dest, "indice.json")
 indice = json.load(open(ind_arq, encoding="utf-8")) if os.path.exists(ind_arq) else {}
 pasta = os.path.join(novo, "atas_inteiras")
-meta = {}
+meta, mj = {}, {}
 if os.path.exists(os.path.join(pasta, "meta.json")):
     mj = json.load(open(os.path.join(pasta, "meta.json"), encoding="utf-8"))
     meta, faltam = mj.get("meta", {}), mj.get("faltam")
@@ -43,5 +43,8 @@ for sid, m in meta.items():
     print(f"ata {sid} ({m.get('data')}, {m.get('tipo')}): {len(pags)} páginas, {len(txt)} letras")
 with open(ind_arq, "w", encoding="utf-8") as f:
     json.dump(indice, f, ensure_ascii=False)
+if meta or os.path.exists(os.path.join(pasta, "meta.json")):
+    with open(os.path.join(dest, "situacao.json"), "w", encoding="utf-8") as f:
+        json.dump({"total": mj.get("total"), "faltam": mj.get("faltam"), "em": time.strftime("%Y-%m-%d")}, f)
 shutil.rmtree(pasta, ignore_errors=True)
 print(f"atas com texto: {len(indice)} ({round(time.time()-t0)} s)")

@@ -130,6 +130,29 @@ def emendas(propostas, anterior):
     return res
 
 
+def gabinetes(anterior):
+    """Comissões (API pública) e contato oficial do gabinete (página de cada vereador)."""
+    from bs4 import BeautifulSoup
+    out = {"comissoes": [], "contato": dict(anterior.get("contato", {}))}
+    j = jget(f"{BASE}/api/publico/comissoes/?qtd=100")
+    for c in j.get("comissoes") or []:
+        nome = re.sub(r"^COMISS[ÃA]O\s+(DE |DO |DA |DOS |DAS )?", "", c.get("comissaoNome") or "", flags=re.I).strip()
+        out["comissoes"].append([nome, [[int(p["parlamentarID"]), p.get("comissaoCargo")] for p in c.get("comissaoParlamentar") or []]])
+    ids = sorted({int(p["parlamentarID"]) for c in j.get("comissoes") or [] for p in c.get("comissaoParlamentar") or []})
+    for vid in ids:
+        if str(vid) in out["contato"] and time.time() - out["contato"][str(vid)][2] < 30 * 86400:
+            continue
+        try:
+            t = " ".join(BeautifulSoup(S.get(f"{BASE}/spl/parlamentar.aspx?id={vid}", timeout=120).text, "html.parser").get_text(" ").split())
+            tel = re.search(r"Telefone\(s\):\s*(.*?)\s*Celular", t)
+            em = re.search(r"E-mail:\s*(\S+@\S+?)(?=\s|FALE)", t)
+            out["contato"][str(vid)] = [(tel.group(1).split("/")[0].strip() if tel else ""), (em.group(1) if em else ""), int(time.time())]
+        except Exception as e:
+            log("contato", vid, e)
+    log(f"gabinetes: {len(out['comissoes'])} comissões, {len(out['contato'])} contatos")
+    return out
+
+
 def sessoes():
     """Agenda: as últimas 300 sessões (inclui as já marcadas) e os arquivos (pauta, ata) das mais recentes."""
     from bs4 import BeautifulSoup
@@ -166,6 +189,14 @@ def main():
         log("ERRO nas normas:", e, "(fica a lista anterior)")
         if os.path.exists(os.path.join(a.anterior, "normas.json")):
             shutil.copy(os.path.join(a.anterior, "normas.json"), a.saida)
+    try:
+        g = gabinetes(ler(a.anterior, "gabinetes.json", {}))
+        with open(os.path.join(a.saida, "gabinetes.json"), "w", encoding="utf-8") as f:
+            json.dump(g, f, ensure_ascii=False, separators=(",", ":"))
+    except Exception as e:
+        log("ERRO nos gabinetes:", e, "(fica o anterior)")
+        if os.path.exists(os.path.join(a.anterior, "gabinetes.json")):
+            shutil.copy(os.path.join(a.anterior, "gabinetes.json"), a.saida)
     try:
         with open(os.path.join(a.saida, "sessoes.json"), "w", encoding="utf-8") as f:
             json.dump(sessoes(), f, ensure_ascii=False, separators=(",", ":"))
