@@ -1,7 +1,8 @@
-name: Teste de rede
+name: Explorar fontes
 on:
   push:
     branches: [teste-rede]
+    paths: [explorar.py]
 permissions:
   contents: write
 jobs:
@@ -9,21 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Testar fontes
-        run: |
+      - run: |
           set +e
-          t(){ echo "== $1"; curl -s -m 40 -A "Mozilla/5.0" -o /tmp/o -w "%{http_code} %{size_download}\n" "$1"; head -c 300 /tmp/o 2>/dev/null; rm -f /tmp/o; echo; }
-          {
-          t "https://transparencia.cuiaba.mt.gov.br/api/empenhos?codigo_entidade=1113125&exercicio=2026&per_page=1&page=1"
-          t "https://transparencia.cuiaba.mt.gov.br/api/credores?per_page=1"
-          t "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2003&co_esfera=M&id_ente=5103403"
-          t "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=E&id_ente=5103403"
-          t "https://legislativo.camaracuiaba.mt.gov.br/api/publico/spl/sessoes?pag=1&qtd=1"
-          t "https://portaldatransparencia.gov.br/download-de-dados/ceis"
-          t "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2024_MT.zip"
-          t "https://minhareceita.org/26562272000179"
-          t "https://brasilapi.com.br/api/cnpj/v1/26562272000179"
-          t "https://transparencia.camaracuiaba.mt.gov.br/"
-          } > rede.txt 2>&1
+          pip -q install requests
+          mkdir -p saida_explorar
+          timeout 1500 python3 explorar.py > saida_explorar/log.txt 2>&1
           git config user.name robo; git config user.email robo@users.noreply.github.com
-          git add rede.txt; git commit -qm "resultado do teste de rede"; git push -q
+          git add saida_explorar; git commit -qm "resultado"; git push -q
