@@ -37,18 +37,9 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.0
 </head>
 <body>
 
-<style>
-.mini{border-top:8px solid #0a8a3f;padding:14px 0 0}
-.mini a{text-decoration:none;font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:-.01em}
-.mini .mlogo{display:inline-block;line-height:0}
-.mini .mlogo img{height:56px;width:auto}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;font-weight:700;text-decoration:none;font-size:15px}
-.nav a.on{background:var(--ink);color:#fff}
-</style>
-<header class="mini" id="mini" hidden><div class="wrap">
+<header class="top" id="mini"><div class="wrap topin">
   <a href="#" class="mlogo"><img src="logo-p.webp" alt="Presta Conta CBA · página inicial" width="700" height="211"></a>
-  <nav class="nav" aria-label="Seções"><a href="#" data-nav="">Início</a><a href="#busca" data-nav="busca">Buscar rua ou bairro</a><a href="#repetidos" data-nav="repetidos">Pedidos repetidos</a><a href="#regra" data-nav="regra">A regra</a></nav>
+  <nav class="nav" aria-label="Seções"><a href="#" data-nav="">Início</a><a href="#camara" data-nav="camara">Câmara</a><a href="#placar" data-nav="placar">Ranking</a><a href="#busca" data-nav="busca">Seu bairro</a><a href="#atas" data-nav="atas">Atas</a><a href="#agenda" data-nav="agenda">Agenda</a><a href="#sobre" data-nav="sobre">Como funciona</a></nav>
 </div></header>
 
 <main id="app"><div class="wrap"><p class="mut">Carregando…</p></div></main>
@@ -346,6 +337,69 @@ img.av{object-fit:cover;background:var(--soft)}
 body.travado{overflow:hidden}
 </style>
 
+<style>
+.top{background:#fff;border-top:6px solid #0a8a3f;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topin{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.top .mlogo{line-height:0;flex:none}.top .mlogo img{height:44px;width:auto}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 300px;margin:0;padding:2px 0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:99px;font-weight:700;text-decoration:none;font-size:14px;color:var(--ink);background:var(--soft)}
+.nav a.on{background:#0a8a3f;color:#fff}
+.ph{background:#0b3d24;color:#fff;padding:26px 0 30px}
+.ph .live{background:rgba(255,255,255,.12);color:#fff}
+.ph h1{font-stretch:110%;font-weight:900;font-size:clamp(32px,8vw,54px);line-height:1.02;margin:16px 0 10px;letter-spacing:-.02em}
+.ph .lead{font-size:18px;line-height:1.45;max-width:36em;color:#d7efe0;margin:0}
+.start{background:#fff;color:var(--ink);border-radius:18px;padding:18px;margin-top:22px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.start h2{font-size:20px;margin:0 0 12px}
+.start label{display:block;font-size:14px;font-weight:700;margin:14px 0 4px}
+.start select,.start input,.selm{width:100%;font:inherit;font-size:16px;min-height:50px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+.st-b div{display:flex;gap:8px}.st-b button{flex:none;font:inherit;font-weight:800;border:0;border-radius:12px;background:#0a8a3f;color:#fff;padding:0 16px;min-height:50px;cursor:pointer}
+.st-ses{display:block;text-decoration:none;color:var(--ink);background:#e9f6ee;border-radius:14px;padding:12px 14px}
+.st-ses .eb,.hl-c .eb{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#0a8a3f}
+.st-ses b{display:block;font-size:18px;margin:2px 0}.st-ses span{font-size:14px}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.st-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink)}
+.hl-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-top:12px}
+.hl-c{flex:0 0 min(78%,260px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:5px solid var(--cc);border-radius:16px;padding:14px 16px}
+.hl-c .eb{color:var(--cc)}.hl-c b{font-size:26px;line-height:1.1;font-weight:900}.hl-c span{font-size:14px;line-height:1.4}.hl-c i{font-style:normal;font-weight:800;margin-top:auto;color:var(--cc)}
+.bn{display:grid;gap:12px;margin-top:12px}
+@media(min-width:640px){.bn{grid-template-columns:repeat(3,1fr)}}
+.bn-i{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:16px;padding:16px}
+.bn-i b{font-weight:900;font-size:clamp(24px,6vw,30px);font-variant-numeric:tabular-nums;line-height:1.1}.bn-i span{font-weight:700;font-size:14px}.bn-i small{font-size:13px;color:var(--mut,#555)}
+.bn-i.dark{background:var(--ink);color:#fff}.bn-i.dark small,.bn-i.dark small a{color:#cbd5e1}
+.paths{display:grid;gap:12px;margin-top:12px}@media(min-width:640px){.paths{grid-template-columns:repeat(3,1fr)}}
+.paths a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:16px}
+.paths b{font-size:20px}.paths span{font-size:15px;line-height:1.4}.paths i{font-style:normal;font-weight:800;margin-top:auto;color:#0a8a3f}
+.news{list-style:none;padding:0;margin:12px 0 0}.news li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.news b{flex:none;width:72px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tools a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:700;color:var(--ink)}
+.pt{font-stretch:105%;font-weight:900;font-size:clamp(30px,7vw,44px);margin:22px 0 8px;line-height:1.05}
+.h1c{font-weight:900;font-size:clamp(28px,7vw,40px);margin:14px 0 6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;margin-top:14px;scrollbar-width:thin}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink)}
+.tabs a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rk{list-style:none;padding:0;margin:8px 0 0}
+.rk li{display:grid;grid-template-columns:36px 1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rp{font-weight:900;font-size:15px;color:var(--mut,#555)}
+.rn{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}.rn span{display:flex;flex-direction:column;min-width:0}.rn small{font-size:12.5px;color:var(--mut,#555)}
+.rn .mav{flex:none}
+.rv{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.rk .rb,.qp .rb{grid-column:2/4;height:6px;background:var(--soft);border-radius:9px;overflow:hidden}.rb i{display:block;height:100%;background:#0a8a3f;border-radius:9px}
+.qtop{margin:18px 0 8px}.qtop b{font-size:40px;font-weight:900;display:block;line-height:1}.qtop span{font-size:15px}
+.qleg{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 0}.qleg .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.qp{list-style:none;padding:0;margin:8px 0 0}
+.qp button{width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 10px;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;text-align:left;cursor:pointer}
+.qp .ql small{display:block;font-size:12.5px;font-weight:700}.qp .up{color:#b45309}.qp .dn{color:#15803d}
+.qp .qn{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}.qp .rb{grid-column:1/3}
+.atl,.agl{list-style:none;padding:0;margin:8px 0 0}
+.atl li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.atl li>div:first-child{flex:1 1 100%}.atm{font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.atl .pill,.vpage .pill{color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px}
+.agl li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ad{flex:none;width:52px;text-align:center;background:var(--soft);border-radius:12px;padding:6px 0;align-self:flex-start}.ad b{display:block;font-size:22px;line-height:1}.ad span{font-size:12px;text-transform:uppercase;font-weight:700}
+.agl li>div:last-child{display:flex;flex-direction:column;gap:2px}.alk{display:flex;gap:12px;font-size:14px;font-weight:700;margin-top:4px}
+.vpage .vtop .badge{margin-top:12px}.vpage .badge .pc{display:none}
+</style>
+
 <script type="application/json" id="meta">__META__</script>
 <script type="application/json" id="index">__INDEX__</script>
 <script>
@@ -456,7 +510,7 @@ function cardHTML(x,{quem=true,grupo=''}={}){
  return `<li><p class="em">${esc(x.em)}</p>
   <div class="mt">${etiqueta?`<span class="pill" ${cor}>${esc(etiqueta)}</span>`:''}<span>${esc(dcurta(x.data))}</span><span>·</span><span>${esc(SIGLA[x.tipo]||'')} ${esc(x.num)}/${esc(x.ano)}</span><span>·</span><span>${esc(SIT[x.sit])}</span></div>
   ${x.m!=null&&IX.M[x.m]?`<div class="why">Por que está neste grupo: ${esc(IX.M[x.m])}</div>`:''}
-  <div class="ft">${quem&&V[x.vi]?`<a class="quem" href="#${esc(V[x.vi].s)}" data-cracha="${x.vi}">${miniAv(V[x.vi])}${esc(V[x.vi].n)}</a>`:'<span></span>'}${x.arq?ext(encodeURI(DOCS+x.arq),'Abrir na Câmara ↗'):''}</div></li>`;
+  <div class="ft">${quem&&V[x.vi]?`<a class="quem" href="#v/${esc(V[x.vi].s)}" data-cracha="${x.vi}">${miniAv(V[x.vi])}${esc(V[x.vi].n)}</a>`:'<span></span>'}${x.arq?ext(encodeURI(DOCS+x.arq),'Abrir na Câmara ↗'):''}</div></li>`;
 }
 const deCidade=r=>({vi:r[0],data:r[1],tipo:r[2],num:r[3],ano:r[4],sit:r[5],em:r[6],arq:r[7],p:r[8]});
 const deVereador=vi=>r=>({vi,data:r[0],tipo:r[1],num:r[2],ano:r[3],sit:r[4],em:r[5],arq:r[6],m:r[7],p:r[8]||''});
@@ -590,7 +644,7 @@ function rankHTML(itens,cor){
 }
 
 function cidadeHTML(){
- const quem=ATIVOS.map(v=>({v,n:tot(v)})).sort((a,b)=>b.n-a.n).slice(0,5).map(({v,n})=>({n,h:`<a href="#${esc(v.s)}" data-cracha="${v.i}">${miniAv(v)}${esc(v.n)} <span class="p">· ${esc(v.partido)}</span></a>`}));
+ const quem=ATIVOS.map(v=>({v,n:tot(v)})).sort((a,b)=>b.n-a.n).slice(0,5).map(({v,n})=>({n,h:`<a href="#v/${esc(v.s)}" data-cracha="${v.i}">${miniAv(v)}${esc(v.n)} <span class="p">· ${esc(v.partido)}</span></a>`}));
  const ped=Object.entries(IX.ped).filter(([k])=>k&&k!=='outro').sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>({n,h:`<button type="button" data-ped="${esc(k)}">${esc(PED[k])}</button>`}));
  const bai=IX.topb.slice(0,5).map(b=>({n:b[2],h:`<button type="button" data-bairro="${esc(b[1])}">${esc(b[0])}</button>`}));
  return `<div class="card" id="cidade">
@@ -618,7 +672,7 @@ async function abrirLugar(x){
   const it=(await shard(si)).filter(r=>isB?r[10]===norm:(r[9]===norm&&r[10]===ba));
   const porV={};for(const r of it)porV[r[0]]=(porV[r[0]]||0)+1;
   const reps=(await repetidos()).R.filter(r=>isB?r[4]===norm:(r[2]===norm&&r[4]===ba)).slice(0,6);
-  const quem=Object.entries(porV).sort((a,b)=>b[1]-a[1]).map(([vi,n])=>({n,h:V[vi]?`<a href="#${esc(V[vi].s)}" data-cracha="${vi}">${miniAv(V[vi])}${esc(V[vi].n)} <span class="p">· ${esc(V[vi].partido)}</span></a>`:''}));
+  const quem=Object.entries(porV).sort((a,b)=>b[1]-a[1]).map(([vi,n])=>({n,h:V[vi]?`<a href="#v/${esc(V[vi].s)}" data-cracha="${vi}">${miniAv(V[vi])}${esc(V[vi].n)} <span class="p">· ${esc(V[vi].partido)}</span></a>`:''}));
   const tipos={};for(const r of it){const k=r[8]||'_';tipos[k]=(tipos[k]||0)+1}
   out.innerHTML=`<div class="card"><button class="back2" type="button" id="volta">‹ Voltar para a cidade inteira</button>
    <p class="eb" style="margin-top:6px">${isB?'Bairro':'Rua'+(ba?' · bairro '+esc(LUG.nb[ba]||ba):'')}</p><h3 style="font-size:clamp(26px,7vw,36px)">${esc(titulo)}</h3>
@@ -664,10 +718,30 @@ function crachaHTML(v){
    <h4 class="h3s">Emendas ao orçamento desde 2025</h4>${emendasHTML(v)}
    <h4 class="h3s">Como votou</h4>
    <div class="vote">A Câmara não publica o voto de cada vereador; as pautas mostram só o resultado geral. ${ext(BASE+'/sessoes.aspx','Ver as pautas ↗')}</div>
-   <div class="blinks"><a href="#${esc(v.s)}">Página completa, com as leis aprovadas ›</a>${ext(BASE+'/spl/parlamentar.aspx?id='+v.id,'Ficha oficial na Câmara ↗')}</div>
+   <div class="blinks"><a class="pc" href="#v/${esc(v.s)}">Página completa, com as leis aprovadas ›</a>${ext(BASE+'/spl/parlamentar.aspx?id='+v.id,'Ficha oficial na Câmara ↗')}</div>
   </div></article>`;
 }
 
+function fontesHTML(){
+ return `  <section class="sec2" id="fontes">
+   <div class="fonte">
+    <details open><summary>Propostas</summary><p>Tudo vem da <a href="${BASE}/dados-abertos.aspx" target="_blank" rel="noopener">API de dados abertos</a> da Câmara Municipal de Cuiabá. Nada é digitado à mão. Um robô confere uma vez por dia; se a coleta vier incompleta ou estranha, o site não muda e fica com a última versão boa. Cada proposta tem o link do documento oficial. Se a Câmara corrigir algo, a correção aparece na próxima conferência.</p></details>
+    <details><summary>Propostas com data anterior a 2025</summary><p>A consulta oficial da Câmara “desde 01/01/2025” também devolve algumas propostas com data de 2021 a 2024 (o filtro da Câmara usa outra data, provavelmente a do cadastro). O site só conta as que têm data de 2025 em diante. Hoje ficam fora ${fmt(Object.values(IX.idx).reduce((a,i)=>a+(i.antes||0),0))} propostas; no crachá de quem tem alguma, aparece a diferença ao lado do link oficial.</p></details>
+    <details><summary>Pedido, cobrança, homenagem ou lei</summary><p>Os grupos são deste site, não da Câmara. A separação usa o tipo oficial e a ementa de cada proposta, com a mesma regra para todos. <a href="#regra">Leia a regra completa</a>.</p></details>
+    <details><summary>Pedido não é obra feita</summary><p>Uma indicação é um pedido do vereador à Prefeitura. O sistema da Câmara não informa se a Prefeitura atendeu. Por isso este site não diz se o pedido foi feito, nem se a Prefeitura ignorou.</p></details>
+    <details><summary>Salário</summary><p>O valor por vereador está na ${ext(LEI_SALARIO,'Lei nº 7.038, de 17 de janeiro de 2024')}: R$ 24.754,79 em janeiro de 2025 e ${brl(S_MES)} a partir de fevereiro de 2025, com 13º salário. O contador do topo é uma <b>estimativa</b>: multiplica esse valor por ${CADEIRAS} cadeiras, mês a mês, desde 1º de janeiro de 2025. Ele não desconta faltas (a lei prevê desconto de 1/8 por sessão ordinária perdida), não inclui verba indenizatória e não acompanha reajustes posteriores ligados ao salário dos deputados estaduais.</p></details>
+    <details><summary>Eleição de 2024</summary><p>O resultado de cada um (eleito pelo quociente partidário, eleito pela média ou suplente) vem do ${ext('https://divulgacandcontas.tse.jus.br/divulga/#/municipios/2024/2045202024/90670/candidatos','DivulgaCandContas, do TSE')}. O número de votos de cada candidato não está nessa consulta, então não aparece aqui.</p></details>
+    <details><summary>Presença nas sessões</summary><p>A Câmara não publica a presença de cada vereador em formato aberto. Por isso a presença vem das <b>atas das sessões ordinárias</b>, publicadas no ${ext(BASE+'/sessoes.aspx','sistema de sessões da Câmara')} como imagem escaneada. O robô lê o começo de cada ata com OCR (leitura automática de texto) e separa a lista de presentes e de ausentes, com o motivo escrito na ata: ausência justificada, férias e missão contam como justificada; licença e afastamento contam como “fora do cargo” e não entram na conta, porque o suplente ocupou a vaga.</p>
+     <p>A ata só entra na conta quando fecha: presentes mais ausentes que ocupavam a vaga precisam somar as 27 cadeiras. ${PI?`Hoje são ${fmt(PI.lidas)} atas lidas de ${fmt(PI.total)} baixadas${PI.nao.length?`; ${fmt(PI.nao.length)} não fecharam a conta e ficaram de fora (${PI.nao.slice(0,6).map(n=>n[3]?ext(n[3],esc(dataBR(n[1]))):esc(dataBR(n[1]))).join(', ')}${PI.nao.length>6?'…':''})`:''}.`:'As primeiras atas ainda estão sendo lidas.'}</p>
+     <p>Limites: a ata registra quem esteve na sessão, não em cada votação; quem chegou atrasado aparece como presente. A ata é publicada só depois de aprovada, uma ou duas semanas após a sessão. “Sem justificativa na ata” quer dizer que a ata não escreveu motivo; a justificativa pode ter sido entregue depois.</p></details>
+    <details><summary>Votos</summary><p>A Câmara não publica o voto de cada vereador. O tipo “Ficha de Votação” existe no sistema de sessões, mas não tem nenhum arquivo, e o painel de votação eletrônica é protegido contra robôs. Quando a Câmara publicar, o site passa a mostrar.</p></details>
+    <details><summary>Fotos</summary><p>As fotos dos vereadores foram reunidas pelo responsável por este site. Quem não tiver foto aparece com as iniciais do nome.</p></details>
+    <details><summary>Partidos</summary><p>O partido vem do cadastro da Câmara e pode estar desatualizado: a ata da sessão de 28/05/2026, por exemplo, traz siglas diferentes para alguns vereadores.</p></details>
+    <details><summary>Achou um erro?</summary><p>${ext(REPO+'/issues/new','Avise no GitHub')}, dizendo qual número e onde está. O código e os dados ficam abertos no ${ext(REPO,'repositório')}.</p></details>
+   </div>
+  </section>
+`;
+}
 function home(){
  if(relogio)clearInterval(relogio);
  const partidos={};for(const v of ATIVOS)partidos[v.partido]=(partidos[v.partido]||0)+1;
@@ -675,8 +749,8 @@ function home(){
  app.innerHTML=`<div class="wrap">
   <header class="hero">
    <span class="live"><i></i>Ao vivo · dados conferidos ${esc(haQuanto())}</span>
-   <h1 class="marca"><img src="logo.webp" alt="Presta Conta CBA" width="1400" height="423"></h1><p class="indep">Site independente · não é da Câmara nem da Prefeitura de Cuiabá</p>
-   <p class="lead"><b>Os vereadores de Cuiabá em números oficiais.</b> O que cada um apresentou desde a posse, com o link da fonte em cada número, conferido todo dia na Câmara.</p>
+   <h1 class="h1c">Câmara Municipal de Cuiabá</h1>
+   <p class="lead"><b>Os vereadores em números oficiais.</b> O que cada um apresentou desde a posse, com o link da fonte em cada número, conferido todo dia na Câmara.</p>
    <div class="money"><div class="k">Já pago em salário aos ${CADEIRAS} vereadores desde a posse</div><div class="v" id="din">${brl(pagoDesdeAPosse())}</div>
     <p>e contando · estimativa: ${CADEIRAS} cadeiras × salário fixado na ${ext(LEI_SALARIO,'Lei nº 7.038/2024')} (R$ 24.754,79 em jan/2025 e ${brl(S_MES)} a partir de fev/2025), mais 13º</p></div>
    <div class="tiles">
@@ -725,23 +799,7 @@ function home(){
     <div id="crachas2">${OUTROS.sort(byName).map(crachaHTML).join('')}</div></details>
   </section>
 
-  <section class="sec2" id="fontes"><p class="eb">Transparência deste site</p><h2>De onde vêm os números</h2>
-   <div class="fonte">
-    <details open><summary>Propostas</summary><p>Tudo vem da <a href="${BASE}/dados-abertos.aspx" target="_blank" rel="noopener">API de dados abertos</a> da Câmara Municipal de Cuiabá. Nada é digitado à mão. Um robô confere uma vez por dia; se a coleta vier incompleta ou estranha, o site não muda e fica com a última versão boa. Cada proposta tem o link do documento oficial. Se a Câmara corrigir algo, a correção aparece na próxima conferência.</p></details>
-    <details><summary>Propostas com data anterior a 2025</summary><p>A consulta oficial da Câmara “desde 01/01/2025” também devolve algumas propostas com data de 2021 a 2024 (o filtro da Câmara usa outra data, provavelmente a do cadastro). O site só conta as que têm data de 2025 em diante. Hoje ficam fora ${fmt(Object.values(IX.idx).reduce((a,i)=>a+(i.antes||0),0))} propostas; no crachá de quem tem alguma, aparece a diferença ao lado do link oficial.</p></details>
-    <details><summary>Pedido, cobrança, homenagem ou lei</summary><p>Os grupos são deste site, não da Câmara. A separação usa o tipo oficial e a ementa de cada proposta, com a mesma regra para todos. <a href="#regra">Leia a regra completa</a>.</p></details>
-    <details><summary>Pedido não é obra feita</summary><p>Uma indicação é um pedido do vereador à Prefeitura. O sistema da Câmara não informa se a Prefeitura atendeu. Por isso este site não diz se o pedido foi feito, nem se a Prefeitura ignorou.</p></details>
-    <details><summary>Salário</summary><p>O valor por vereador está na ${ext(LEI_SALARIO,'Lei nº 7.038, de 17 de janeiro de 2024')}: R$ 24.754,79 em janeiro de 2025 e ${brl(S_MES)} a partir de fevereiro de 2025, com 13º salário. O contador do topo é uma <b>estimativa</b>: multiplica esse valor por ${CADEIRAS} cadeiras, mês a mês, desde 1º de janeiro de 2025. Ele não desconta faltas (a lei prevê desconto de 1/8 por sessão ordinária perdida), não inclui verba indenizatória e não acompanha reajustes posteriores ligados ao salário dos deputados estaduais.</p></details>
-    <details><summary>Eleição de 2024</summary><p>O resultado de cada um (eleito pelo quociente partidário, eleito pela média ou suplente) vem do ${ext('https://divulgacandcontas.tse.jus.br/divulga/#/municipios/2024/2045202024/90670/candidatos','DivulgaCandContas, do TSE')}. O número de votos de cada candidato não está nessa consulta, então não aparece aqui.</p></details>
-    <details><summary>Presença nas sessões</summary><p>A Câmara não publica a presença de cada vereador em formato aberto. Por isso a presença vem das <b>atas das sessões ordinárias</b>, publicadas no ${ext(BASE+'/sessoes.aspx','sistema de sessões da Câmara')} como imagem escaneada. O robô lê o começo de cada ata com OCR (leitura automática de texto) e separa a lista de presentes e de ausentes, com o motivo escrito na ata: ausência justificada, férias e missão contam como justificada; licença e afastamento contam como “fora do cargo” e não entram na conta, porque o suplente ocupou a vaga.</p>
-     <p>A ata só entra na conta quando fecha: presentes mais ausentes que ocupavam a vaga precisam somar as 27 cadeiras. ${PI?`Hoje são ${fmt(PI.lidas)} atas lidas de ${fmt(PI.total)} baixadas${PI.nao.length?`; ${fmt(PI.nao.length)} não fecharam a conta e ficaram de fora (${PI.nao.slice(0,6).map(n=>n[3]?ext(n[3],esc(dataBR(n[1]))):esc(dataBR(n[1]))).join(', ')}${PI.nao.length>6?'…':''})`:''}.`:'As primeiras atas ainda estão sendo lidas.'}</p>
-     <p>Limites: a ata registra quem esteve na sessão, não em cada votação; quem chegou atrasado aparece como presente. A ata é publicada só depois de aprovada, uma ou duas semanas após a sessão. “Sem justificativa na ata” quer dizer que a ata não escreveu motivo; a justificativa pode ter sido entregue depois.</p></details>
-    <details><summary>Votos</summary><p>A Câmara não publica o voto de cada vereador. O tipo “Ficha de Votação” existe no sistema de sessões, mas não tem nenhum arquivo, e o painel de votação eletrônica é protegido contra robôs. Quando a Câmara publicar, o site passa a mostrar.</p></details>
-    <details><summary>Fotos</summary><p>As fotos dos vereadores foram reunidas pelo responsável por este site. Quem não tiver foto aparece com as iniciais do nome.</p></details>
-    <details><summary>Partidos</summary><p>O partido vem do cadastro da Câmara e pode estar desatualizado: a ata da sessão de 28/05/2026, por exemplo, traz siglas diferentes para alguns vereadores.</p></details>
-    <details><summary>Achou um erro?</summary><p>${ext(REPO+'/issues/new','Avise no GitHub')}, dizendo qual número e onde está. O código e os dados ficam abertos no ${ext(REPO,'repositório')}.</p></details>
-   </div>
-  </section>
+  <section class="sec2"><p class="eb">Transparência deste site</p><h2>De onde vêm os números</h2><p class="sub">Fontes, limites e como cada conta é feita: <a href="#sobre">Como funciona ›</a></p></section>
   ${foot()}</div>`;
 
  // contador do salário
@@ -771,7 +829,6 @@ function home(){
  fn.oninput=desenhar;fp.onchange=desenhar;fo.onchange=desenhar;desenhar();
 }
 function homeClique(e){
- if(location.hash&&location.hash!=='#')return;
  const ir=e.target.closest('[data-ir]');if(ir){document.getElementById(ir.dataset.ir).scrollIntoView({block:'start',behavior:'smooth'});return}
  const t=e.target.closest('[data-cid]');if(t){janelaCidade(t.dataset.cid);return}
  const gb=e.target.closest('.badge [data-g]');if(gb){const v=V[+gb.closest('.badge').dataset.vi];janelaVereador(v,gb.dataset.g);return}
@@ -878,11 +935,10 @@ function pessoa(v){
  const leisRows=LEIS.filter(l=>v.leisTipos.includes(l.id)).map(l=>{const c=y=>META.leisAno[v.autor+'|'+l.id+'|'+y];const cell=y=>{const n=c(y);return n==null?'<td class="v mut">–</td>':`<td class="v">${ext(`${BASE}/legislacao/consulta-legislacao.aspx?tipo=${l.id}&autor=${v.autor}&ano=${y}`,esc(fmt(n)))}</td>`};return {html:`<tr><td>${esc(l.t)}${l.d?`<span class="of">${esc(l.d)}</span>`:''}</td>${cell(2025)}${cell(2026)}</tr>`,sum:(c(2025)||0)+(c(2026)||0)}}).filter(x=>x.sum>0);
  const leis=leisRows.length?`<table class="lt"><tr><th>Tipo</th><th class="v">2025</th><th class="v">2026</th></tr>${leisRows.map(x=>x.html).join('')}</table><p class="note">Cada número abre a lista oficial daquele ano.</p>`:`<p class="note">Nenhuma lei com autoria desta pessoa em 2025 ou 2026.</p>`;
  const grs=G.map(g=>{const [n]=I.g[g.k]||[0,0];return `<div class="gr${n?'':' zero'}" data-g="${g.k}"><button class="gh" type="button" aria-expanded="false" ${n?'':'disabled'}><span><span class="t">${esc(g.t)}</span><span class="d">${esc(g.d)}</span></span><span class="n">${esc(fmt(n))}${n?'<small>abrir</small>':''}</span></button><div class="gb" hidden></div></div>`}).join('');
- app.innerHTML=`<div class="wrap">
-  <button class="back" type="button" data-back>‹ Todos os vereadores</button>
-  <div class="who">${temFoto(v)?`<img class="whoimg" src="fotos/${v.id}.jpg" alt="Foto de ${esc(v.n)}" width="96" height="96">`:''}<h2>${esc(v.n)}</h2><p>${esc(v.partido)} · ${esc(situ)}${MESA[v.id]?' · '+esc(MESA[v.id]):''}</p>
-   <p class="mut">Mandatos no sistema da Câmara: ${v.legs.slice().sort().map(anos).join(' e ')}</p>
-   <p>${ext(BASE+'/spl/parlamentar.aspx?id='+v.id,'Página oficial na Câmara ↗')}</p></div>
+ app.innerHTML=`<div class="wrap vpage">
+  <button class="back" type="button" data-back>‹ Voltar</button>
+  <div class="vtop">${crachaHTML(v)}</div>
+  <p class="note">Mandatos no sistema da Câmara: ${v.legs.slice().sort().map(anos).join(' e ')} · ${esc(situ)}</p>
   <div class="tot"><span><b style="font-size:20px">Propostas apresentadas desde janeiro de 2025</b><br><span class="note">Todas as propostas com autoria desta pessoa no sistema da Câmara, com data de 2025 em diante.${I.antes?` A consulta oficial mostra ${esc(fmt(I.total_api))}: ${esc(fmt(I.antes))} têm data anterior a 2025 e ficam fora.`:''}</span></span><span><b>${ext(apiURL(v.autor),esc(fmt(I.baixado)))}</b><small>ver na API oficial ↗</small></span></div>
   <h2 class="h2x">Separadas em grupos</h2>
   <p class="note">Toque em um grupo para ler proposta por proposta. A separação segue <a href="#regra">esta regra</a>, igual para todos.</p>
@@ -890,8 +946,6 @@ function pessoa(v){
   <h2 class="h2x">Leis com autoria desta pessoa</h2>
   <p class="note">Propostas que já viraram lei ou norma, por ano.</p>
   ${leis}
-  <section style="margin-top:32px"><h3 style="font-size:22px;margin-bottom:10px">Presença nas sessões ordinárias</h3>${presHTML(v)}<p class="note" style="margin-top:8px">Pelas atas das sessões, lidas automaticamente. <a href="#">Veja como é feita a conta</a> no fim da página inicial.</p></section>
-  <section class="miss"><h3>Como votou</h3><p>A Câmara não publica o voto de cada vereador. As pautas mostram só o resultado geral.</p>${ext(BASE+'/sessoes.aspx','Ver as pautas na Câmara ↗','lk')}</section>
   ${foot()}</div>`;
  for(const el of app.querySelectorAll('.gr')){const g=G.find(x=>x.k===el.dataset.g);const b=el.querySelector('.gh');let init=false;
   b.addEventListener('click',()=>{const open=el.hasAttribute('data-open');if(open){el.removeAttribute('data-open');el.querySelector('.gb').hidden=true;b.setAttribute('aria-expanded','false');b.querySelector('small')&&(b.querySelector('small').textContent='abrir')}else{el.setAttribute('data-open','');el.querySelector('.gb').hidden=false;b.setAttribute('aria-expanded','true');b.querySelector('small')&&(b.querySelector('small').textContent='fechar');if(!init){init=true;grupo(el,v,g)}}})}
@@ -978,24 +1032,222 @@ async function repet(){
  btn.onclick=step;for(const el of [sp,sm,sn])el.onchange=apply;let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(apply,250)};apply();
 }
 
+/* ---------- portal: início, ranking, assunto do mês, atas, agenda, como funciona ---------- */
+const AG=IX.agenda,MS=IX.meses||{};
+const TIPO_SES={O:'Sessão ordinária',E:'Sessão extraordinária',A:'Audiência pública',S:'Sessão solene'};
+const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const hojeISO=()=>{const d=new Date(Date.now()-4*36e5);return d.toISOString().slice(0,10)};
+const diaSemana=iso=>DIAS[new Date(iso+'T12:00:00Z').getUTCDay()];
+const mesNome=ym=>{const [a,m]=ym.split('-');return MESL[+m-1]+' de '+a};
+const coletaISO=()=>String(IX.coletado||'').slice(0,10);
+const pedNome=k=>PED[k]||k;
+const sesArq=x=>(x[6]||[]).map(([t,u])=>ext(encodeURI(DOCS+'SES/'+u),t==='A'?'Ata ↗':t==='P'?'Pauta ↗':'Arquivo ↗')).join(' ');
+const sesTitulo=x=>`${TIPO_SES[x[1]]||'Sessão'} nº ${esc(String(+x[2]||x[2]))}${x[5]?` · ${esc(titleCase(x[5].replace(/\.$/,'')))}`:''}`;
+const proxSessao=()=>{if(!AG)return null;const h=hojeISO();return [...AG.prox,...AG.ult].filter(x=>x[3]>=h).sort((a,b)=>(a[3]+a[4]).localeCompare(b[3]+b[4]))[0]||null};
+const mesesOrd=()=>Object.keys(MS).sort();
+const somaEmendas=()=>{try{const d=typeof EI.por_destino==='string'?JSON.parse(EI.por_destino.replace(/'/g,'"')):EI.por_destino;return (d||[]).reduce((a,x)=>a+x[1],0)}catch(e){return 0}};
+const media=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+
+function inicio(){
+ if(relogio)clearInterval(relogio);
+ const ps=proxSessao();
+ const yms=mesesOrd(),ym=yms[yms.length-1],M=MS[ym]||{t:0,g:{},p:{}};
+ const parcial=ym===coletaISO().slice(0,7);
+ const topP=Object.entries(M.p||{}).filter(([k])=>k!=='outro').sort((a,b)=>b[1][0]-a[1][0])[0];
+ const pcts=ATIVOS.map(presPct).filter(x=>x>=0);
+ const vSel=[...ATIVOS].sort(byName).map(v=>`<option value="${esc(v.s)}">${esc(v.n)} · ${esc(v.partido)}</option>`).join('');
+ const card=(href,cor,eb,big,txt,attr='')=>`<a class="hl-c" href="${href}" ${attr} style="--cc:${cor}"><span class="eb">${eb}</span><b>${big}</b><span>${txt}</span><i>Ver ›</i></a>`;
+ const cards=[
+  topP?card('#quente','var(--c-bairro)','Assunto do mês',esc(pedNome(topP[0])),`${fmt(topP[1][0])} pedidos em ${esc(MESL[+ym.slice(5)-1])}${parcial?` (até ${esc(dataBR(coletaISO()))})`:''}, de ${fmt(topP[1][1])} vereadores`):'',
+  PI&&PI.lidas?card('#placar/presenca','#15803d','Presença',`${Math.round(100*media(pcts))}%`,`de presença média nas sessões ordinárias, em ${fmt(PI.lidas)} atas lidas`):'',
+  IX.nrep?card('#repetidos','var(--c-cobranca)','O pedido que volta',fmt(IX.nrep),'ruas com o mesmo tipo de pedido 3 vezes ou mais'):'',
+  NI?card('#placar/leis','var(--c-lei)','Leis',fmt(NI.leis),'leis de autoria de vereadores desde 2025, sem contar nome de rua, título e data comemorativa'):'',
+  EI?card('#placar/emendas','#7c3aed','Orçamento',fmt(EI.total),`emendas à LOA e à LDO${somaEmendas()?`, ${esc(valorBR(somaEmendas()))} com valor identificado`:''}`):'',
+  IX.topb&&IX.topb[0]?card('#busca','var(--c-homenagem)','Bairro mais citado',esc(IX.topb[0][0]),`${fmt(IX.topb[0][2])} propostas falam desse bairro`,`data-q="${esc(IX.topb[0][0])}"`):'',
+  PI&&PI.ate?card('#atas','#334155','Atas',fmt(PI.total),`atas de sessões ordinárias baixadas; a mais recente lida é de ${esc(dataBR(PI.ate))}`):''
+ ].filter(Boolean);
+ app.innerHTML=`<section class="ph"><div class="wrap">
+   <span class="live"><i></i>Dados conferidos ${esc(haQuanto())}</span>
+   <h1>Quem você elegeu está trabalhando?</h1>
+   <p class="lead">Propostas, presença, leis e emendas de cada vereador de Cuiabá, com o link da fonte oficial em cada número.</p>
+   <div class="start">
+    <h2>Comece por aqui</h2>
+    ${ps?`<a class="st-ses" href="#agenda"><span class="eb">${ps[3]===hojeISO()?'Hoje':'Próxima sessão'}</span><b>${esc(diaSemana(ps[3]))}, ${esc(dataBR(ps[3]))}, ${esc(ps[4]||'')}</b><span>${sesTitulo(ps)}${(ps[6]||[]).some(a=>a[0]==='P')?' · pauta publicada':''}</span></a>`:''}
+    <label for="sv">Escolha um vereador</label>
+    <select id="sv"><option value="">Selecione…</option>${vSel}</select>
+    <form id="sb" class="st-b"><label for="sq">Ou procure sua rua ou bairro</label><div><input id="sq" type="search" placeholder="Ex.: CPA III, Avenida Fernando Corrêa" autocomplete="off"><button type="submit">Buscar</button></div></form>
+    <div class="st-chips"><a href="#placar">Ranking</a><a href="#quente">Assunto do mês</a><a href="#atas">Atas</a><a href="#agenda">Agenda</a></div>
+   </div>
+  </div></section>
+  <div class="wrap">
+  <section class="sec2"><p class="eb">Destaques</p><h2>Veja o que está acontecendo na Câmara</h2>
+   <div class="hl-row" tabindex="0" aria-label="Destaques">${cards.join('')}</div></section>
+  <section class="sec2"><p class="eb">Em números</p><h2>A Câmara desde a posse</h2>
+   <div class="bn">
+    <div class="bn-i dark"><span>Já pago em salário aos ${CADEIRAS} vereadores</span><b id="din">${brl(pagoDesdeAPosse())}</b><small>estimativa pela ${ext(LEI_SALARIO,'Lei nº 7.038/2024')}, com 13º · <a href="#sobre">como é feita a conta</a></small></div>
+    <a class="bn-i" href="#camara"><span>Propostas apresentadas desde 2025</span><b>${fmt(TOTAL)}</b><small>${fmt(IX.geral.bairro||0)} são pedidos para os bairros</small></a>
+    ${EI?`<a class="bn-i" href="#placar/emendas"><span>Emendas ao orçamento</span><b>${esc(valorBR(somaEmendas()))}</b><small>em ${fmt(EI.com_destino)} de ${fmt(EI.total)} emendas com valor identificado</small></a>`:''}
+   </div></section>
+  <section class="sec2"><p class="eb">Por onde começar</p><h2>Escolha um caminho</h2>
+   <div class="paths">
+    <a href="#camara"><b>Câmara Municipal</b><span>Os ${ATIVOS.length} vereadores, um crachá para cada, com propostas, presença, leis e emendas.</span><i>Abrir ›</i></a>
+    <a href="#busca"><b>Seu bairro</b><span>Tudo o que foi pedido para a sua rua ou bairro, e por quem.</span><i>Buscar ›</i></a>
+    <a href="#placar"><b>Ranking</b><span>Quem mais apresentou, quem mais faltou, quem mais aprovou lei. Número por número, sem nota.</span><i>Ver ›</i></a>
+   </div></section>
+  <section class="sec2"><p class="eb">Novidades</p><h2>O que entrou no site</h2>
+   <ul class="news">
+    <li><b>Dez 2026</b><span>Agenda das sessões, lista das atas e ranking por número.</span></li>
+    <li><b>Dez 2026</b><span>Presença nas sessões ordinárias, lida das atas.</span></li>
+    <li><b>Dez 2026</b><span>Leis de autoria própria e emendas ao orçamento.</span></li>
+    <li><b>Dez 2026</b><span>O pedido que volta: ruas com o mesmo pedido repetido.</span></li>
+   </ul></section>
+  <section class="sec2"><p class="eb">Ferramentas</p><h2>Para pesquisar</h2>
+   <div class="tools">
+    <a href="#busca">Buscar rua ou bairro</a><a href="#repetidos">Pedidos repetidos</a><a href="#placar">Ranking</a><a href="#quente">Assunto do mês</a><a href="#atas">Atas das sessões</a><a href="#agenda">Agenda</a><a href="#regra">A regra dos grupos</a><a href="#sobre">De onde vêm os números</a>
+   </div></section>
+  ${foot()}</div>`;
+ const din=document.getElementById('din');relogio=setInterval(()=>{if(!document.body.contains(din)){clearInterval(relogio);return}din.textContent=brl(pagoDesdeAPosse())},1000);
+ document.getElementById('sv').onchange=e=>{if(e.target.value)location.hash='v/'+e.target.value};
+ document.getElementById('sb').onsubmit=e=>{e.preventDefault();BUSCA_Q=document.getElementById('sq').value.trim();location.hash='busca'};
+ for(const a of app.querySelectorAll('[data-q]'))a.addEventListener('click',()=>{BUSCA_Q=a.dataset.q});
+}
+let BUSCA_Q='';
+
+/* ranking por número, sem nota */
+const RANK=[
+ {k:'total',t:'Propostas',d:'Todas as propostas apresentadas desde 2025.',val:v=>tot(v),show:n=>fmt(n)},
+ {k:'bairro',t:'Pedidos para os bairros',d:GK.bairro?GK.bairro.d:'',val:v=>gnum(v,'bairro'),show:n=>fmt(n)},
+ {k:'cobranca',t:'Perguntas e cobranças',d:GK.cobranca?GK.cobranca.d:'',val:v=>gnum(v,'cobranca'),show:n=>fmt(n)},
+ {k:'lei',t:'Propostas de lei',d:GK.lei?GK.lei.d:'',val:v=>gnum(v,'lei'),show:n=>fmt(n)},
+ {k:'homenagem',t:'Homenagens',d:GK.homenagem?GK.homenagem.d:'',val:v=>gnum(v,'homenagem'),show:n=>fmt(n)},
+ {k:'leis',t:'Leis aprovadas',d:'Leis publicadas com autoria do vereador desde 2025. Nome de rua, título, utilidade pública e data comemorativa não contam.',val:v=>(NM[v.id]||[0])[0],show:n=>fmt(n),on:()=>!!NI},
+ {k:'presenca',t:'Presença',d:'Presença nas sessões ordinárias, pelas atas. Licença e afastamento não entram na conta.',val:v=>presPct(v),show:n=>n<0?'–':Math.round(100*n)+'%',det:v=>{const x=PR[v.id];return x?`${fmt(x[0])} presenças · ${fmt(x[1])} justificadas · ${fmt(x[2])} sem justificativa`:'sem dados'},on:()=>!!(PI&&PI.lidas)},
+ {k:'faltas',t:'Faltas sem justificativa',d:'Sessões ordinárias em que a ata registrou ausência sem motivo escrito. A justificativa pode ter sido entregue depois.',val:v=>{const x=PR[v.id];return x?x[2]:-1},show:n=>n<0?'–':fmt(n),on:()=>!!(PI&&PI.lidas)},
+ {k:'emendas',t:'Emendas ao orçamento',d:'Valor somado das emendas à LOA e à LDO com valor identificado no documento.',val:v=>(EM[v.id]||[0,0])[1],show:n=>n?valorBR(n):'–',det:v=>{const x=EM[v.id];return x?`${fmt(x[0])} ${x[0]===1?'emenda':'emendas'}`:'nenhuma emenda'},on:()=>!!EI}
+];
+function placar(k){
+ const L=RANK.filter(r=>!r.on||r.on());const R=L.find(r=>r.k===k)||L[0];
+ const rows=ATIVOS.map(v=>({v,n:R.val(v)})).sort((a,b)=>b.n-a.n||byName(a.v,b.v));
+ const max=Math.max(...rows.map(r=>r.n),0)||1;let pos=0,prev=null;
+ app.innerHTML=`<div class="wrap">
+  <h1 class="pt">Ranking</h1>
+  <p class="sub">Cada aba ordena os ${ATIVOS.length} vereadores em exercício por um número oficial. Não há nota nem pontuação: <b>quantidade não mede qualidade</b>. Uma lei importante vale mais do que dez homenagens, e um pedido pode ser repetido.</p>
+  <nav class="tabs" aria-label="Rankings">${L.map(r=>`<a href="#placar/${r.k}"${r===R?' class="on" aria-current="page"':''}>${esc(r.t)}</a>`).join('')}</nav>
+  <p class="note" style="margin:14px 0 4px">${esc(R.d)}</p>
+  <ol class="rk">${rows.map(({v,n},i)=>{if(n!==prev){pos=i+1;prev=n}return `<li><span class="rp">${n<0?'–':pos+'º'}</span><a class="rn" href="#v/${esc(v.s)}">${miniAv(v)}<span><b>${esc(v.n)}</b><small>${esc(v.partido)}${R.det?' · '+esc(R.det(v)):''}</small></span></a><span class="rv">${R.show(n)}</span><span class="rb"><i style="width:${n>0?(100*n/max).toFixed(1):0}%"></i></span></li>`}).join('')}</ol>
+  <p class="note" style="margin-top:14px">Empates dividem a posição. Toque no nome para abrir a página do vereador, com o link oficial de cada número. <a href="#sobre">De onde vêm os números ›</a></p>
+  ${foot()}</div>`;
+}
+
+/* assunto do mês, pelas propostas */
+function quente(ymSel){
+ const yms=mesesOrd().filter(ym=>MS[ym].t);if(!yms.length){app.innerHTML=`<div class="wrap"><h1 class="pt">Assunto do mês</h1><p>Sem dados ainda.</p>${foot()}</div>`;return}
+ const ym=yms.includes(ymSel)?ymSel:yms[yms.length-1],M=MS[ym],ia=yms.indexOf(ym),A=ia>0?MS[yms[ia-1]]:null;
+ const parcial=ym===coletaISO().slice(0,7);
+ const P=Object.entries(M.p||{}).sort((a,b)=>b[1][0]-a[1][0]);const maxp=P.length?P[0][1][0]:1;
+ const totP=P.reduce((a,x)=>a+x[1][0],0);
+ const delta=k=>{if(!A||parcial)return '';const a=((A.p||{})[k]||[0])[0],b=M.p[k][0];if(!a)return '';const d=Math.round(100*(b-a)/a);return `<small class="${d>0?'up':'dn'}">${d>0?'+':''}${d}% sobre ${esc(MESL[+yms[ia-1].slice(5)-1])}</small>`};
+ app.innerHTML=`<div class="wrap">
+  <h1 class="pt">Assunto do mês</h1>
+  <p class="sub">O que os vereadores mais pediram à Prefeitura em cada mês, contado pelas indicações apresentadas na Câmara. Mede o que foi <b>pedido</b>, não o que foi falado nas sessões nem o que foi feito.</p>
+  <label for="qm" class="mut" style="font-size:14px">Mês</label>
+  <select id="qm" class="selm">${yms.slice().reverse().map(x=>`<option value="${x}"${x===ym?' selected':''}>${esc(mesNome(x))}</option>`).join('')}</select>
+  <div class="qtop"><b>${fmt(M.t)}</b><span>propostas em ${esc(mesNome(ym))}${parcial?`, até ${esc(dataBR(coletaISO()))} (mês em andamento)`:''}</span></div>
+  <div class="stack">${G.map(g=>`<i style="width:${(100*(M.g[g.k]||0)/(M.t||1)).toFixed(2)}%;background:var(--c-${g.k})"></i>`).join('')}</div>
+  <ul class="qleg">${G.map(g=>`<li><span class="dot" style="background:var(--c-${g.k})"></span>${esc(g.t)} <b>${fmt(M.g[g.k]||0)}</b></li>`).join('')}</ul>
+  <h2 class="h2x">Os pedidos aos bairros, por assunto</h2>
+  <p class="note">${fmt(totP)} indicações no mês, separadas pelo assunto da ementa. Entre parênteses, quantos vereadores fizeram esse pedido.</p>
+  <ul class="qp">${P.map(([k,[n,nv]])=>`<li><button type="button" data-ped="${esc(k)}"><span class="ql"><b>${esc(pedNome(k))}</b> <span class="mut">(${fmt(nv)} ${nv===1?'vereador':'vereadores'})</span>${delta(k)}</span><span class="qn">${fmt(n)}</span><span class="rb"><i style="width:${(100*n/maxp).toFixed(1)}%"></i></span></button></li>`).join('')}</ul>
+  <p class="note" style="margin-top:12px">Toque em um assunto para ler os pedidos (todos os meses, dos mais novos para os mais antigos). <a href="#regra">Como o assunto é separado ›</a></p>
+  ${foot()}</div>`;
+ document.getElementById('qm').onchange=e=>{location.hash='quente/'+e.target.value};
+ app.querySelector('.qp').onclick=e=>{const b=e.target.closest('[data-ped]');if(b)janelaCidade('bairro',b.dataset.ped)};
+}
+
+/* atas das sessões ordinárias */
+let ATJ=null;
+async function atas(){
+ app.innerHTML=`<div class="wrap"><h1 class="pt">Atas das sessões</h1><p class="mut">Carregando…</p></div>`;
+ try{ATJ=ATJ||await getJSON('atas.json')}catch(e){app.innerHTML=`<div class="wrap"><h1 class="pt">Atas das sessões</h1><p>Não foi possível carregar a lista. ${ext(BASE+'/sessoes.aspx','Ver no site da Câmara ↗')}</p>${foot()}</div>`;return}
+ const anosL=[...new Set(ATJ.map(a=>String(a[1]).slice(0,4)))].sort().reverse();
+ const VV=[...ATIVOS].sort(byName);
+ app.innerHTML=`<div class="wrap">
+  <h1 class="pt">Atas das sessões</h1>
+  <p class="sub">As atas das sessões ordinárias desde 2025, publicadas pela Câmara como imagem escaneada. O robô lê a lista de presentes e ausentes de cada uma. Escolha um vereador para ver como ele aparece em cada ata.</p>
+  <div class="flt2"><div><label for="av">Vereador</label><select id="av"><option value="">Todos</option>${VV.map(v=>`<option value="${v.id}">${esc(v.n)}</option>`).join('')}</select></div>
+   <div><label for="aa">Ano</label><select id="aa"><option value="">Todos</option>${anosL.map(a=>`<option>${a}</option>`).join('')}</select></div>
+   <div><label for="as">Situação da leitura</label><select id="as"><option value="">Todas</option><option value="1">Lidas e conferidas</option><option value="0">Não entraram na conta</option></select></div></div>
+  <p class="cnt" id="ac"></p>
+  <ul class="atl" id="al"></ul>
+  <button class="more" type="button" id="am" hidden>Mostrar mais</button>
+  <p class="note" style="margin-top:14px">“Não entrou na conta” quer dizer que a leitura automática não fechou as ${CADEIRAS} cadeiras; essa ata fica fora da presença. A ata oficial continua no link. ${ext(BASE+'/sessoes.aspx','Todas as sessões no site da Câmara ↗')}</p>
+  ${foot()}</div>`;
+ const av=document.getElementById('av'),aa=document.getElementById('aa'),as=document.getElementById('as'),al=document.getElementById('al'),am=document.getElementById('am'),ac=document.getElementById('ac');
+ let L=[],k=0;
+ const linha=a=>{const [sid,data,num,url,ok,pres,aus,mot]=a;const AV=Object.values(aus||{}),nA=AV.filter(m=>m!=='l').length,nL=AV.length-nA;const vid=av.value;
+  let st='';if(vid&&ok){const s=(pres||[]).map(String).includes(vid)?'p':(aus||{})[vid]||'';st=s?`<span class="pill" style="background:${STC[s]}">${esc(ST[s])}</span>`:'<span class="pill" style="background:#94a3b8">Não consta na ata</span>'}
+  return `<li><div><b>${esc(diaSemana(data))}, ${esc(dataBR(data))}</b><span class="mut"> · Sessão ordinária nº ${esc(String(num||''))}</span></div>
+   <div class="atm">${ok?`${fmt((pres||[]).length)} presentes · ${fmt(nA)} ${nA===1?'ausente':'ausentes'}${nL?` · ${fmt(nL)} de licença`:''}`:`<span class="mut">Não entrou na conta: ${esc(mot||'leitura incompleta')}</span>`} ${st}</div>
+   ${url?ext(url,'Abrir a ata ↗','lk'):''}</li>`};
+ const draw=()=>{L=ATJ.filter(a=>(!aa.value||String(a[1]).startsWith(aa.value))&&(as.value===''||String(a[4])===as.value));k=0;al.innerHTML='';
+  ac.textContent=`${fmt(L.length)} ${L.length===1?'ata':'atas'}, da mais nova para a mais antiga.`;more()};
+ const more=()=>{al.insertAdjacentHTML('beforeend',L.slice(k,k+30).map(linha).join(''));k+=30;am.hidden=k>=L.length};
+ av.onchange=draw;aa.onchange=draw;as.onchange=draw;am.onclick=more;draw();
+}
+
+/* agenda */
+function agenda(){
+ if(!AG){app.innerHTML=`<div class="wrap"><h1 class="pt">Agenda</h1><p>A agenda ainda está sendo baixada. ${ext(BASE+'/sessoes.aspx','Ver no site da Câmara ↗')}</p>${foot()}</div>`;return}
+ const h=hojeISO();const todas=[...AG.prox,...AG.ult].sort((a,b)=>(a[3]+a[4]).localeCompare(b[3]+b[4]));
+ const prox=todas.filter(x=>x[3]>=h),ult=todas.filter(x=>x[3]<h).reverse();
+ const li=x=>`<li><div class="ad"><b>${esc(String(+x[3].slice(8)))}</b><span>${esc(MES[+x[3].slice(5,7)-1])}</span></div><div><b>${sesTitulo(x)}</b><span class="mut">${esc(diaSemana(x[3]))}, ${esc(x[4]||'')}${x[3]===h?' · hoje':''}</span><div class="alk">${sesArq(x)||'<span class="mut">sem arquivo publicado ainda</span>'}</div></div></li>`;
+ const dias=(AG.dias||[]).map(d=>DIAS[+d]+(+d>0&&+d<6?'s':'')).sort((a,b)=>DIAS.findIndex(x=>a.startsWith(x))-DIAS.findIndex(x=>b.startsWith(x)));
+ app.innerHTML=`<div class="wrap">
+  <h1 class="pt">Agenda</h1>
+  <p class="sub">${dias.length?`As sessões ordinárias da Câmara costumam ser às ${esc(dias.join(' e '))}${AG.hora?`, às ${esc(AG.hora.replace(/^0/,'').replace(':00','h'))}`:''}. `:''}Pela lista oficial de sessões, conferida todo dia.</p>
+  <h2 class="h2x">Próximas sessões</h2>
+  ${prox.length?`<ul class="agl">${prox.map(li).join('')}</ul>`:`<p class="note">Nenhuma sessão marcada na lista oficial até a última conferência (${esc(quandoHora())}).</p>`}
+  <h2 class="h2x">Últimas sessões</h2>
+  <ul class="agl">${ult.map(li).join('')}</ul>
+  <p class="note" style="margin-top:14px">A pauta costuma sair na véspera; a ata, uma ou duas semanas depois, quando é aprovada. ${ext(BASE+'/sessoes.aspx','Todas as sessões no site da Câmara ↗')} · <a href="#atas">Atas lidas pelo site ›</a></p>
+  ${foot()}</div>`;
+}
+
+/* como funciona */
+function sobre(){
+ app.innerHTML=`<div class="wrap">
+  <h1 class="pt">Como funciona</h1>
+  <p class="sub">O Presta Conta CBA é um site independente: não é da Câmara nem da Prefeitura de Cuiabá. Ele reúne só dados oficiais, com o link da fonte em cada número, e um robô confere tudo uma vez por dia.</p>
+  ${fontesHTML()}
+  ${foot()}</div>`;
+ const f=app.querySelector('#fontes details');if(f)f.open=true;
+}
+
 /* ---------- rotas ---------- */
 const NOME='Presta Conta CBA';
 function route(){
- const h=decodeURIComponent(location.hash.slice(1));
+ const h=decodeURIComponent(location.hash.slice(1)).replace(/^\//,'');
+ const [r,a]=h.split('/');
  if(!sheet.hidden)fechar();
- const mini=document.getElementById('mini');
- if(h==='regra'){regra();document.title='A regra · '+NOME}
- else if(h==='busca'){busca();document.title='Buscar rua ou bairro · '+NOME}
- else if(h==='repetidos'){repet();document.title='Pedidos repetidos · '+NOME}
- else{const v=h&&V.find(x=>x.s===h);if(v){pessoa(v);document.title=v.n+' · '+NOME}else{home();document.title=NOME+' · Vereadores de Cuiabá';mini.hidden=true;window.scrollTo(0,0);return}}
- mini.hidden=false;
- for(const b of app.querySelectorAll('[data-back]'))b.addEventListener('click',()=>{if(history.length>1)history.back();else location.hash=''});
- for(const a of document.querySelectorAll('[data-nav]'))a.classList.toggle('on',a.dataset.nav===h);
+ let nav=r,tit;
+ if(r==='regra'){regra();tit='A regra'}
+ else if(r==='busca'){const p=busca();tit='Buscar rua ou bairro';if(BUSCA_Q){const q=BUSCA_Q;BUSCA_Q='';Promise.resolve(p).then(()=>{const i=document.getElementById('lq');if(i){i.value=q;i.dispatchEvent(new Event('input'))}})}}
+ else if(r==='repetidos'){repet();tit='Pedidos repetidos'}
+ else if(r==='camara'){home();tit='Câmara Municipal'}
+ else if(r==='placar'){placar(a);tit='Ranking'}
+ else if(r==='quente'){quente(a);tit='Assunto do mês'}
+ else if(r==='atas'){atas();tit='Atas das sessões'}
+ else if(r==='agenda'){agenda();tit='Agenda'}
+ else if(r==='sobre'){sobre();tit='Como funciona'}
+ else{const s=r==='v'?a:r;const v=s&&V.find(x=>x.s===s);if(v){pessoa(v);tit=v.n;nav='camara'}else{inicio();tit=null;nav=''}}
+ document.title=tit?tit+' · '+NOME:NOME+' · Vereadores de Cuiabá';
+ for(const b of app.querySelectorAll('[data-back]'))b.addEventListener('click',()=>{if(history.length>1)history.back();else location.hash='camara'});
+ for(const x of document.querySelectorAll('[data-nav]'))x.classList.toggle('on',x.dataset.nav===nav);
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 route();
-
 
 }
 </script>

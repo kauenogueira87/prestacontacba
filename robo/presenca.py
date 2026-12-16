@@ -98,6 +98,19 @@ def achar(nome, A):
     return None, k
 
 
+def achar_varios(nome, A):
+    """Como achar(), mas tenta separar dois nomes que o OCR juntou sem vírgula."""
+    i, k = achar(nome, A)
+    if i:
+        return [i], k
+    w = k.split()
+    for c in range(1, len(w)):
+        a, b = achar(" ".join(w[:c]), A)[0], achar(" ".join(w[c:]), A)[0]
+        if a and b and a != b:
+            return [a, b], k
+    return [], k
+
+
 def motivo(txt):
     t = chave(txt)
     if re.search(r"LICEN|AFAST|SUSPENS", t):
@@ -118,7 +131,7 @@ def nomes_de(trecho):
 def interpretar(texto, A):
     """Devolve dict com presentes, ausentes {id: motivo}, desconhecidos e status."""
     t = norm(texto)
-    m = re.search(r"PRESENTES\s*:?", t)
+    m = re.search(r"PRESENTES\s*:?", t) or re.search(r"SECRETARI[AO]S?\s*(\(S\))?\s*:[^.]*\.", t)
     if not m:
         return {"ok": False, "motivo": "não achei a lista de presentes"}
     resto = t[m.end():]
@@ -126,13 +139,18 @@ def interpretar(texto, A):
     if not fim:
         return {"ok": False, "motivo": "não achei o fim da lista"}
     lista = resto[:fim.start()]
-    corte = re.search(r"(VEREADOR(ES|\(ES\))?\s+)?AUSEN[A-Z]*\s*(\(S\))?\s*:?", lista)
+    corte = re.search(r"(VEREADOR(A|AS|ES|\(ES\)|\(AS\))?\s+)?AUSEN[A-Z]*\s*(\(S\))?\s*:?", lista)
     pres_txt, aus_txt = (lista[:corte.start()], lista[corte.end():]) if corte else (lista, "")
+    padrao_aus = "s"
+    rot = re.match(r"\s*/\s*(JUSTIFICAD[A-Z]*)\s*:?", aus_txt)
+    if rot:   # "AUSENTES/JUSTIFICADOS:" — todos os ausentes da lista estão justificados
+        padrao_aus = "j"
+        aus_txt = aus_txt[rot.end():]
     presentes, desconhecidos, ruins = [], [], []
     for n in nomes_de(pres_txt):
-        i, k = achar(n, A)
-        if i:
-            presentes.append(i)
+        ii, k = achar_varios(n, A)
+        if ii:
+            presentes.extend(ii)
         elif re.fullmatch(r"[A-Z ]{5,40}", k) and len(k.split()) <= 5:
             desconhecidos.append(k)
         else:
@@ -153,15 +171,16 @@ def interpretar(texto, A):
             pendentes = [] if plural else pendentes[:-1]
             continue
         for n in nomes_de(tok):
-            i, k = achar(n, A)
-            if i:
-                ausentes[i] = "s"
-                pendentes.append(i)
-            elif k in PARTIDOS:
+            ii, k = achar_varios(n, A)
+            if ii:
+                for i in ii:
+                    ausentes[i] = padrao_aus
+                    pendentes.append(i)
+            elif k in PARTIDOS or (motivo(k) and len(k.split()) <= 2):
                 continue
             elif re.fullmatch(r"[A-Z ]{5,40}", k) and len(k.split()) <= 5:
                 desconhecidos.append(k)
-                ausentes["?" + k] = "s"
+                ausentes["?" + k] = padrao_aus
                 pendentes.append("?" + k)
             else:
                 ruins.append(k)
@@ -171,7 +190,7 @@ def interpretar(texto, A):
          "desconhecidos": sorted(set(desconhecidos)), "ocupantes": ocupantes, "ruins": ruins}
     if dup:
         r.update(ok=False, motivo=f"nome nas duas listas: {sorted(dup)}")
-    elif ocupantes != CADEIRAS:
+    elif not (CADEIRAS - sum(1 for mo in ausentes.values() if mo == "l") <= ocupantes <= CADEIRAS):
         r.update(ok=False, motivo=f"a conta não fecha: {ocupantes} de {CADEIRAS} cadeiras")
     else:
         r["ok"] = True

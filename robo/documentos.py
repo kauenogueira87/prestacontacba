@@ -8,6 +8,7 @@ se algo falhar, fica o que havia na coleta anterior.
 - saida/normas.json: todas as normas (leis, leis complementares, emendas à Lei Orgânica, decretos legislativos,
   resoluções) publicadas desde 2025, com autores, temas, situação ("Em Vigor", "Revogada"…) e link do texto.
   A lista vem da API de legislação; os autores vêm da ficha de cada norma (só das que ainda não temos).
+- saida/sessoes.json: agenda (sessões desde 2025, inclusive as já marcadas) e pauta/ata das mais recentes.
 - saida/emendas.json: texto das emendas ao orçamento (LOA, LDO, PPA) apresentadas desde 2025, extraído do PDF
   oficial de cada emenda (só das que ainda não temos), para o site mostrar para onde vai o dinheiro.
 """
@@ -129,6 +130,29 @@ def emendas(propostas, anterior):
     return res
 
 
+def sessoes():
+    """Agenda: as últimas 300 sessões (inclui as já marcadas) e os arquivos (pauta, ata) das mais recentes."""
+    from bs4 import BeautifulSoup
+    lst = []
+    for pag in (1, 2, 3):
+        j = jget(f"{BASE}/api/publico/spl/sessoes?pag={pag}&qtd=100")
+        for x in j.get("Data") or []:
+            d = "-".join(reversed((x.get("data") or "").split("/")))
+            if d >= "2025-01-01":
+                lst.append([int(x["id"]), (x.get("tipo") or "?")[0], x.get("numero"), d, x.get("horario"), x.get("descricao") or ""])
+        if not (j.get("Paginacao") or {}).get("proxima"):
+            break
+    arq = {}
+    r = S.get(f"{BASE}/sessoes.aspx", timeout=120)
+    for a in BeautifulSoup(r.text, "html.parser").find_all("a", href=True):
+        m = re.search(r"/SES/(\d+/[^?]+)", a["href"])
+        if m:
+            t = a.get_text(" ").strip()
+            arq.setdefault(m.group(1).split("/")[0], []).append(["A" if t.startswith("Ata") else "P" if t.startswith("Pauta") else "O", m.group(1)])
+    log(f"sessões: {len(lst)} desde 2025; arquivos das {len(arq)} mais recentes")
+    return {"s": lst, "a": arq}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--anterior", default="estado_bom")
@@ -142,6 +166,13 @@ def main():
         log("ERRO nas normas:", e, "(fica a lista anterior)")
         if os.path.exists(os.path.join(a.anterior, "normas.json")):
             shutil.copy(os.path.join(a.anterior, "normas.json"), a.saida)
+    try:
+        with open(os.path.join(a.saida, "sessoes.json"), "w", encoding="utf-8") as f:
+            json.dump(sessoes(), f, ensure_ascii=False, separators=(",", ":"))
+    except Exception as e:
+        log("ERRO na agenda:", e, "(fica a anterior)")
+        if os.path.exists(os.path.join(a.anterior, "sessoes.json")):
+            shutil.copy(os.path.join(a.anterior, "sessoes.json"), a.saida)
     try:
         P = ler(a.saida, "propostas.json", {})
         e = emendas(P, ler(a.anterior, "emendas.json", {}))

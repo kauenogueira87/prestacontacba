@@ -2,7 +2,7 @@
 
 Uso: python robo/gerar.py estado_novo dist
 """
-import json, os, re, shutil, sys
+import json, os, re, shutil, sys, time
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from classificar import classificar, GRUPOS
@@ -55,6 +55,7 @@ def pedido(r):
 VIDX0 = {v["autor"]: i for i, v in enumerate(META["V"])}
 cidade = defaultdict(list)   # grupo -> linhas da cidade inteira
 ped_cidade = Counter()
+MESES = defaultdict(lambda: {"t": 0, "g": Counter(), "p": Counter(), "pv": defaultdict(set)})
 for v in META["V"]:
     a = v["autor"]
     rows = d["by"].get(a, [])
@@ -63,6 +64,13 @@ for v in META["V"]:
     grupos = defaultdict(list)
     for r in rows:
         g, m = classificar(r[1], r[5])
+        _ym = (r[4] or "")[6:10] + "-" + (r[4] or "")[3:5]
+        MESES[_ym]["t"] += 1
+        MESES[_ym]["g"][g] += 1
+        if r[1] == 116:
+            _p = pedido(r)
+            MESES[_ym]["p"][_p] += 1
+            MESES[_ym]["pv"][_p].add(VIDX0[a])
         tipos_vistos[r[1]] += 1
         por_motivo[(g, m)] += 1
         grupos[g].append(r)
@@ -212,6 +220,28 @@ print("repetidos: ruas", sum(1 for x in REP if x[0] == "r"), "bairro inteiro", s
 for f in ("lugares.json", "repetidos.json"):
     print(f, round(os.path.getsize(os.path.join(SAIDA, f))/1e6, 2), "MB")
 
+# agenda das sessões (robo/documentos.py)
+AGENDA = None
+try:
+    _sj = os.path.join(ESTADO, "sessoes.json")
+    if not os.path.exists(_sj):
+        _sj = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sessoes_semente.json")  # até o robô do PC baixar a agenda
+    SJ = json.load(open(_sj, encoding="utf-8"))
+    hoje = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 4 * 3600))
+    lst = sorted(SJ.get("s", []), key=lambda x: (x[3], x[4] or ""))
+    arq = SJ.get("a", {})
+    com = lambda x: x + [arq.get(str(x[0]), [])]
+    ords = [x for x in lst if x[1] == "O" and x[3] >= "2026-01-01"]
+    dias = Counter(time.strftime("%w", time.strptime(x[3], "%Y-%m-%d")) for x in ords)
+    horas = Counter(x[4] for x in ords)
+    AGENDA = {"prox": [com(x) for x in lst if x[3] >= hoje][:10], "ult": [com(x) for x in lst if x[3] < hoje][-12:][::-1],
+              "dias": [k for k, _ in dias.most_common(2)], "hora": horas.most_common(1)[0][0] if horas else None, "hoje": hoje}
+    print(f"agenda: {len(AGENDA['prox'])} sessões marcadas a partir de hoje")
+except FileNotFoundError:
+    print("agenda: ainda sem a lista de sessões")
+MESES_OUT = {ym: {"t": m["t"], "g": dict(m["g"]), "p": {k: [n, len(m["pv"][k])] for k, n in m["p"].items()}}
+             for ym, m in sorted(MESES.items()) if ym >= "2025-01"}
+
 # página inicial: resumo da cidade, eleição de 2024 e o índice geral
 TSE = json.load(open(os.path.join(RAIZ, "tse2024.json"), encoding="utf-8"))
 # leis aprovadas desde 2025 (robo/documentos.py): de autoria própria, sem nome de rua, título, utilidade pública e data comemorativa
@@ -289,6 +319,13 @@ try:
                 "nao": [[int(sid), x.get("data"), x.get("num"), x.get("url"), x.get("motivo")] for sid, x in nao]}
     with open(os.path.join(SAIDA, "presenca.json"), "w", encoding="utf-8") as f:
         json.dump({"s": lista_s, "v": por_v}, f, ensure_ascii=False, separators=(",", ":"))
+    # lista de atas (lidas e não lidas) para a página de atas
+    ATAS = []
+    for sid, x in sorted(PJ.get("sessoes", {}).items(), key=lambda kv: kv[1].get("data") or "", reverse=True):
+        ATAS.append([int(sid), x.get("data"), x.get("num"), x.get("url"), 1 if x.get("ok") else 0,
+                     x.get("pres") if x.get("ok") else [], x.get("aus") if x.get("ok") else {}, "" if x.get("ok") else x.get("motivo", "")])
+    with open(os.path.join(SAIDA, "atas.json"), "w", encoding="utf-8") as f:
+        json.dump(ATAS, f, ensure_ascii=False, separators=(",", ":"))
     print(f"presença: {len(ses)} atas lidas de {PRESINFO['total']}; {len(PRES)} vereadores com dados")
 except FileNotFoundError:
     print("presença: ainda sem atas lidas")
@@ -306,7 +343,7 @@ if os.path.isdir(FDIR):
 TOPB = [[nome(b), b, n, shard_of(None, b)] for b, n in bairros.most_common(12)]
 REPTOP = [x for x in REP if x[0] == "r"][:60]
 INDEX = {"coletado": d.get("coletado"), "M": motivos, "idx": idx, "geral": dict(geral),
-         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO, "normas": NORMAS, "normasinfo": NORMASINFO, "emendas": EMENDAS, "emendasinfo": EMENDASINFO,
+         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO, "normas": NORMAS, "normasinfo": NORMASINFO, "emendas": EMENDAS, "emendasinfo": EMENDASINFO, "agenda": AGENDA, "meses": MESES_OUT,
          "motivos": [[g, m, n] for (g, m), n in sorted(por_motivo.items(), key=lambda x: (ORDEM.index(x[0][0]), -x[1]))]}
 html = open(os.path.join(RAIZ, "template.html"), encoding="utf-8").read()
 html = html.replace("__META__", json.dumps(META, ensure_ascii=False, separators=(",", ":")))

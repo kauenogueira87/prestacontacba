@@ -86,7 +86,7 @@ jobs:
         if: steps.novo.outputs.novo != 'nao'
         run: |
           rm -rf estado_novo/atas
-          for f in presenca.json normas.json emendas.json; do
+          for f in presenca.json normas.json emendas.json sessoes.json; do
             if [ ! -s "estado_novo/$f" ] && [ -s "estado_bom/$f" ]; then cp "estado_bom/$f" estado_novo/; fi
           done
 
