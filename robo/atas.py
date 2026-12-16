@@ -71,13 +71,13 @@ def linhas(soup):
     return out
 
 
-def listar(S):
+def listar(S, tipo="2"):
     url = f"{BASE}/sessoes.aspx"
     r = S.get(url, timeout=120)
     soup = BeautifulSoup(r.text, "html.parser")
     d = campos(soup)
     d["ctl00$ContentPlaceHolder1$ddl_sessao_arquivo_tipo"] = "Ata da Sessão"
-    d["ctl00$ContentPlaceHolder1$ddl_tipo_sessao"] = "2"   # Ordinária
+    d["ctl00$ContentPlaceHolder1$ddl_tipo_sessao"] = tipo   # "2" = Ordinária; "" = todas
     d["ctl00$ContentPlaceHolder1$btn_buscar"] = "   FILTRAR   "
     r = S.post(url, data=d, timeout=180)
     soup = BeautifulSoup(r.text, "html.parser")
@@ -126,6 +126,67 @@ def imagens(pdf_bytes):
     return out
 
 
+def paginas(pdf_bytes):
+    """Todas as páginas da ata, em cinza e tamanho reduzido, para ler as falas dos vereadores."""
+    from pypdf import PdfReader
+    from PIL import Image
+    rd = PdfReader(io.BytesIO(pdf_bytes))
+    out = []
+    for pg in rd.pages:
+        ims = list(pg.images)
+        if not ims:
+            continue
+        im = max((i.image for i in ims), key=lambda i: i.size[0] * i.size[1]).convert("L")
+        w, h = im.size
+        if w > 1300:
+            im = im.resize((1300, round(h * 1300 / w)), Image.LANCZOS)
+        out.append(im)
+    return out
+
+
+def atas_inteiras(S, anterior, saida, t0):
+    """Atas de todas as sessões (ordinárias, extraordinárias, audiências, solenes) desde 2025, página por página.
+    Manda no máximo ~55 MB por dia; o resto vai nos dias seguintes. O GitHub lê (OCR) e guarda só o texto."""
+    pasta = os.path.join(saida, "atas_inteiras")
+    os.makedirs(pasta, exist_ok=True)
+    feitas = set()
+    try:
+        with open(os.path.join(anterior, "atas_texto", "indice.json"), encoding="utf-8") as f:
+            feitas = {int(k) for k in json.load(f)}
+    except Exception:
+        pass
+    tipos = {}
+    try:
+        for pag in (1, 2, 3):
+            j = S.get(f"{BASE}/api/publico/spl/sessoes?pag={pag}&qtd=100", timeout=120).json()
+            for x in j.get("Data") or []:
+                tipos[int(x["id"])] = [x.get("tipo"), x.get("numero"), "-".join(reversed((x.get("data") or "").split("/"))), x.get("descricao") or ""]
+    except Exception as e:
+        log("tipos das sessões:", e)
+    lst = listar(S, tipo="")
+    faltam = [x for x in sorted(lst, key=lambda x: x["data"], reverse=True) if x["sid"] not in feitas]
+    log(f"atas inteiras: {len(lst)} desde 2025, {len(faltam)} ainda não lidas")
+    meta, usado = {}, 0
+    for x in faltam:
+        if usado > 55 * 1024 * 1024 or time.time() - t0 > TEMPO_MAX:
+            log("atas inteiras: limite do dia, o resto vai amanhã")
+            break
+        try:
+            r = S.get(x["url"], timeout=300)
+            r.raise_for_status()
+            for k, im in enumerate(paginas(r.content), 1):
+                arq = os.path.join(pasta, f"{x['sid']}-{k:02d}.jpg")
+                im.save(arq, quality=55)
+                usado += os.path.getsize(arq)
+            t = tipos.get(x["sid"], [None, None, x["data"], ""])
+            meta[x["sid"]] = {"url": x["url"], "data": x["data"] or t[2], "tipo": t[0], "num": t[1], "desc": t[3]}
+            log(f"ata inteira {x['sid']} ({x['data']}, {t[0]}) ok")
+        except Exception as e:
+            log(f"ata inteira {x['sid']}: ERRO {e}")
+    with open(os.path.join(pasta, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump({"meta": meta, "total": len(lst), "faltam": len(faltam) - len(meta)}, f, ensure_ascii=False)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--anterior", default="estado_bom")
@@ -168,6 +229,10 @@ def main():
         except Exception as e:
             reg["avisos"].append(f"ata {x['sid']} ({x['data']}): {e}")
             log(f"ata {x['sid']} ({x['data']}) ERRO {e}")
+    try:
+        atas_inteiras(S, a.anterior, a.saida, t0)
+    except Exception as e:
+        reg["avisos"].append(f"atas inteiras: {e}")
     reg["fim"] = time.strftime("%Y-%m-%d %H:%M:%S")
     with open(os.path.join(pasta, "registro.json"), "w", encoding="utf-8") as f:
         json.dump(reg, f, ensure_ascii=False, indent=1)

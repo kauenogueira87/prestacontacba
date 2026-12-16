@@ -87,10 +87,20 @@ jobs:
           fi
           python robo/presenca.py estado_bom estado_novo | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Ler as atas inteiras (falas dos vereadores; se falhar, fica o texto anterior)
+        if: steps.novo.outputs.novo != 'nao'
+        continue-on-error: true
+        run: |
+          if ls estado_novo/atas_inteiras/*.jpg >/dev/null 2>&1; then
+            which tesseract >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por >/dev/null; }
+          fi
+          python robo/ler_atas.py estado_bom estado_novo | tail -n 40 | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Guardar só o resultado da presença (sem as imagens)
         if: steps.novo.outputs.novo != 'nao'
         run: |
-          rm -rf estado_novo/atas
+          rm -rf estado_novo/atas estado_novo/atas_inteiras
+          if [ ! -d estado_novo/atas_texto ] && [ -d estado_bom/atas_texto ]; then cp -r estado_bom/atas_texto estado_novo/; fi
           for f in presenca.json normas.json emendas.json sessoes.json; do
             if [ ! -s "estado_novo/$f" ] && [ -s "estado_bom/$f" ]; then cp "estado_bom/$f" estado_novo/; fi
           done
