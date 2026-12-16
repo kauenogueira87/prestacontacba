@@ -11,7 +11,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Testar fontes
         run: |
-          t(){ echo "== $1"; curl -s -m 40 -A "Mozilla/5.0" -o /tmp/o -w "%{http_code} %{size_download}\n" "$1"; head -c 300 /tmp/o; echo; }
+          set +e
+          t(){ echo "== $1"; curl -s -m 40 -A "Mozilla/5.0" -o /tmp/o -w "%{http_code} %{size_download}\n" "$1"; head -c 300 /tmp/o 2>/dev/null; rm -f /tmp/o; echo; }
           {
           t "https://transparencia.cuiaba.mt.gov.br/api/empenhos?codigo_entidade=1113125&exercicio=2026&per_page=1&page=1"
           t "https://transparencia.cuiaba.mt.gov.br/api/credores?per_page=1"
