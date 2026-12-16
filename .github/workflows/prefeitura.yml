@@ -1,0 +1,54 @@
+name: Robô da Prefeitura
+
+# A Prefeitura de Cuiabá e o Tesouro Nacional aceitam conexão do GitHub: esta coleta roda aqui, uma vez por dia.
+# Baixa os empenhos (Portal da Transparência de Cuiabá), os relatórios fiscais (Siconfi/Tesouro), o cadastro
+# das empresas (Receita, dados públicos) e os cadastros de punidos da CGU. Guarda tudo na release "prefeitura"
+# e pede ao Robô da Câmara para gerar o site de novo.
+on:
+  schedule:
+    - cron: '23 8 * * *'
+  push:
+    branches: [main]
+    paths: ['robo/prefeitura.py', '.github/workflows/prefeitura.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: robo-prefeitura
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Baixar a coleta anterior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p pref
+          gh release download prefeitura -D pref -R "$GITHUB_REPOSITORY" || echo "Primeira coleta da Prefeitura"
+          # o arquivo baixado vem com a data de hoje; a data real fica em datas.txt
+          if [ -f pref/datas.txt ]; then while read f t; do [ -f "pref/$f" ] && touch -d "@$t" "pref/$f"; done < pref/datas.txt; fi
+      - name: Coletar
+        run: python robo/prefeitura.py pref | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar na release "prefeitura"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd pref; rm -f datas.txt; for f in *; do echo "$f $(stat -c %Y "$f")"; done > datas.txt; cd ..
+          gh release view prefeitura -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create prefeitura -R "$GITHUB_REPOSITORY" --target main -t "Dados da Prefeitura" -n "Coleta diária do robô da Prefeitura. Não apagar."
+          gh release upload prefeitura pref/* --clobber -R "$GITHUB_REPOSITORY"
+      - name: Gerar o site de novo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run robo.yml -f regenerar=sim -R "$GITHUB_REPOSITORY"

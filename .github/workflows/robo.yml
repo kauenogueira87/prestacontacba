@@ -12,6 +12,11 @@ on:
     branches: [main]
     paths: ['robo/**', '.github/workflows/robo.yml']
   workflow_dispatch:
+    inputs:
+      regenerar:
+        description: 'sim = gerar o site de novo com a última coleta boa'
+        required: false
+        default: 'nao'
 
 permissions:
   contents: write
@@ -57,7 +62,7 @@ jobs:
           antes=$(cat estado_bom/origem.txt 2>/dev/null || true)
           echo "Coleta na branch: $sha ($(git log -1 --format=%cd origin/coleta)) | Última publicada: ${antes:-nenhuma}"
           if [ "$sha" = "$antes" ]; then
-            if [ "${{ github.event_name }}" = "push" ] && [ -f estado_bom/propostas.json ]; then
+            if { [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.regenerar }}" = "sim" ]; } && [ -f estado_bom/propostas.json ]; then
               echo "novo=codigo" >> "$GITHUB_OUTPUT"; cp -r estado_bom estado_novo
               echo "Código do site mudou: gerando de novo com a última coleta boa." >> "$GITHUB_STEP_SUMMARY"; exit 0
             fi
@@ -90,9 +95,16 @@ jobs:
             if [ ! -s "estado_novo/$f" ] && [ -s "estado_bom/$f" ]; then cp "estado_bom/$f" estado_novo/; fi
           done
 
+      - name: Juntar os dados da Prefeitura (release "prefeitura")
+        if: steps.novo.outputs.novo != 'nao'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p estado_novo/prefeitura && gh release download prefeitura -D estado_novo/prefeitura -R "$GITHUB_REPOSITORY"
+
       - name: Gerar o site
         if: steps.novo.outputs.novo != 'nao'
-        run: python robo/gerar.py estado_novo dist
+        run: python robo/gerar.py estado_novo dist && rm -rf estado_novo/prefeitura
 
       - uses: actions/upload-pages-artifact@v3
         if: steps.novo.outputs.novo != 'nao'
