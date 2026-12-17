@@ -146,7 +146,7 @@ def paginas(pdf_bytes):
 
 def atas_inteiras(S, anterior, saida, t0):
     """Atas de todas as sessões (ordinárias, extraordinárias, audiências, solenes) desde 2025, página por página.
-    Manda no máximo ~55 MB por dia; o resto vai nos dias seguintes. O GitHub lê (OCR) e guarda só o texto."""
+    Manda no máximo ~30 MB por dia; o resto vai nos dias seguintes. O GitHub lê (OCR) e guarda só o texto."""
     pasta = os.path.join(saida, "atas_inteiras")
     os.makedirs(pasta, exist_ok=True)
     feitas = set()
@@ -168,7 +168,7 @@ def atas_inteiras(S, anterior, saida, t0):
     log(f"atas inteiras: {len(lst)} desde 2025, {len(faltam)} ainda não lidas")
     meta, usado = {}, 0
     for x in faltam:
-        if usado > 55 * 1024 * 1024 or time.time() - t0 > TEMPO_MAX:
+        if usado > 30 * 1024 * 1024 or time.time() - t0 > TEMPO_MAX:
             log("atas inteiras: limite do dia, o resto vai amanhã")
             break
         try:

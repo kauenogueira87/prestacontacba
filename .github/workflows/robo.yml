@@ -32,7 +32,7 @@ jobs:
   validar:
     name: Validar e gerar
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     outputs:
       novo: ${{ steps.novo.outputs.novo }}
     steps:

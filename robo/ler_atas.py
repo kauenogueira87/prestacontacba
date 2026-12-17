@@ -30,7 +30,11 @@ def ocr(arq):
 
 
 t0 = time.time()
+LIMITE = 25 * 60     # o resto fica para a próxima coleta: o computador manda de novo o que não entrou no índice
 for sid, m in meta.items():
+    if time.time() - t0 > LIMITE:
+        print("tempo esgotado: as atas que faltaram voltam na próxima coleta")
+        break
     pags = sorted(f for f in os.listdir(pasta) if f.startswith(f"{sid}-") and f.endswith(".jpg"))
     if not pags:
         continue
