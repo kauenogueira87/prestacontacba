@@ -12,7 +12,7 @@
 <meta property="og:description" content="O que cada vereador de Cuiabá apresentou desde a posse, só com dados oficiais da Câmara.">
 <meta property="og:image" content="https://kauenogueira87.github.io/prestacontacba/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday civic: plain words, no judgement, a neighbour's guide
    IDEA a live public counter plus a stack of ID badges, one per vereador
@@ -37,10 +37,13 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.0
 </head>
 <body>
 
-<header class="top" id="mini"><div class="wrap topin">
-  <a href="#" class="mlogo"><img src="logo-p.webp" alt="Presta Conta CBA · página inicial" width="700" height="211"></a>
-  <nav class="nav" aria-label="Seções"><a href="#camara" data-nav="camara">Câmara</a><a href="#prefeitura" data-nav="prefeitura">Prefeitura</a><a href="#sobre" data-nav="sobre">Como funciona</a></nav>
-</div></header>
+<header class="topo">
+ <div class="topo-h"><a class="marca" href="#"><img src="logo-p.webp" alt="Presta Conta CBA · página inicial" width="700" height="211"></a>
+  <nav class="areas" aria-label="Áreas"><a class="area-camara" data-area="camara" href="#camara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9.5 21V10"/><path d="M14.5 21V10"/><path d="M2 10 12 4l10 6"/></svg><span class="txt-area">Câmara</span></a><a class="area-prefeitura" data-area="prefeitura" href="#prefeitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg><span class="txt-area">Prefeitura</span></a><a class="area-sobre" data-area="sobre" href="#sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="txt-area">Como funciona</span></a></nav></div>
+ <div class="subnav-wrap"><nav id="subnav" aria-label="Nesta área"></nav></div>
+</header>
+<div id="selo"></div>
+<a id="zap" href="https://wa.me/?text=Veja%20o%20que%20fazem%20com%20o%20seu%20dinheiro%20em%20Cuiab%C3%A1%2C%20com%20dados%20oficiais%3A%0Ahttps%3A%2F%2Fkauenogueira87.github.io%2Fprestacontacba%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a>
 
 <main id="app"><div class="wrap"><p class="mut">Carregando…</p></div></main>
 
@@ -469,6 +472,510 @@ body.travado{overflow:hidden}
 .rank .r1 span{min-width:0;overflow-wrap:anywhere}
 </style>
 
+<style>
+/* ===== visual no padrão do Radar JF, com o verde da marca no lugar do azul ===== */
+:root{
+--azul:#00853b; --azul-claro:#e4f3ea; --azul-2:#19a356; --noite:#063b1d;
+--verde:#0f6b4b; --verde-claro:#e6f2ec;
+--amarelo:#f2b705; --amarelo-claro:#fff6d6; --ouro:#f5c518;
+--tinta:#1c2430; --apoio:#5b6573; --linha:#e3e6ea; --calcada:#f4f5f7;
+--raio:12px;
+--ink:#1c2430; --mut:#5b6573; --line:#e3e6ea; --soft:#f4f5f7; --red:#d62828;
+--c-bairro:#00853b; --c-cobranca:#6b3fa0; --c-homenagem:#b06a00; --c-lei:#0f6b4b; --c-outros:#7a828e;
+--t-bairro:#e4f3ea; --t-cobranca:#f1eaf8; --t-homenagem:#f8efe2; --t-lei:#e6f2ec; --t-outros:#eff1f3;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:#fff;font-size:17px;line-height:1.5;padding-bottom:84px}
+a{color:var(--azul)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+h1,h2,h3,.num{letter-spacing:normal;font-stretch:normal}
+h1,h2{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif}
+h1{font-size:30px;line-height:1.1;margin:10px 0 8px;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:26px 0 8px;font-weight:700}
+h3{font-family:"Barlow",sans-serif;font-size:17px;line-height:1.3;margin:18px 0 8px;font-weight:700}
+.sub{color:var(--apoio);margin:0 0 14px}
+small.sub{font-size:13px}
+.mut{color:var(--apoio)}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* cabeçalho */
+header.topo{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--linha);z-index:5}
+.topo-h{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.marca{text-decoration:none;margin:0 auto 0 0;display:flex;align-items:center;line-height:0}
+.marca img{height:46px;width:auto}
+nav.areas{display:flex;gap:8px}
+nav.areas a{display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 14px 7px 8px;color:var(--tinta);background:var(--calcada);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.08),inset 0 0 0 1px rgba(16,24,40,.06);transition:transform .15s,box-shadow .15s,background .15s}
+nav.areas a svg{width:16px;height:16px;padding:5px;box-sizing:content-box;border-radius:50%;background:#fff;color:var(--tinta)}
+nav.areas a.area-camara{background:var(--azul-claro);color:var(--azul)}
+nav.areas a.area-camara svg{color:var(--azul)}
+nav.areas a.area-prefeitura{background:var(--verde-claro);color:var(--verde)}
+nav.areas a.area-prefeitura svg{color:var(--verde)}
+nav.areas a:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(16,24,40,.12),inset 0 0 0 1px rgba(16,24,40,.06)}
+nav.areas a.area-camara.ativo{background:linear-gradient(135deg,var(--azul-2),var(--azul));color:#fff;box-shadow:0 4px 12px rgba(0,133,59,.35)}
+nav.areas a.area-prefeitura.ativo{background:linear-gradient(135deg,#17905f,var(--verde));color:#fff;box-shadow:0 4px 12px rgba(15,107,75,.35)}
+nav.areas a.area-sobre.ativo{background:linear-gradient(135deg,#3a4656,var(--tinta));color:#fff;box-shadow:0 4px 12px rgba(28,36,48,.3)}
+nav.areas a.ativo svg{background:rgba(255,255,255,.2);color:#fff}
+@media(max-width:560px){nav.areas{width:100%} nav.areas a{flex:1;justify-content:center;padding:8px 4px;font-size:15px} nav.areas a svg{display:none}}
+.subnav-wrap{position:relative;max-width:760px;margin:0 auto}
+#subnav{padding:9px 16px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#subnav::-webkit-scrollbar{display:none}
+#subnav:empty{display:none}
+#subnav a{position:relative;display:flex;align-items:center;gap:8px;flex:none;padding:5px 13px 5px 5px;border-radius:999px;background:#fff;color:var(--tinta);text-decoration:none;font-weight:600;font-size:14.5px;box-shadow:0 1px 2px rgba(16,24,40,.06),inset 0 0 0 1px var(--linha);transition:transform .15s,box-shadow .15s,background .15s}
+#subnav .sn-ic{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;flex:none}
+#subnav .sn-ic svg{width:16px;height:16px}
+#subnav.camara .sn-ic{background:var(--azul-claro);color:var(--azul)}
+#subnav.prefeitura .sn-ic{background:var(--verde-claro);color:var(--verde)}
+#subnav a:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(16,24,40,.1),inset 0 0 0 1px var(--linha)}
+#subnav.camara a:hover{box-shadow:0 4px 10px rgba(0,133,59,.14),inset 0 0 0 1px #a9dcbc}
+#subnav.prefeitura a:hover{box-shadow:0 4px 10px rgba(15,107,75,.14),inset 0 0 0 1px #b4d8c6}
+#subnav.camara a.ativo{background:linear-gradient(135deg,var(--azul-2),var(--azul));color:#fff;box-shadow:0 4px 12px rgba(0,133,59,.3)}
+#subnav.prefeitura a.ativo{background:linear-gradient(135deg,#17905f,var(--verde));color:#fff;box-shadow:0 4px 12px rgba(15,107,75,.3)}
+#subnav a.ativo .sn-ic{background:rgba(255,255,255,.2);color:#fff}
+.sn-seta{position:absolute;top:0;bottom:12px;width:40px;border:0;font-size:26px;font-weight:700;line-height:1;color:var(--tinta);cursor:pointer;z-index:2}
+.sn-seta.esq{left:0;background:linear-gradient(90deg,#fff 55%,rgba(255,255,255,0))}
+.sn-seta.dir{right:0;background:linear-gradient(270deg,#fff 55%,rgba(255,255,255,0))}
+.sn-seta[hidden]{display:none}
+@media (min-width:700px){#subnav{flex-wrap:wrap;overflow:visible}.sn-seta{display:none}}
+
+/* início: herói */
+.hero{border:0;position:relative;overflow:hidden;background:var(--noite);color:#fff;padding:22px max(16px, calc(50vw - 364px)) 30px}
+.hero-varre{position:absolute;right:-160px;top:50%;width:640px;height:640px;margin-top:-320px;border-radius:50%;background:conic-gradient(from 0deg,rgba(245,197,24,.22),rgba(245,197,24,0) 70deg,rgba(245,197,24,0));pointer-events:none;animation:varre 6s linear infinite}
+.hero-ondas{position:absolute;right:-90px;top:50%;width:520px;height:520px;transform:translateY(-50%);color:#fff;opacity:.07;pointer-events:none}
+@keyframes varre{to{transform:rotate(360deg)}}
+@media (min-width:700px){.hero-ondas,.hero-varre{right:-120px}.hero{padding-top:30px;padding-bottom:40px}}
+@media (prefers-reduced-motion:reduce){.hero-varre{animation:none}}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.hero-txt,.hero-card,.hc-linha>*{min-width:0}
+.logo-home{margin:4px 0 18px;line-height:0}
+.logo-home img{width:min(100%,420px);height:auto;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.hero-t{position:relative;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(32px,7.4vw,52px);line-height:1.04;margin:0 0 14px;max-width:16ch;letter-spacing:-.005em}
+.hero-t span{color:var(--ouro)}
+.hero-sub{position:relative;border-left:3px solid var(--ouro);padding-left:12px;margin:0 0 20px;font-size:18px;line-height:1.45;max-width:46ch;color:#d5eedf}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+.hc-t{margin:0 0 10px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;letter-spacing:.02em;color:var(--ouro)}
+.hero-sel{position:relative;display:block}
+.hero-sel select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:18px;color:var(--tinta);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c2430' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/22px;border:0;border-radius:10px;padding:15px 48px 15px 16px;cursor:pointer}
+.hero-busca{position:relative;display:flex;gap:8px;margin-top:10px}
+.hero-busca input{flex:1;min-width:0;font:inherit;font-size:17px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:12px 14px}
+.hero-busca input::placeholder{color:#b2d8c2}
+.hero-busca button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:0 18px;background:var(--ouro);color:var(--noite);cursor:pointer}
+.hc-atalhos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hc-atalhos a{color:#d5eedf;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;transition:background .15s}
+.hc-atalhos a:hover{background:rgba(255,255,255,.12);color:#fff}
+.faixa-hoje{position:relative;display:inline-flex;align-items:center;gap:10px;width:fit-content;max-width:460px;margin:0 0 16px;padding:8px 14px 8px 10px;border-radius:10px;background:var(--ouro);color:var(--noite);text-decoration:none;line-height:1.25}
+.faixa-hoje:hover{background:#ffd53d}
+.faixa-hoje svg{flex:0 0 22px;width:22px;height:22px}
+.faixa-hoje b{font-size:15px}
+.faixa-hoje small{display:block;font-size:13px;color:var(--noite);opacity:.85}
+.faixa-hoje .fh-seta{font-size:24px;font-weight:700;margin-left:4px}
+.hero-card .faixa-hoje{margin:0 0 10px;width:100%}
+@media (min-width:700px){
+.hero-t{font-size:46px;max-width:19ch}
+.hero-card{padding:18px 20px}
+.hc-linha{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;align-items:stretch}
+.hc-linha .hero-sel select{height:100%}
+.hero-card .hero-busca{margin-top:0}
+}
+
+/* destaques */
+.dest{margin:18px 0 6px}
+.dest-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dest-topo h2{margin:0;font-size:22px}
+.dest-setas{display:none;gap:6px}
+.dest-setas button{width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),inset 0 0 0 1px var(--linha);font-size:22px;font-weight:700;line-height:1;cursor:pointer;color:var(--tinta)}
+.dest-trilho{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px 2px 6px;margin:0 -2px}
+.dest-trilho::-webkit-scrollbar{display:none}
+.dest-card{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:6px;min-height:178px;padding:16px 18px;border-radius:18px;color:#fff;text-decoration:none;overflow:hidden;box-shadow:0 6px 18px rgba(16,24,40,.16);transition:transform .15s}
+.dest-card:hover{transform:translateY(-2px)}
+.dest-card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:18px solid rgba(255,255,255,.08)}
+.dest-card.camara{background:linear-gradient(135deg,var(--azul-2),var(--noite))}
+.dest-card.prefeitura{background:linear-gradient(135deg,#17905f,#0b4a33)}
+.dest-card.alerta{background:linear-gradient(135deg,var(--ouro),#e9a800);color:var(--noite)}
+.dest-rot{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.92}
+.dest-ic{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dest-ic svg{width:16px;height:16px}
+.dest-v{font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:1.05;font-weight:800}
+.dest-card.camara .dest-v,.dest-card.prefeitura .dest-v{color:#ffe27a}
+.dest-d{font-size:15px;line-height:1.35;opacity:.95}
+.dest-ver{margin-top:auto;font-weight:700;font-size:14px}
+.dest-pontos{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.dest-pontos button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:#c9d1dc;cursor:pointer;transition:width .2s,background .2s}
+.dest-pontos button.on{width:22px;background:var(--azul)}
+@media (min-width:700px){.dest-trilho{grid-auto-columns:calc((100% - 24px) / 3)}.dest-setas{display:flex}.dest-v{font-size:30px}}
+
+/* selo de alerta */
+.selo-home{display:flex;align-items:center;gap:18px;margin:16px 0;padding:16px 18px;border-radius:var(--raio);background:#fff;color:#1f2933;text-decoration:none;border:3px solid #d62828;border-top-width:8px}
+.selo-home:hover{box-shadow:0 6px 18px rgba(16,24,40,.14)}
+.sh-selo{flex:none;width:118px;height:118px;border-radius:50%;background:#d62828;padding:6px;box-shadow:0 0 0 4px var(--noite)}
+.sh-miolo{height:100%;border-radius:50%;border:2px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-align:center}
+.sh-miolo svg{width:26px;height:26px;stroke:#fff;stroke-width:2.6;fill:none}
+.sh-miolo b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:23px;letter-spacing:1.5px;line-height:1}
+.sh-miolo small{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:13px;line-height:1.05;letter-spacing:1px}
+.sh-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.sh-k{font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#d62828;line-height:1.1}
+.sh-tx b{font-family:"Barlow Condensed",sans-serif;font-size:27px;line-height:1.05;color:var(--noite)}
+.sh-tx b span{color:#d62828}
+.sh-lista{display:flex;flex-direction:column;gap:3px}
+.sh-lista span{font-size:14.5px;line-height:1.35;color:#2b3445;padding-left:14px;position:relative}
+.sh-lista span::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:#d62828}
+.sh-rodape{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:4px;padding-top:8px;border-top:1px solid #e3e7ec}
+.sh-of{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.3;color:#14532d;font-weight:600}
+.sh-of svg{width:16px;height:16px;flex:none;stroke:#15803d;stroke-width:3;fill:none}
+.sh-ver{flex:none;background:#d62828;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:7px 14px}
+.selo-home:hover .sh-ver{background:#b51f1f}
+@media (max-width:560px){.selo-home{flex-direction:column;align-items:center;text-align:center;padding:16px 14px}.sh-lista span{padding-left:0}.sh-lista span::before{display:none}.sh-rodape{justify-content:center}.sh-tx b{font-size:25px}}
+
+/* faixa de números, novidades, escolhas, ferramentas */
+.faixa-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.faixa-nums a,.faixa-nums div{display:block;text-decoration:none;color:var(--tinta);background:var(--calcada);border-radius:10px;padding:10px 12px;transition:transform .15s,box-shadow .15s}
+.faixa-nums a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,24,40,.1)}
+.faixa-nums b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:1.1;color:var(--noite);font-variant-numeric:tabular-nums}
+.faixa-nums span{display:block;font-size:13px;line-height:1.3;color:var(--apoio);margin-top:2px}
+@media (max-width:520px){.faixa-nums{grid-template-columns:1fr}.faixa-nums a,.faixa-nums div{display:flex;align-items:baseline;gap:10px}.faixa-nums b{flex:none;min-width:6.5em}}
+.sec-t{margin:26px 0 10px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);display:flex;align-items:center;gap:10px}
+.sec-t::after{content:"";flex:1;height:1px;background:var(--linha)}
+.novos{display:grid;gap:12px}
+.novos a{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:#fff;color:var(--tinta);text-decoration:none;box-shadow:0 1px 3px rgba(16,24,40,.08),inset 0 0 0 1px var(--linha);transition:transform .15s,box-shadow .15s}
+.novos a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,133,59,.14),inset 0 0 0 1px #a9dcbc}
+.novos .nv-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--azul-2),var(--azul));color:#fff;margin-bottom:6px}
+.novos a.pref .nv-ic{background:linear-gradient(135deg,#17905f,var(--verde))}
+.novos .nv-ic svg{width:22px;height:22px}
+.novos b{font-family:"Barlow Condensed",sans-serif;font-size:21px;line-height:1.1;color:var(--azul)}
+.novos a.pref b{color:var(--verde)}
+.novos small{font-size:14px;line-height:1.35;color:var(--apoio)}
+.selo-novo{position:absolute;top:-10px;right:-8px;z-index:2;width:34px;height:34px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff3a8,var(--ouro) 55%,#e0a800);color:#3d2c00;box-shadow:0 2px 6px rgba(0,0,0,.25),0 0 0 2px #fff;transform:rotate(-12deg);line-height:1;pointer-events:none}
+.selo-novo b{font-size:9px!important;font-weight:900;text-transform:uppercase;letter-spacing:.02em;color:#3d2c00!important;font-family:"Barlow",sans-serif!important}
+.selo-novo small{font-size:9px!important;font-weight:800;margin-top:1px;color:#3d2c00!important}
+.placa{position:relative;display:flex;align-items:center;gap:12px;border-radius:var(--raio);color:#fff;text-decoration:none;padding:14px 16px;font-weight:700;font-family:"Barlow Condensed","Barlow",sans-serif}
+.placa::after{content:"";position:absolute;inset:4px;border:2px solid rgba(255,255,255,.85);border-radius:calc(var(--raio) - 4px);pointer-events:none}
+.placa.camara{background:var(--azul)}
+.placa.prefeitura{background:var(--verde)}
+.placa svg{flex:none;width:30px;height:30px}
+.placa .tx{flex:1;min-width:0}
+.placa .tt{display:block;font-size:24px;line-height:1.1}
+.placa .ds{display:block;font-family:"Barlow",system-ui,sans-serif;font-weight:500;font-size:15px;opacity:.92;line-height:1.35;margin-top:3px}
+.placa .ds a{color:#fff}
+.placa .seta{font-size:30px;line-height:1;opacity:.9}
+.escolhas{display:grid;gap:14px;margin:18px 0}
+.escolhas .placa{padding:20px 18px;min-height:128px;transition:transform .15s,box-shadow .15s}
+.escolhas .placa:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,24,40,.2)}
+.escolhas .placa svg{width:46px;height:46px}
+.escolhas .placa .tt{font-size:32px}
+.escolhas .placa .num{display:inline-block;margin-top:8px;background:rgba(255,255,255,.16);border-radius:8px;padding:2px 8px;font-size:18px}
+.btn-grande{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--linha);background:#fff;border-radius:var(--raio);padding:12px 14px;margin:10px 0;font-size:19px;font-weight:700;color:var(--tinta);text-decoration:none;cursor:pointer;font-family:"Barlow Condensed","Barlow",sans-serif}
+.btn-grande svg{flex:none;width:26px;height:26px}
+.btn-grande .tx{flex:1}
+.btn-grande .tx small{display:block;font-family:"Barlow",sans-serif;font-weight:500;font-size:14px;color:var(--apoio)}
+.btn-grande.camara{border-color:var(--azul);color:var(--azul)}
+.btn-grande.prefeitura{border-color:var(--verde);color:var(--verde)}
+.ferramentas{display:grid;gap:10px}
+.ferramentas .btn-grande{margin:0;border-width:1px;box-shadow:0 1px 3px rgba(16,24,40,.06);transition:transform .15s,box-shadow .15s}
+.ferramentas .btn-grande:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,24,40,.12)}
+@media (min-width:700px){
+.novos{grid-template-columns:repeat(3,1fr)}
+.escolhas{grid-template-columns:1fr 1fr}
+.escolhas .placa{align-items:flex-start;min-height:190px}
+.escolhas .placa .tt{font-size:30px}
+.ferramentas{grid-template-columns:repeat(3,1fr)}
+.ferramentas .btn-grande{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px;font-size:18px;line-height:1.15}
+.ferramentas .btn-grande .tx small{margin-top:4px}
+}
+.btn-alerta{display:flex;align-items:center;gap:14px;margin:14px 0;padding:14px 16px;border-radius:var(--raio);background:var(--ouro);color:var(--noite);text-decoration:none;box-shadow:0 0 0 3px var(--noite) inset}
+.btn-alerta svg{width:34px;height:34px;flex:none;stroke-width:2.4}
+.btn-alerta .tx{flex:1}
+.btn-alerta b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.1}
+.btn-alerta small{display:block;font-size:14px;line-height:1.35;margin-top:3px;color:#2b3445}
+.btn-alerta .seta{font-size:30px;font-weight:700}
+.btn-alerta:hover{background:#ffd23a}
+
+/* Câmara */
+.contador{display:block;padding:18px 18px 16px;margin:14px 0}
+.contador .num{display:block;font-size:40px;line-height:1.1;margin:4px 0 6px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+@media(max-width:420px){.contador .num{font-size:32px}}
+.impostometro .num{font-size:42px}
+@media(max-width:420px){.impostometro .num{font-size:31px}}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.nums>*{display:block;background:var(--azul-claro);border-radius:10px;padding:10px 12px;color:var(--apoio);font-size:14px;text-decoration:none;text-align:left;border:0;font-family:inherit;cursor:pointer}
+.nums>span,.nums>div{cursor:default}
+.nums b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1.1;color:var(--azul)}
+.nums.verde>*{background:var(--verde-claro)}
+.nums.verde b{color:var(--verde)}
+.busca-rapida{margin:6px 0 10px}
+input[type=search],.wrap select{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:2px solid #c9ced6;border-radius:var(--raio);background:#fff;color:var(--tinta)}
+input[type=search]:focus{border-color:var(--azul);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a,.chips button{background:#fff;border:0;border-radius:999px;padding:7px 14px;color:var(--tinta);text-decoration:none;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06),inset 0 0 0 1px var(--linha);transition:transform .15s,box-shadow .15s}
+.chips a:hover,.chips button:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(16,24,40,.1),inset 0 0 0 1px var(--linha)}
+.chips a.on,.chips button.on{background:linear-gradient(135deg,var(--azul-2),var(--azul));color:#fff;box-shadow:0 4px 12px rgba(0,133,59,.28)}
+.duas{display:grid;grid-template-columns:1fr;gap:0 24px}
+@media(min-width:640px){.duas{grid-template-columns:1fr 1fr}}
+.linha-t{position:relative;display:flex;justify-content:space-between;gap:10px;padding:8px 0 10px;border-bottom:1px solid #eef0f3;color:inherit;text-decoration:none;background:none;border-left:0;border-right:0;border-top:0;font:inherit;width:100%;text-align:left;cursor:pointer}
+.linha-t b{font-variant-numeric:tabular-nums}
+.linha-t i{position:absolute;left:0;bottom:3px;height:4px;border-radius:2px;background:var(--azul);opacity:.7}
+.rep-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.rep-grid{grid-template-columns:1fr 1fr}}
+.rep-card{display:flex;gap:12px;border:1px solid var(--linha);border-radius:var(--raio);padding:12px;color:inherit;text-decoration:none;background:#fff;font:inherit;text-align:left;cursor:pointer;width:100%}
+.rep-card .q{flex:none;width:62px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:38px;line-height:1;color:#b42318}
+.rep-card .q small{display:block;font-size:12px;font-family:"Barlow",sans-serif;font-weight:600;color:var(--apoio);margin-top:2px}
+.rep-card .cx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rep-card .cx>span{color:var(--apoio);font-size:14px}
+.rep-card .pe{font-size:13px}
+.rep-card .cobrar{color:#b42318!important;font-weight:700;margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--calcada);color:var(--tinta);margin-right:5px}
+.tag[class*=" g-"]{color:#fff}
+.ponto{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.g-bairro{background:var(--c-bairro)}.g-cobranca{background:var(--c-cobranca)}.g-homenagem{background:var(--c-homenagem)}.g-lei{background:var(--c-lei)}.g-outros{background:var(--c-outros)}
+.grupos-desc{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:600px){.grupos-desc{grid-template-columns:1fr 1fr}}
+.grupos-desc a,.grupos-desc button{display:block;border:2px solid var(--linha);border-radius:var(--raio);padding:10px 12px;color:inherit;text-decoration:none;background:#fff;font:inherit;text-align:left;cursor:pointer;width:100%}
+.grupos-desc .gn{display:flex;align-items:center;gap:6px;font-weight:600}
+.grupos-desc b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.1}
+.grupos-desc small{color:var(--apoio);font-size:14px;line-height:1.35;display:block}
+.aviso{background:var(--amarelo-claro);border-left:6px solid var(--amarelo);border-radius:8px;padding:10px 12px;font-size:15px;margin:12px 0}
+.aviso-forte{background:var(--amarelo-claro);border-left:5px solid var(--amarelo);border-radius:8px;padding:12px 14px;margin:12px 0;line-height:1.45}
+.info{background:var(--calcada);border-radius:8px;padding:10px 12px;font-size:15px;margin:12px 0}
+.item{border-bottom:1px solid #eef0f3;padding:12px 0}
+.item .topo{font-size:13px;color:var(--apoio)}
+.item .txt{margin:4px 0}
+.item .pe{font-size:13px;color:var(--apoio)}
+.mais{display:block;margin:16px auto;padding:11px 20px;border-radius:10px;border:2px solid #c9ced6;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--tinta)}
+.mais[hidden]{display:none}
+.crachas{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.crachas{grid-template-columns:1fr 1fr}}
+.cracha{display:block;border:1px solid var(--linha);border-top:6px solid var(--azul);border-radius:var(--raio);padding:12px;color:inherit;text-decoration:none;background:#fff}
+.cracha.fora{border-top-color:var(--apoio)}
+.cracha:hover{border-color:var(--azul)}
+.cr-topo{display:flex;align-items:center;gap:12px}
+.cr-topo .cx{display:flex;flex-direction:column;min-width:0}
+.cr-topo .nome{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;line-height:1.1}
+.cr-topo .partido{color:var(--apoio);font-size:14px}
+.cr-topo .cargo{font-size:13px;font-weight:600;color:var(--azul)}
+.cr-topo.grande{margin:14px 0 4px}
+.cr-topo.grande h1{margin:0}
+.avatar{flex:none;width:46px;height:46px;border-radius:10px;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;position:relative}
+.avatar::after{content:"";position:absolute;inset:3px;border:1.5px solid rgba(255,255,255,.8);border-radius:7px}
+img.avatar.foto{object-fit:cover;width:46px;height:58px;border-radius:10px;background:var(--calcada)}
+.cr-topo.grande .avatar{width:58px;height:58px;font-size:24px}
+.cr-topo.grande img.avatar.foto{width:72px;height:90px}
+.credito{font-size:12px;color:var(--apoio);margin:0 0 8px}
+.cr-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px}
+.cr-nums>span{background:var(--calcada);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--apoio);line-height:1.25}
+.cr-nums b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:19px;color:var(--tinta)}
+.cr-emendas{display:block;font-size:13px;color:var(--verde);background:var(--verde-claro);border-radius:8px;padding:5px 8px;margin:6px 0 2px}
+.barras{display:block;margin-top:8px;font-size:13px}
+.barra{display:flex;align-items:center;gap:6px;margin:3px 0}
+.barra span.r{width:118px;color:#444;flex:none}
+.barra .b{height:9px;border-radius:5px;min-width:2px}
+.barra .n{font-variant-numeric:tabular-nums}
+.contato{font-size:15px;margin:6px 0;overflow-wrap:anywhere}
+.linha{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eef0f3;padding:10px 0;text-decoration:none;color:inherit;background:none;border-left:0;border-right:0;border-top:0;font:inherit;width:100%;text-align:left;cursor:pointer}
+.linha .nm{flex:1;min-width:0}
+.linha .vl{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.linha .barra-p{height:7px;background:var(--verde);border-radius:4px;margin-top:5px}
+.papel-presidente{color:var(--azul)}.papel-suplente{color:var(--apoio);font-weight:500}
+.totais{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.totais div{background:var(--verde-claro);border-radius:10px;padding:10px}
+.totais b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.15}
+.totais span{font-size:13px;color:var(--apoio)}
+.filtros,.anos{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filtros button,.anos button{border:2px solid #c9ced6;background:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--tinta)}
+.filtros button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.anos button.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+.meses{display:flex;align-items:flex-end;gap:4px;height:120px;margin:10px 0 2px}
+.meses div{flex:1;background:var(--verde);border-radius:3px 3px 0 0;min-height:1px}
+.meses-r{display:flex;gap:4px;font-size:11px;color:var(--apoio)}.meses-r span{flex:1;text-align:center}
+.mini-barras{display:flex;align-items:flex-end;gap:3px;height:70px;margin:8px 0 4px;padding:6px 0;border-bottom:1px solid var(--linha)}
+.mini-barras span{flex:1;background:var(--azul);border-radius:3px 3px 0 0;min-width:4px}
+.fonte-linha{font-size:13px;margin-top:6px}
+.barra-l{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.barra-l .bl-b{height:10px;background:var(--calcada);border-radius:5px;overflow:hidden}
+.barra-l .bl-b i{display:block;height:100%;background:var(--azul);border-radius:5px}
+.barra-l .bl-v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.grupos .grupo-link:first-child{grid-column:1 / -1}
+.grupo-link{display:flex;flex-direction:column;gap:2px;border:2px solid var(--linha);border-radius:var(--raio);padding:10px 12px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--tinta);text-decoration:none}
+.grupo-link .gn{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px}
+.grupo-link b{font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1.1}
+.grupo-link.on{border-color:var(--azul);background:var(--azul-claro)}
+.grupo-link:disabled{opacity:.55;cursor:default}
+
+/* ranking */
+.rk{margin:0;list-style:none;display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha);text-decoration:none;color:inherit}
+.rk-pos{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;width:2.2em;color:var(--apoio)}
+.rk-cx{min-width:0}
+.rk-nm{display:block;font-weight:700}
+.rk-nm small{font-weight:400;color:var(--apoio);margin-left:6px}
+.rk-barra{display:block;height:8px;background:var(--calcada);border-radius:4px;margin:5px 0;overflow:hidden}
+.rk-barra i{display:block;height:100%;background:var(--azul)}
+.rk-partes{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--apoio)}
+.rk-nota{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;color:var(--azul);text-align:right;white-space:nowrap}
+.rk-nota small{display:block;font-size:11px;font-weight:400;opacity:.75;font-family:"Barlow",sans-serif}
+.rk-abas{margin:12px 0 6px}
+.rk-expl{font-weight:600;margin:8px 0 10px}
+.pesos{display:grid;gap:10px;margin:14px 0}
+.peso{border:1px solid var(--linha);border-radius:var(--raio);padding:10px 12px}
+.pz-t b{display:block}
+.pz-t small{color:var(--apoio);font-size:14px}
+.pz-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pz-b button{font:inherit;font-size:14px;border:1px solid var(--linha);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--tinta)}
+.pz-b button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+
+/* Prefeitura */
+.lrf{border-radius:var(--raio);padding:12px 14px;background:var(--verde-claro);margin:10px 0}
+.lrf.amarelo{background:var(--amarelo-claro)}
+.lrf.vermelho{background:#fdeaea}
+.lrf-n b{font-family:"Barlow Condensed",sans-serif;font-size:44px;line-height:1;margin-right:10px}
+.lrf-n span{font-weight:700}
+.lrf-b{position:relative;height:16px;background:#fff;border-radius:8px;margin:14px 0 6px}
+.lrf-b i{display:block;height:100%;border-radius:8px;background:var(--verde)}
+.lrf.amarelo .lrf-b i{background:var(--amarelo)}
+.lrf.vermelho .lrf-b i{background:#c62828}
+.lrf-b em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tinta);font-style:normal}
+.lrf-leg{font-size:13px;color:var(--apoio);margin:0 0 8px}
+.sinal-total{margin:18px 0 10px;font-size:16px}
+.sinal-total b{font-size:22px;color:#c0392b}
+.sinal-grupo{background:#fff;border-radius:var(--raio);box-shadow:0 1px 3px rgba(16,24,40,.08),inset 0 0 0 1px var(--linha);padding:14px;margin:0 0 14px}
+.sg-cab{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sg-cab>div{flex:1;min-width:0}
+.sg-cab b{display:block;font-size:17px}
+.sg-cab small{display:block;color:var(--apoio);font-size:13px;line-height:1.35}
+.sg-emo{font-size:26px;line-height:1}
+.sg-tot{background:#fff0f1;color:#b3261e;font-weight:800;border-radius:999px;padding:4px 11px;font-size:14px}
+.sg-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sg-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--calcada);text-decoration:none;color:var(--tinta);transition:transform .15s,box-shadow .15s}
+.sg-item:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(16,24,40,.1)}
+.sg-item.on{box-shadow:inset 0 0 0 2px #b3261e}
+.sg-item b{font-size:22px;line-height:1.1;color:#b3261e}
+.sg-item span{font-weight:700;font-size:14px;line-height:1.25}
+.sg-item small{color:var(--apoio);font-size:12.5px;line-height:1.3}
+.sinal-atual{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff0f1;border-radius:var(--raio);padding:12px 14px;margin:16px 0 8px}
+.sinal-atual small{display:block;color:var(--apoio);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.sinal-atual b{display:block;font-size:17px}
+.sinal-voltar{font-weight:700;text-decoration:none;color:var(--azul);white-space:nowrap}
+.alerta-card{border:1px solid var(--linha);border-left:5px solid var(--amarelo);border-radius:var(--raio);padding:12px 14px;margin:10px 0}
+.alerta-card p{margin:8px 0 6px;line-height:1.45}
+.ac-topo{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ac-tipo{font-size:13px;font-weight:700;color:#8a6100}
+.ac-valor{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
+.ac-nome{display:block;font-weight:700;font-size:17px;margin-top:4px;color:var(--verde);text-decoration:none;background:none;border:0;padding:0;font-family:inherit;text-align:left;cursor:pointer}
+.lanc{border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin:8px 0}
+.lanc-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lanc-top b{white-space:nowrap}
+.lanc p{margin:4px 0 0;font-size:14px}
+.tag-sl{background:#b45309;color:#fff;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;margin-left:6px}
+.tab-equipe{width:100%;border-collapse:collapse;font-size:14px}
+.tab-equipe th,.tab-equipe td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
+.tab-equipe th{font-size:12px;color:var(--apoio);font-weight:600}
+.tab-equipe td:last-child,.tab-equipe th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* agenda, atas, falas */
+.ag-item{display:flex;gap:14px;background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(6,59,29,.08),inset 0 0 0 1px var(--linha)}
+.ag-item.passado{opacity:.75}
+.ag-data{flex:none;width:64px;text-align:center;background:var(--noite);color:#fff;border-radius:12px;padding:8px 4px;line-height:1.1;align-self:flex-start}
+.ag-data b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px}.ag-data span{display:block;text-transform:uppercase;font-weight:700;color:var(--amarelo)}
+.ag-data small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.ag-tx p{margin:4px 0 6px;font-weight:600}.ag-tx .ag-bt a{display:inline-block;margin:8px 12px 0 0;font-weight:700}
+.ag-item.fala{display:block}
+.ag-item.fala p{font-size:15px;margin:4px 0}
+.at-sel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 4px}
+.at-sel select{font-size:15px;padding:10px}
+@media (max-width:640px){.at-sel{grid-template-columns:1fr}}
+.at-x{font-size:15px;color:var(--apoio);margin:4px 0}
+.at-pend{color:#b45309;font-weight:600}
+.qt-mes{font-size:16px;padding:10px;margin:4px 0 14px;max-width:100%}
+.qt-card{border:1px solid #e3e8f0;border-radius:14px;padding:14px 16px;margin:0 0 14px;background:#fff}
+.qt-card.top{border:2px solid #d64528;background:#fff8f5}
+.qt-tit{display:flex;align-items:center;gap:10px}
+.qt-tit h2{margin:0;font-size:20px}
+.qt-pos{background:#d64528;color:#fff;border-radius:8px;padding:2px 9px;font-weight:700}
+.qt-card:not(.top) .qt-pos{background:#6b7a90}
+.qt-num{margin:8px 0 4px}
+
+/* botão de compartilhar e rodapé */
+#zap{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#zap svg{width:24px;height:24px}
+@media (max-width:520px){#zap span{display:none}#zap{padding:14px}}
+@media print{#zap{display:none}}
+footer.rodape{border-top:1px solid var(--linha);color:var(--apoio);font-size:14px;padding:14px 0 30px;margin:20px 0 0}
+footer.rodape p{margin:0 0 10px}
+
+/* peças antigas no mesmo visual */
+.pt{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.1;margin:10px 0 8px;font-weight:700}
+.h2x{font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.2;margin:26px 0 8px;font-weight:700}
+.note{color:var(--apoio);font-size:15px}
+.more{display:block;margin:16px auto;padding:11px 20px;border-radius:10px;border:2px solid #c9ced6;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--tinta);min-height:0}
+.cards>li{border:0;border-bottom:1px solid #eef0f3;border-radius:0;padding:12px 0;margin:0}
+.cards .em{font-weight:400;font-size:17px}
+.back{font:inherit;font-weight:700;color:var(--azul);background:none;border:0;padding:8px 0;cursor:pointer}
+.tabs a,.chiprow button{border:0;border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;background:#fff;color:var(--tinta);box-shadow:0 1px 2px rgba(16,24,40,.06),inset 0 0 0 1px var(--linha);min-height:0}
+.tabs a.on{background:linear-gradient(135deg,var(--azul-2),var(--azul));color:#fff;box-shadow:0 4px 12px rgba(0,133,59,.28)}
+.bar i,.rb i{background:var(--azul)}
+.sheet h2{font-family:"Barlow Condensed",sans-serif}
+
+/* ajustes finais do Radar: cabeçalho escuro, sub-navegação em abas, selo da área, ranking em cartões */
+header.topo{background:var(--noite);border-bottom:0;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.topo-h{padding:10px 16px}
+.marca img{height:46px;background:#fff;border-radius:10px;padding:4px 8px}
+@media (min-width:700px){.topo-h{padding:12px 16px}.marca img{height:54px}}
+nav.areas a{box-shadow:0 1px 3px rgba(0,0,0,.25)}
+nav.areas a.area-sobre{background:#fff}
+#subnav:not(:empty){background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+#subnav{display:block;overflow:visible;padding:8px 16px 4px}
+.sn-abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 0}
+.sn-abas::-webkit-scrollbar{display:none}
+.sn-aba{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border:0;border-radius:12px 12px 0 0;background:var(--gf);color:var(--gc);font:inherit;font-size:13.5px;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--gb);transition:background .15s}
+.sn-aba b{font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.sn-aba .sn-emo{font-size:15px;line-height:1}
+.sn-aba .sn-qt{font-size:11px;font-weight:700;min-width:18px;padding:1px 5px;border-radius:999px;background:#fff;color:var(--gc)}
+.sn-aba:hover{filter:brightness(.97)}
+.sn-aba.on{background:var(--gc);color:#fff;box-shadow:0 -2px 8px var(--gs)}
+.g-novo.sn-aba.on{background:linear-gradient(135deg,#ffb020,#e07a00)}
+.g-alerta.sn-aba.on{background:linear-gradient(135deg,#ff4d5e,#c41c2e)}
+.g-olha.sn-aba.on{background:linear-gradient(135deg,#9b6bff,#6a2fd6)}
+.g-consulte.sn-aba.on{background:linear-gradient(135deg,#5b6878,#2f3a48)}
+.sn-grupo{margin:0 0 6px;padding:6px 8px;border-radius:0 12px 12px 12px;background:var(--gf);border:1.5px solid var(--gc)}
+.sn-grupo[hidden]{display:none}
+.sn-linha{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.sn-linha::-webkit-scrollbar{display:none}
+.sn-grupo a{position:relative;display:flex;align-items:center;gap:6px;flex:none;padding:3px 11px 3px 3px;border-radius:999px;background:#fff;color:var(--tinta);text-decoration:none;font-weight:650;font-size:13.5px;box-shadow:0 1px 2px rgba(16,24,40,.06),inset 0 0 0 1px var(--gb);transition:transform .15s,box-shadow .15s}
+.sn-grupo a:hover{transform:translateY(-1px);box-shadow:0 4px 10px var(--gs),inset 0 0 0 1px var(--gc)}
+#subnav .sn-grupo .sn-ic{width:24px;height:24px;background:var(--gf);color:var(--gc)}
+#subnav .sn-grupo .sn-ic svg{width:14px;height:14px}
+#subnav .sn-grupo a.ativo{background:var(--gc);color:#fff;box-shadow:0 4px 12px var(--gs)}
+#subnav .sn-grupo a.ativo .sn-ic{background:rgba(255,255,255,.22);color:#fff}
+.g-novo{--gc:#e07a00;--gf:#fff6e5;--gb:#ffd89a;--gs:rgba(224,122,0,.28)}
+.g-alerta{--gc:#d62839;--gf:#fff0f1;--gb:#ffc2c8;--gs:rgba(214,40,57,.25)}
+.g-alerta .sn-emo{animation:piscaJ 1.6s ease-in-out infinite}
+.g-olha{--gc:#7b3fe4;--gf:#f5efff;--gb:#d9c6ff;--gs:rgba(123,63,228,.25)}
+.g-consulte{--gc:#3a4656;--gf:#f3f5f8;--gb:#dde2e9;--gs:rgba(28,36,48,.18)}
+@keyframes piscaJ{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@media(min-width:700px){.sn-linha{flex-wrap:wrap;overflow:visible}}
+@media(max-width:560px){#subnav{padding:6px 10px 2px}.sn-abas{gap:4px}.sn-aba{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;padding:5px 2px;font-size:11px;justify-content:center}.sn-aba b{white-space:nowrap}.sn-aba .sn-qt{display:none}.sn-grupo a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.g-alerta .sn-emo{animation:none}}
+#selo{max-width:760px;margin:0 auto;padding:0 16px}
+#selo:empty{display:none}
+#selo .placa{margin-top:14px;padding:10px 14px}
+#selo .placa svg{width:26px;height:26px}
+#selo .placa .tt{font-size:19px}
+#selo .placa .ds{font-size:14px}
+.novos .selo-novo{top:10px;right:10px;width:44px;height:44px}
+.novos .selo-novo b,.novos .selo-novo small{font-size:11px!important}
+.novos a.pref:hover{box-shadow:0 8px 20px rgba(15,107,75,.14),inset 0 0 0 1px #b4d8c6}
+.logo-home{margin:6px 0 22px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.hero-ondas{opacity:.12;width:640px;height:640px;right:-160px}
+.hero-busca button{flex:none}
+.hero-busca input[type=search]{width:auto;border-width:1px}
+.rk{display:flex;gap:14px;border:2px solid var(--linha);border-left-width:6px;border-radius:var(--raio);background:#fff;padding:14px;margin:0 0 12px;align-items:center}
+.rk-pos{flex:none;text-align:center}
+.rk-cx{flex:1}
+@media (max-width:520px){.rk{flex-direction:column;gap:6px;align-items:stretch}.rk-pos{text-align:center}.rk>img,.rk>.avatar{align-self:center}.rk-nota{text-align:center}}
+#ranking{margin:14px 0}
+@media (max-width:520px){.rk-pos{width:auto}}
+.totais b{white-space:nowrap}
+</style>
+
 <script type="application/json" id="meta">__META__</script>
 <script type="application/json" id="index">__INDEX__</script>
 <script>
@@ -563,13 +1070,7 @@ function pagoDesdeAPosse(agora=new Date()){
  return total*CADEIRAS;
 }
 
-function foot(){
- return `<footer class="foot">
-  <p><b>Presta Conta CBA</b> é um site independente, feito por morador. Não tem ligação com a Câmara Municipal, com a Prefeitura de Cuiabá nem com partido. Não dá nota, não compara e não recomenda ninguém: só organiza o que a Câmara publica.</p>
-  <p>Dados da <a href="${BASE}/dados-abertos.aspx" target="_blank" rel="noopener">API de dados abertos</a> e das consultas do <a href="${BASE}/spl/" target="_blank" rel="noopener">Processo Legislativo Eletrônico</a> da Câmara Municipal de Cuiabá, conferidos em ${quando()}. Só entram propostas de 1º de janeiro de 2025 em diante.</p>
-  <p>O código e a regra estão abertos no <a href="${REPO}" target="_blank" rel="noopener">GitHub</a>. <a href="${REPO}/issues/new" target="_blank" rel="noopener">Achou um erro? Avise aqui</a>.</p>
- </footer>`;
-}
+function foot(){return footJ()}
 
 /* ---------- cartão de uma proposta ---------- */
 // linha normalizada: {vi,data,tipo,num,ano,sit,em,arq,p,m}
@@ -1594,6 +2095,396 @@ function vtopR(v){
   <section class="vs"><h2>Leis aprovadas desde 2025</h2>${leisHTML(v)}</section>`;
 }
 
+/* ---------- páginas no visual do Radar JF ---------- */
+const IC={
+ camara:'<path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9.5 21V10"/><path d="M14.5 21V10"/><path d="M2 10 12 4l10 6"/>',
+ pref:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ alerta:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+ ok:'<path d="M20 6 9 17l-5-5"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ pessoas:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ busca:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ volta:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+ fogo:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-8z"/>',
+ fala:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ trofeu:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+ doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+ grafico:'<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>',
+ moeda:'<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4"/>',
+ banco:'<path d="M3 21h18M4 10h16M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',
+ balanca:'<path d="M12 3v18M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/>',
+ empresa:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+ lista:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ compartilhar:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'
+};
+const ic=(k,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${IC[k]||''}</svg>`;
+
+/* cabeçalho: áreas e sub-navegação */
+const SUB={
+ camara:[['novo','🆕','Novo 2026',[['placar/presenca','ok','Presença nas sessões'],['placar/tribuna','fala','Quem mais fala'],['defende','fala','Quem defende o quê'],['agenda','cal','Agenda']]],
+  ['alerta','🚨','Alerta',[['repetidos','volta','Pedidos que voltam']]],
+  ['olha','👀','Olha isso',[['quente','fogo','Assunto do mês'],['placar','trofeu','Ranking']]],
+  ['consulte','🔎','Consulte',[['camara','pessoas','Vereadores'],['busca','pin','Meu bairro'],['atas','doc','Atas'],['regra','lista','A regra dos grupos']]]],
+ prefeitura:[['novo','🆕','Novo 2026',[['prefeitura/impostometro','moeda','Impostômetro'],['prefeitura/emprestimos','banco','Empréstimos'],['prefeitura/placar','balanca','Placar fiscal']]],
+  ['alerta','🚨','Alerta',[['prefeitura/alertas','alerta','Sinais de alerta']]],
+  ['olha','👀','Olha isso',[['prefeitura/credores','empresa','Quem recebe']]],
+  ['consulte','🔎','Consulte',[['prefeitura','grafico','Gastos por secretaria'],['prefeitura/busca','busca','Buscar gasto']]]]
+};
+const SELO={camara:['camara','Câmara Municipal de Cuiabá','O que os vereadores apresentam. Fonte: sistema oficial da Câmara.'],prefeitura:['pref','Prefeitura de Cuiabá','Quanto entra e para onde vai o dinheiro. Fontes: Portal da Transparência e Tesouro Nacional.']};
+function navJ(r,a){
+ const rota=(r||'')+(a&&(r==='prefeitura'||r==='placar')?'/'+a:'');
+ const area=r==='prefeitura'?'prefeitura':r==='sobre'?'sobre':['camara','busca','repetidos','quente','defende','placar','agenda','atas','regra','v'].includes(r)||(r&&V.some(x=>x.s===r))?'camara':'';
+ for(const x of document.querySelectorAll('nav.areas a'))x.classList.toggle('ativo',x.dataset.area===area);
+ const sn=document.getElementById('subnav');sn.className=area;
+ const G_=SUB[area]||[];
+ let ativo=(G_.find(g=>g[3].some(([h])=>h===rota))||G_.find(g=>g[3].some(([h])=>rota.startsWith(h+'/')||(r==='prefeitura'&&h==='prefeitura/alertas'&&rota.startsWith('prefeitura/alertas'))))||G_.find(g=>g[0]==='olha')||[])[0];
+ sn.innerHTML=G_.length?`<div class="sn-abas" role="tablist">${G_.map(([k,e,t,L])=>`<button type="button" role="tab" class="sn-aba g-${k}${k===ativo?' on':''}" data-g="${k}" aria-selected="${k===ativo}"><span class="sn-emo">${e}</span><b>${esc(t)}</b><span class="sn-qt">${L.length}</span></button>`).join('')}</div>${G_.map(([k,e,t,L])=>`<div class="sn-grupo g-${k}" data-g="${k}"${k===ativo?'':' hidden'}><div class="sn-linha">${L.map(([h,i,tt])=>`<a href="#${h}"${(rota===h||rota.startsWith(h+'/')&&h!=='prefeitura'&&h!=='placar')?' class="ativo" aria-current="page"':''}><span class="sn-ic">${ic(i)}</span><span class="sn-tx">${esc(tt)}</span></a>`).join('')}</div></div>`).join('')}`:'';
+ sn.onclick=e=>{const b=e.target.closest('.sn-aba');if(!b)return;for(const x of sn.querySelectorAll('.sn-aba'))x.classList.toggle('on',x===b),x.setAttribute('aria-selected',x===b);for(const g of sn.querySelectorAll('.sn-grupo'))g.hidden=g.dataset.g!==b.dataset.g};
+ const at=sn.querySelector('.sn-grupo:not([hidden]) a.ativo');if(at)at.scrollIntoView({block:'nearest',inline:'center'});
+ const selo=document.getElementById('selo'),S_=SELO[area];
+ selo.innerHTML=S_?`<a class="placa ${S_[0]==='pref'?'prefeitura':'camara'}" href="#${area}">${ic(S_[0])}<span class="tx"><span class="tt">${esc(S_[1])}</span><span class="ds">${esc(S_[2])}</span></span></a>`:'';
+}
+function footJ(){
+ return `<footer class="rodape">
+  <p>Só dados oficiais: ${ext(BASE+'/spl/','Câmara Municipal')} e ${ext('https://transparencia.cuiaba.mt.gov.br/','Portal da Transparência da Prefeitura')} de Cuiabá, mais os relatórios do ${ext('https://siconfi.tesouro.gov.br/','Tesouro Nacional')}. Atualizado todo dia de madrugada. Última coleta: ${esc(quandoHora())}.</p>
+  <p><a href="#camara">Vereadores de Cuiabá</a> · <a href="#prefeitura/credores">Quem recebe da Prefeitura</a> · <a href="#prefeitura/alertas">Sinais de alerta</a> · <a href="#sobre">Como funciona</a></p>
+  <p>Site independente, sem ligação com a Câmara, com a Prefeitura ou com partido. Achou um erro? ${ext(REPO+'/issues/new','Avise aqui')} que a gente corrige.</p>
+ </footer>`;
+}
+const faixaHoje=ps=>ps?`<a class="faixa-hoje" href="#agenda">${ic('cal')}<span><b>${ps[3]===hojeISO()?'Hoje no plenário':esc(cap(diaSemana(ps[3])))+', '+esc(dataBR(ps[3]))}, às ${esc((ps[4]||'').replace(/^0/,'').replace(':00','h').replace(':','h'))}</b><small>${(ps[6]||[]).some(a=>a[0]==='P')?'Pauta publicada':'Pauta ainda não publicada'}</small></span><span class="fh-seta">›</span></a>`:'';
+const fotoAv=(v,cls='avatar')=>temFoto(v)?`<img class="${cls} foto" src="fotos/${v.id}.jpg" alt="Foto de ${esc(v.n)}" loading="lazy" width="46" height="58">`:`<span class="${cls}">${esc(iniciais(v.n))}</span>`;
+const GCL={bairro:'g-bairro',cobranca:'g-cobranca',homenagem:'g-homenagem',lei:'g-lei',outros:'g-outros'};
+
+/* ===== início ===== */
+function inicioJ(){
+ if(relogio)clearInterval(relogio);
+ const ps=proxSessao();const yms=mesesOrd(),ym=yms[yms.length-1],M=MS[ym]||{p:{}};
+ const topP=Object.entries(M.p||{}).filter(([k])=>k!=='outro').sort((a,b)=>b[1][0]-a[1][0])[0];
+ const ano=PF&&PF.anos&&PF.anos[0],T=ano&&PF.tot[ano],O=ano&&PF.orgaos[ano]&&PF.orgaos[ano][0],F=PF&&PF.fiscal;
+ const fala=FAL&&FAL.top&&FAL.top[0];
+ const card=(cls,href,i,rot,v,d)=>`<a class="dest-card ${cls}" href="${href}"><span class="dest-rot"><span class="dest-ic">${ic(i)}</span>${esc(rot)}</span><b class="dest-v">${v}</b><span class="dest-d">${d}</span><span class="dest-ver">Ver mais ›</span></a>`;
+ const cards=[
+  topP?card('camara','#quente','fogo','Assunto do mês',esc(pedNome(topP[0])),`Foi o que os vereadores mais pediram em ${esc(MESL[+ym.slice(5)-1])}: ${fmt(topP[1][0])} pedidos de ${fmt(topP[1][1])} vereadores.`):'',
+  O?card('prefeitura','#prefeitura','grafico','Para onde vai o dinheiro',vbr(T[2]),`pagos pela Prefeitura em ${ano}, até agora. Quem mais pagou: ${esc(cap(O[1]))}.`):'',
+  fala?card('camara','#placar/tribuna','fala','Quem mais fala',esc(V[fala[0]]?V[fala[0]].n:''),`falou em ${pct(100*fala[1]/fala[2],0)} das reuniões da Câmara desde a posse, segundo as atas.`):'',
+  FAL&&FAL.tema?card('camara','#defende','fala','Quem defende o quê',esc(FAL.tema),'é o assunto que os vereadores mais levam para a tribuna desde 2025. Veja quem fala de quê.'):'',
+  F&&F.imp?card('prefeitura','#prefeitura/impostometro','moeda','Impostos',vbr(F.imp.no_ano),`em impostos e taxas municipais pagos em ${F.imp.ano} até ${esc(F.imp.ate)}, segundo o Tesouro Nacional.`):'',
+  F&&F.placar&&F.placar.op_credito_ate?card('prefeitura','#prefeitura/emprestimos','banco','Empréstimos',vbr(F.placar.op_credito_ate),`em empréstimos entraram nos cofres da Prefeitura em ${F.placar.ano} até ${esc(MESL[F.placar.bimestre*2-1])}.`):'',
+  PF&&PF.nsinais?card('prefeitura','#prefeitura/alertas','alerta','Sinais de alerta',fmt(PF.nsinais)+' sinais','nos gastos da Prefeitura que merecem uma pergunta: compras fatiadas, empresas punidas e mais.'):'',
+  PI&&PI.lidas?card('camara','#placar/presenca','ok','Presença',pct(100*media(ATIVOS.map(presPct).filter(x=>x>=0)),0),`de presença média dos vereadores nas sessões ordinárias, contada em ${fmt(PI.lidas)} atas.`):'',
+  card('camara','#atas','doc','Atas da Câmara',fmt((FAL&&FAL.natas)||(PI&&PI.total)||0)+' atas','das sessões e audiências públicas para pesquisar por data, tipo ou vereador.')
+ ].filter(Boolean);
+ const NOV=[
+  ['pref','#prefeitura/alertas','alerta','Sinais de alerta nos gastos','Compras fatiadas, muita compra direta, empresas novas e empresas punidas.'],
+  ['pref','#prefeitura','grafico','Para onde vai o dinheiro da Prefeitura','Quanto cada órgão empenhou, liquidou e pagou, e com quem.'],
+  ['pref','#prefeitura/placar','balanca','Placar fiscal da Prefeitura','Gasto com pessoal, dívida e arrecadação, pelos relatórios ao Tesouro.'],
+  ['pref','#prefeitura/impostometro','moeda','Impostômetro de Cuiabá','IPTU, ISS, ITBI e taxas pagos, mês a mês.'],
+  ['pref','#prefeitura/emprestimos','banco','Empréstimos da Prefeitura','Quanto entrou, quanto se deve e o limite da lei.'],
+  ['pref','#prefeitura/credores','empresa','Quem recebe da Prefeitura','As empresas e entidades que mais receberam.'],
+  ['cam','#placar','trofeu','Ranking dos vereadores','Placar geral com nota e um ranking para cada número.'],
+  ['cam','#placar/presenca','ok','Presença nas sessões','Contada nas atas oficiais de cada sessão ordinária.'],
+  ['cam','#quente','fogo','Assunto quente do mês','O que os vereadores mais pediram, mês a mês.'],
+  ['cam','#defende','fala','Quem defende o quê','Os assuntos que cada vereador mais leva para a tribuna.'],
+  ['cam','#placar/tribuna','fala','Quem mais fala','Em quantas reuniões cada vereador falou, contado nas atas.'],
+  ['cam','#repetidos','volta','O problema que não some','Ruas que recebem o mesmo pedido de novo e de novo.'],
+  ['cam','#agenda','cal','Agenda da Câmara','Sessões de hoje e as próximas, com a pauta.']
+ ];
+ app.innerHTML=`<section class="hero"><div class="hero-varre"></div>
+   <svg class="hero-ondas" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="96"/></g><circle cx="100" cy="100" r="9" fill="currentColor"/></svg>
+   <div class="hero-grid"><div class="hero-txt">
+    <div class="logo-home"><img src="logo.webp" alt="Presta Conta CBA" width="1400" height="423"></div>
+    <h1 class="hero-t">Veja o que os vereadores e o prefeito de Cuiabá fazem com o <span>seu dinheiro</span></h1>
+    <p class="hero-sub">Raio-X de Cuiabá-MT. Cada proposta, cada gasto e cada salário, contados todo dia, só com dados oficiais.</p></div>
+   <div class="hero-card"><p class="hc-t">Comece por aqui</p>${faixaHoje(ps)}
+    <div class="hc-linha"><label class="hero-sel"><span class="sr">Escolha um vereador</span><select id="sv"><option value="">Escolha um vereador</option>${[...ATIVOS].sort(byName).map(v=>`<option value="${esc(v.s)}">${esc(v.n)} (${esc(v.partido)})</option>`).join('')}</select></label>
+     <form class="hero-busca" id="sb"><label class="sr" for="sq">Pesquisar meu bairro</label><input id="sq" type="search" placeholder="Pesquisar meu bairro" autocomplete="off"><button type="submit">Buscar</button></form></div>
+    <div class="hc-atalhos"><a href="#placar">Ranking</a><a href="#quente">Assunto do mês</a><a href="#atas">Atas</a></div></div></div>
+  </section>
+  <div class="wrap">
+  <section class="dest"><div class="dest-topo"><h2>Veja o que está acontecendo em Cuiabá</h2><div class="dest-setas"><button type="button" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-d="1" aria-label="Próximo">›</button></div></div>
+   <div class="dest-trilho" id="trilho">${cards.join('')}</div><div class="dest-pontos" id="pontos">${cards.map((_,i)=>`<button type="button" aria-label="Destaque ${i+1}"${i?'':' class="on"'}></button>`).join('')}</div></section>
+  ${PF&&PF.nsinais?`<a class="selo-home" href="#prefeitura/alertas"><span class="sh-selo"><span class="sh-miolo">${ic('alerta')}<b>ALERTA</b><small>DADOS<br>OFICIAIS</small></span></span>
+   <span class="sh-tx"><small class="sh-k">Prefeitura de Cuiabá</small><b><span>${fmt(PF.nsinais)} sinais</span> de alerta nos gastos públicos</b>
+    <span class="sh-lista"><span>Compras fatiadas, empresas punidas, compras diretas, empresas recém-abertas e mais</span></span>
+    <span class="sh-rodape"><span class="sh-of">${ic('ok')}Não é opinião: o robô puxa os dados oficiais do Portal da Transparência</span><span class="sh-ver">Ver os alertas ›</span></span></span></a>`:''}
+  <div class="faixa-nums"><a href="#camara"><b id="din">${vbr(pagoDesdeAPosse())}</b><span>em salários de vereadores desde a posse</span></a>${F&&F.imp?`<a href="#prefeitura/impostometro"><b>${vbr(impAgora())}</b><span>em impostos municipais pagos este ano</span></a>`:''}<a href="#placar/emendas"><b>${vbr(emendaTotal())}</b><span>em emendas indicadas pelos vereadores</span></a></div>
+  <p class="sec-t">Novidades no Presta Conta</p>
+  <div class="novos">${NOV.map(([c,h,i,t,d])=>`<a class="${c==='pref'?'pref':''}" href="${h}"><span class="nv-ic">${ic(i)}</span><b>${esc(t)}</b><small>${esc(d)}</small><span class="selo-novo"><b>novo</b><small>2026</small></span></a>`).join('')}</div>
+  <p class="sec-t">Escolha por onde começar</p>
+  <div class="escolhas">
+   <a class="placa camara" href="#camara">${ic('camara')}<span class="tx"><span class="tt">Câmara</span><span class="ds">O que cada um dos ${ATIVOS.length} vereadores apresentou, quanto recebe e o que foi pedido para o seu bairro.</span><span class="num">${fmt(TOTAL)} propostas</span></span><span class="seta">›</span></a>
+   <a class="placa prefeitura" href="#prefeitura">${ic('pref')}<span class="tx"><span class="tt">Prefeitura</span><span class="ds">Para onde vai o dinheiro: quanto cada secretaria gasta, com quem e em quê.</span><span class="num">Gastos por secretaria</span></span><span class="seta">›</span></a>
+  </div>
+  <p class="sec-t">Ferramentas</p>
+  <div class="ferramentas">
+   <a class="btn-grande camara" href="#placar">${ic('trofeu')}<span class="tx">Ranking dos vereadores<small>Quem apresenta mais, quem fiscaliza mais, quem mais fala e quem mais falta</small></span></a>
+   <a class="btn-grande prefeitura" href="#prefeitura/placar">${ic('balanca')}<span class="tx">Placar fiscal da Prefeitura<small>Gasta mais do que arrecada? Cumpre o limite de gasto com pessoal?</small></span></a>
+   <a class="btn-grande prefeitura" href="#prefeitura/busca">${ic('busca')}<span class="tx">Pesquisar um gasto<small>Empresa, CNPJ ou palavra, como asfalto ou merenda</small></span></a>
+  </div>
+  <p class="sub" style="margin-top:22px">Câmara e Prefeitura são poderes diferentes. A Câmara (vereadores) faz leis, fiscaliza e pede melhorias. A Prefeitura (prefeito e secretarias) executa os serviços e gasta o orçamento.</p>
+  ${footJ()}</div>`;
+ const din=document.getElementById('din');relogio=setInterval(()=>{if(!document.body.contains(din)){clearInterval(relogio);return}din.textContent=vbr(pagoDesdeAPosse())},1000);
+ document.getElementById('sv').onchange=e=>{if(e.target.value)location.hash='v/'+e.target.value};
+ document.getElementById('sb').onsubmit=e=>{e.preventDefault();BUSCA_Q=document.getElementById('sq').value.trim();location.hash='busca'};
+ const tr=document.getElementById('trilho'),pts=[...document.querySelectorAll('#pontos button')];
+ const passo=()=>tr.firstElementChild?tr.firstElementChild.getBoundingClientRect().width+12:300;
+ tr.onscroll=()=>{const i=Math.round(tr.scrollLeft/passo());pts.forEach((b,k)=>b.classList.toggle('on',k===i))};
+ pts.forEach((b,k)=>b.onclick=()=>tr.scrollTo({left:k*passo(),behavior:'smooth'}));
+ for(const b of document.querySelectorAll('.dest-setas button'))b.onclick=()=>tr.scrollBy({left:+b.dataset.d*passo(),behavior:'smooth'});
+}
+
+/* ===== Câmara ===== */
+function crachaJ(v){
+ const em=EM[v.id],vt=VOT[v.id],c=cargoV(v),mx=Math.max(1,...G.map(g=>gnum(v,g.k)));
+ return `<a class="cracha${v.g==='ATIVO'?'':' fora'}" href="#v/${esc(v.s)}"><span class="cr-topo">${fotoAv(v)}<span class="cx"><span class="nome">${esc(v.n)}</span><span class="partido">${esc(v.partido)}</span>${c?`<span class="cargo">${esc(c)}</span>`:''}</span></span>
+  <span class="cr-nums"><span><b>${fmt(tot(v))}</b>propostas</span><span><b>R$ ${fmt(Math.round(S_MES))}</b>salário por mês</span><span><b>${vt?fmt(vt):'–'}</b>votos em 2024</span></span>
+  <span class="cr-emendas">${em?`Emendas desde 2025: <b>${vbr(em[1])}</b> indicados em ${fmt(em[0])} ${em[0]>1?'emendas':'emenda'}`:'Nenhuma emenda ao orçamento desde 2025'}</span>
+  <span class="barras">${G.map(g=>{const n=gnum(v,g.k);return `<div class="barra"><span class="r">${esc(g.t)}</span><span class="b ${GCL[g.k]}" style="width:${Math.max(2,Math.round(110*n/mx))}px"></span><span class="n">${fmt(n)}</span></div>`}).join('')}</span></a>`;
+}
+function camaraJ(){
+ if(relogio)clearInterval(relogio);
+ const ps=proxSessao(),ped=Object.entries(IX.ped).sort((a,b)=>b[1]-a[1]).slice(0,6),mp=ped.length?ped[0][1]:1,mb=IX.topb.length?IX.topb[0][2]:1;
+ const quem=ATIVOS.map(v=>({v,n:tot(v)})).sort((a,b)=>b.n-a.n).slice(0,5);
+ app.innerHTML=`<div class="wrap">
+  <h1>O que cada vereador de Cuiabá fez desde a posse, contado todo dia</h1>
+  <div class="placa camara contador"><span class="tx"><span class="ds">Salário pago aos ${CADEIRAS} vereadores desde a posse</span><span class="tt num" id="din">${brl(pagoDesdeAPosse())}</span><span class="ds">e subindo agora. Estimativa: ${CADEIRAS} salários de R$ 24.754,79 em janeiro de 2025 e ${brl(S_MES)} por mês desde fevereiro de 2025, mais o 13º, desde 1º de janeiro de 2025. ${ext(LEI_SALARIO,'Ver a lei')}.</span></span></div>
+  <div class="nums"><button type="button" data-ir="grupos"><b>${fmt(TOTAL)}</b>propostas até agora</button><button type="button" data-cid="bairro"><b>${fmt(IX.geral.bairro||0)}</b>pedidos nos bairros</button><button type="button" data-cid="homenagem"><b>${fmt(IX.geral.homenagem||0)}</b>homenagens</button><button type="button" data-cid="lei"><b>${fmt(IX.geral.lei||0)}</b>propostas de lei</button></div>
+  <p class="sub">Última conferência na Câmara: ${esc(quandoHora())}. O robô volta lá uma vez por dia.</p>
+  ${faixaHoje(ps)}
+  <h2>O que pediram para o seu bairro?</h2>
+  <div class="busca-rapida" id="busca2"><label class="sr" for="q">Bairro ou rua</label><input id="q" type="search" placeholder="Digite o bairro ou a rua" autocomplete="off"><ul class="sug" id="sug"></ul><div id="lugarout"></div></div>
+  <div class="chips" id="topb">${IX.topb.slice(0,10).map(b=>`<button type="button" data-b="${esc(b[1])}">${esc(b[0])}</button>`).join('')}</div>
+  <div class="duas"><section><h2>O que mais pedem</h2>${ped.map(([k,n])=>`<button type="button" class="linha-t" data-ped="${esc(k)}"><span>${esc(PED[k]||k)}</span><b>${fmt(n)}</b><i style="width:${Math.round(100*n/mp)}%"></i></button>`).join('')}</section>
+   <section><h2>Bairros mais citados</h2>${IX.topb.slice(0,6).map(b=>`<button type="button" class="linha-t" data-bairro="${esc(b[1])}"><span>${esc(b[0])}</span><b>${fmt(b[2])}</b><i style="width:${Math.round(100*b[2]/mb)}%"></i></button>`).join('')}</section></div>
+  <h2>O problema que não some</h2>
+  <p class="sub">Quando o mesmo pedido volta várias vezes para a mesma rua. O site da Câmara não mostra isso: o robô cruza os pedidos um por um.</p>
+  <div class="rep-grid" id="rgrid">${IX.rep.slice(0,4).map((x,i)=>{const [,rn,,bn,,p,n,datas,vs]=x;return `<button type="button" class="rep-card" data-r="${i}"><span class="q">${fmt(n)}<small>vezes</small></span><span class="cx"><b>${esc(rn||'Bairro '+bn)}</b>${rn&&bn?`<span>${esc(bn)}</span>`:''}<span class="pe"><span class="tag g-bairro">${esc(PED[p]||'Pedido')}</span>${vs.length} ${vs.length>1?'vereadores pediram':'vereador pediu'}, de ${esc(mesano(datas[0]))} a ${esc(mesano(datas[datas.length-1]))}</span><span class="cobrar">Ver pedidos e cobrar ›</span></span></button>`}).join('')}</div>
+  <a class="btn-grande camara" href="#repetidos">${ic('volta')}<span class="tx">Ver todas as ruas com pedidos repetidos</span>›</a>
+  <h2>Quem mais propôs</h2>
+  <div class="aviso">Quantidade não mede qualidade: um pedido de troca de lâmpada e um projeto de lei contam igual aqui. Veja os grupos de cada vereador antes de tirar conclusões.</div>
+  ${quem.map(({v,n})=>`<a class="linha-t" href="#v/${esc(v.s)}"><span>${esc(v.n)}, ${esc(v.partido)}</span><b>${fmt(n)}</b><i style="width:${Math.round(100*n/quem[0].n)}%"></i></a>`).join('')}
+  <p class="sub">Os outros ${ATIVOS.length-5} estão nos crachás, mais abaixo, em ordem alfabética.</p>
+  <h2 id="grupos">Homenagem ou trabalho?</h2><p class="sub">Toque em um grupo para ler cada proposta.</p>
+  <div class="grupos-desc">${G.map(g=>`<button type="button" data-cid="${g.k}"><span class="gn"><span class="ponto ${GCL[g.k]}"></span>${esc(g.t)}</span><b>${fmt(IX.geral[g.k]||0)}</b><small>${esc(g.d)}</small></button>`).join('')}</div>
+  <h2>As propostas mais recentes</h2><div id="rec"></div><button class="mais" type="button" id="recm">Mostrar mais</button>
+  <h2>Os ${ATIVOS.length} vereadores</h2>
+  <div class="info">Em ordem alfabética. Os números estão aqui para você tirar suas conclusões; a nota fica no <a href="#placar">ranking</a>.</div>
+  <label class="sr" for="fv">Filtrar vereador</label><input id="fv" type="search" placeholder="Filtrar pelo nome ou partido" autocomplete="off" style="margin:4px 0 12px">
+  <div class="crachas" id="crachas">${[...ATIVOS].sort(byName).map(crachaJ).join('')}</div>
+  <details style="margin-top:22px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:44px">Também apresentaram propostas nesta legislatura (${OUTROS.length})</summary>
+   <p class="sub">Saíram do cargo, são suplentes ou aparecem como ativos no cadastro da Câmara, mas fora da lista pública.</p>
+   <div class="crachas">${[...OUTROS].sort(byName).map(crachaJ).join('')}</div></details>
+  ${analisesHTML()}
+  ${footJ()}</div>`;
+ const din=document.getElementById('din');relogio=setInterval(()=>{if(!document.body.contains(din)){clearInterval(relogio);return}din.textContent=brl(pagoDesdeAPosse())},1000);
+ const rec=IX.rec.map(deCidade);let k=0;const box=document.getElementById('rec'),bt=document.getElementById('recm');
+ const itemR=x=>`<div class="item"><div class="topo">${x.tipo===116?'<span class="tag g-bairro">Pedidos nos bairros</span>':''}${esc(T[x.tipo]||'Proposta')} nº ${esc(x.num)}/${esc(x.ano)} · ${esc(dcurta(x.data))}</div><div class="txt">${esc(x.em)}</div><div class="pe">Autoria: ${V[x.vi]?`<a href="#v/${esc(V[x.vi].s)}">${esc(V[x.vi].n)}</a>`:'–'} · ${esc(SIT[x.sit])}${x.arq?' · '+ext(encodeURI(DOCS+x.arq),'documento oficial'):''}</div></div>`;
+ const step=()=>{const nx=rec.slice(k,k+6);box.insertAdjacentHTML('beforeend',nx.map(itemR).join(''));k+=nx.length;bt.hidden=k>=rec.length};bt.onclick=step;step();
+ app.querySelector('.duas').addEventListener('click',e=>{const p=e.target.closest('[data-ped]');if(p){janelaCidade('bairro',p.dataset.ped);return}const b=e.target.closest('[data-bairro]');if(b){const x=IX.topb.find(t=>t[1]===b.dataset.bairro);if(x)abrirLugar({t:'b',d:x})}});
+ document.getElementById('rgrid').onclick=e=>{const b=e.target.closest('[data-r]');if(b)janelaRepetido(IX.rep[+b.dataset.r])};
+ document.getElementById('topb').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const x=IX.topb.find(t=>t[1]===b.dataset.b);if(x)abrirLugar({t:'b',d:x})};
+ document.getElementById('fv').oninput=e=>{const s=nb(e.target.value);for(const c of document.querySelectorAll('#crachas .cracha'))c.hidden=s&&!nb(c.textContent).includes(s)};
+ const q=document.getElementById('q'),sug=document.getElementById('sug');let tm;
+ q.addEventListener('focus',()=>{lugares().catch(()=>{})},{once:true});
+ q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(async()=>{const s=nb(q.value);if(s.length<2){sug.innerHTML='';return}
+  try{await lugares()}catch(e){sug.innerHTML='<li class="mut">Não foi possível carregar a lista de lugares.</li>';return}
+  const bs=LUG.b.filter(b=>b[1].includes(s)).slice(0,8).map(b=>({t:'b',h:`<span><span class="k">Bairro</span>${esc(b[0])}</span><span class="c">${fmt(b[2])}</span>`,d:b}));
+  const rs=LUG.r.filter(r=>r[1].includes(s)).slice(0,12).map(r=>({t:'r',h:`<span><span class="k">Rua${r[2]?' · Bairro '+esc(LUG.nb[r[2]]||r[2]):''}</span>${esc(r[0])}</span><span class="c">${fmt(r[3])}</span>`,d:r}));
+  const all=[...bs,...rs];sug.innerHTML=all.length?all.map((x,i)=>`<li><button type="button" data-i="${i}">${x.h}</button></li>`).join(''):'<li class="mut">Nenhum lugar com esse nome nas propostas.</li>';
+  sug.onclick=e=>{const b=e.target.closest('button');if(b){sug.innerHTML='';abrirLugar(all[+b.dataset.i])}}},200)});
+}
+
+/* ===== página do vereador ===== */
+function pessoaJ(v){
+ const I=IX.idx[v.autor]||{total_api:0,baixado:0,g:{}};
+ const g=GAB[v.id]||{c:[]},vt=VOT[v.id],em=EM[v.id],F=FAL&&FAL.v&&FAL.v[v.id],TT=FAL&&FAL.vt&&FAL.vt[v.id];
+ const ordem={'Presidente':0,'Vice Presidente':1,'Membro':2,'Membro-Suplente':3};
+ const cls=c=>c==='Presidente'||c==='Vice Presidente'?'papel-presidente':c==='Membro-Suplente'?'papel-suplente':'papel-membro';
+ app.innerHTML=`<div class="wrap">
+  <div class="cr-topo grande">${fotoAv(v)}<span class="cx"><h1>${esc(v.n)}</h1><span class="partido">${esc(v.n)}, ${esc(v.partido)}</span></span></div>
+  ${temFoto(v)?'<p class="credito">Foto: arquivo do Presta Conta CBA</p>':''}
+  <div class="nums"><a href="${apiURL(v.autor)}" target="_blank" rel="noopener"><b>${fmt(I.baixado)}</b>propostas</a><a href="${LEI_SALARIO}" target="_blank" rel="noopener"><b>R$ ${fmt(Math.round(S_MES))}</b>salário por mês (lei)</a>${vt?`<a href="${tseURL((IX.tse[v.id]||[])[0])}" target="_blank" rel="noopener"><b>${fmt(vt)}</b>votos em 2024</a>`:`<span><b>${IX.tse[v.id]?esc(String(IX.tse[v.id][2]).replace(/ por (QP|média)/,'')):'–'}</b>em 2024</span>`}</div>
+  ${g.tel||g.em?`<p class="contato">Gabinete: ${g.em?`<a href="mailto:${esc(g.em)}">${esc(g.em)}</a>`:''} ${g.tel?esc(g.tel):''}</p>`:''}
+  <p class="contato">${ext(BASE+'/spl/parlamentar.aspx?id='+v.id,'Ficha oficial na Câmara')}</p>
+  <h2>Cargos na Câmara</h2>
+  ${MESA[v.id]?`<div class="linha"><span class="nm">Mesa Diretora</span><span class="vl papel-presidente">${esc(MESA[v.id].replace(' da Câmara',''))}</span></div>`:''}
+  ${g.c.slice().sort((a,b)=>ordem[a[1]]-ordem[b[1]]).map(([n,c])=>`<div class="linha"><span class="nm">${esc(n)}</span><span class="vl ${cls(c)}">${esc(c.replace('Membro-Suplente','Suplente').replace('Vice Presidente','Vice-presidente'))}</span></div>`).join('')||'<p class="sub">Sem cargo em comissão na lista oficial.</p>'}
+  <p class="sub">Fonte: Mesa Diretora e comissões no ${ext(BASE+'/comissoes.aspx','site da Câmara')}.</p>
+  <h2>Emendas ao orçamento</h2>
+  <p class="sub">Dinheiro do orçamento da Prefeitura que o vereador indicou para obras, serviços ou entidades, desde 2025.</p>
+  ${em?`<div class="nums verde"><span><b>${vbr(em[1])}</b>indicados em ${fmt(em[0])} ${em[0]>1?'emendas':'emenda'}</span><span><b>${fmt(em[2])}</b>com valor identificado no documento</span></div>
+  <button type="button" class="btn-grande prefeitura" data-emendas="${v.i}">${ic('doc')}<span class="tx">Ver cada emenda<small>Fonte: emendas à LOA e à LDO no sistema da Câmara</small></span>›</button>`:'<p>Nenhuma emenda ao orçamento desde 2025.</p>'}
+  <h2>Presença nas sessões</h2>${presHTML(v)}
+  <h2>Nas reuniões da Câmara</h2>
+  ${F?`<div class="nums"><span><b>${fmt(F[0])}</b>reuniões em que falou</span><span><b>${fmt(F[1])}</b>reuniões no período</span><span><b>${pct(100*F[0]/F[1],0)}</b>das reuniões</span></div>
+   ${TT?`<h3>Assuntos que mais levou às reuniões</h3>${Object.entries(TT).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,x])=>`<div class="linha"><span class="nm">${esc(k)}</span><span class="vl">${fmt(x)}</span></div>`).join('')}`:''}
+   ${(FAL.ex&&FAL.ex[v.id]||[]).length?`<h3>Falas mais recentes</h3>${FAL.ex[v.id].map(x=>`<div class="ag-item fala"><small class="sub">${esc(dataBR(x[0]))} · ${esc(x[1])}</small><p>${esc(x[2])}</p>${x[3]?ext(x[3],'Ler a ata completa'):''}</div>`).join('')}`:''}
+   <p><a href="#atas">Ver as atas</a> · <a href="#defende">Comparar os assuntos dos vereadores</a> · <a href="#placar/tribuna">Quem mais fala</a></p>
+   <p class="sub">Contamos, nas atas oficiais, as reuniões em que o vereador aparece falando, desde 01/01/2025. A conta é feita por computador a partir das atas escaneadas e pode ter pequenos erros.</p>`:falasPend()}
+  <h2>Custo do gabinete</h2>
+  <p class="sub">Quanto a Câmara paga, por mês, à equipe que o vereador escolhe (assessores nomeados por ele).</p>
+  <div class="aviso">Ainda sem dado: o Portal da Transparência da Câmara de Cuiabá não abriu para o robô. Quando abrir, aparece aqui.</div>
+  <h2>Leis aprovadas desde 2025</h2>${leisHTML(v)}
+  <h2>O que propôs até agora</h2>
+  <p class="sub">Propostas com data de 2025 em diante no sistema da Câmara.${I.antes?` A consulta oficial mostra ${esc(fmt(I.total_api))}: ${esc(fmt(I.antes))} têm data anterior a 2025 e ficam fora.`:''} A separação em grupos segue <a href="#regra">esta regra</a>, igual para todos.</p>
+  <div class="grupos" id="grupos">${G.map(gr=>{const [n]=I.g[gr.k]||[0,0];return `<button type="button" class="grupo-link" data-g="${gr.k}" ${n?'':'disabled'}><span class="gn"><span class="ponto ${GCL[gr.k]}"></span>${esc(gr.t)}</span><b>${fmt(n)}</b></button>`}).join('')}</div>
+  <div id="lista"><div class="gb"></div></div>
+  ${footJ()}</div>`;
+ const gs=[...app.querySelectorAll('.grupo-link')],lista=document.getElementById('lista');
+ const abre=k=>{gs.forEach(b=>b.classList.toggle('on',b.dataset.g===k));lista.innerHTML=`<h2>${esc(GK[k].t)}</h2><div class="gb"></div>`;grupo(lista,v,G.find(x=>x.k===k))};
+ gs.forEach(b=>b.onclick=()=>abre(b.dataset.g));
+ const prim=gs.find(b=>!b.disabled);if(prim)abre(prim.dataset.g);
+}
+const falasPend=()=>`<div class="aviso"><b>O robô está lendo as atas inteiras.</b> ${FAL&&FAL.natas?`Já leu ${fmt(FAL.natas)} de ${fmt(FAL.total||FAL.natas)} atas.`:'A leitura começa na próxima coleta do computador.'} Esta parte aparece completa quando todas forem lidas.</div>`;
+
+/* ===== ranking ===== */
+const ABAS_J=[['','Placar geral'],['gabinete','Gabinete mais econômico'],['lei','Mais propostas de lei'],['fisc','Mais fiscalização'],['bairro','Mais pedidos para os bairros'],['emendas','Emendas ao orçamento'],['presenca','Presença nas sessões'],['tribuna','Quem mais fala nas reuniões'],['monte','Monte o seu']];
+function placarJ(k){
+ k=k||'';
+ const linhaN=({v,parc,n},i)=>`<a class="rk" href="#v/${esc(v.s)}"><span class="rk-pos">${i+1}º</span>${fotoAv(v)}<span class="rk-cx"><span class="rk-nm">${esc(v.n)}<small>${esc(v.partido)}</small></span><span class="rk-barra"><i style="width:${(10*n).toFixed(1)}%"></i></span><span class="rk-partes">${NOTA.map((m,j)=>`<span>${esc(m.t)}: ${parc[j].toFixed(1).replace('.',',')}</span>`).join('')}</span></span><span class="rk-nota">${n.toFixed(1).replace('.',',')}</span></a>`;
+ const nota=p=>`<p class="sub">Nota de 0 a 10. Em cada assunto, 10 é o melhor da Câmara e 0 o pior.</p>${notas(p).map(linhaN).join('')}`;
+ const por=(f,show,det)=>{const rows=ATIVOS.map(v=>({v,n:f(v)})).sort((a,b)=>b.n-a.n||byName(a.v,b.v));const mx=Math.max(...rows.map(r=>r.n),0)||1;let pos=0,prev=null;
+  return rows.map(({v,n},i)=>{if(n!==prev){pos=i+1;prev=n}return `<a class="rk" href="#v/${esc(v.s)}"><span class="rk-pos">${n<0?'–':pos+'º'}</span>${fotoAv(v)}<span class="rk-cx"><span class="rk-nm">${esc(v.n)}<small>${esc(v.partido)}</small></span><span class="rk-barra"><i style="width:${n>0?(100*n/mx).toFixed(1):0}%"></i></span>${det?`<span class="rk-partes"><span>${esc(det(v))}</span></span>`:''}</span><span class="rk-nota">${show(n)}</span></a>`}).join('')};
+ let expl='',corpo='';
+ if(k===''){expl='Nota de 0 a 10 que junta propostas de lei, fiscalização, pedidos para os bairros, emendas ao orçamento e presença. Propostas de lei e fiscalização valem o dobro.';corpo=nota({})}
+ else if(k==='gabinete'){expl='Quanto cada gabinete custa: a soma dos salários dos assessores nomeados por cada vereador.';corpo='<div class="aviso">Ainda sem dado oficial: o Portal da Transparência da Câmara de Cuiabá não abriu para o robô. Quando abrir, o ranking aparece aqui.</div>'}
+ else if(k==='lei'){expl='Projetos de lei, de lei complementar, de emenda à Lei Orgânica, de resolução e de decreto legislativo que não sejam homenagem, desde 2025.';corpo=por(v=>gnum(v,'lei'),fmt)}
+ else if(k==='fisc'){expl='Pedidos de informação à Prefeitura, convites e convocações de autoridades e cobranças, desde 2025.';corpo=por(v=>gnum(v,'cobranca'),fmt)}
+ else if(k==='bairro'){expl='Indicações que pedem um serviço ou uma obra para uma rua ou bairro, desde 2025.';corpo=por(v=>gnum(v,'bairro'),fmt)}
+ else if(k==='emendas'){expl='Valor somado das emendas à LOA e à LDO com valor identificado no documento. O site ainda não mostra quanto já foi pago.';corpo=por(v=>(EM[v.id]||[0,0])[1],n=>n?vbr(n):'–',v=>{const x=EM[v.id];return x?`${fmt(x[0])} ${x[0]===1?'emenda':'emendas'}`:'nenhuma emenda'})}
+ else if(k==='presenca'){expl='Presença nas sessões ordinárias, contada nas atas. Licença e afastamento não entram na conta.';corpo=por(presPct,n=>n<0?'–':pct(100*n,0),v=>{const x=PR[v.id];return x?`${fmt(x[0])} presenças · ${fmt(x[1])} justificadas · ${fmt(x[2])} sem justificativa`:'sem dados'})}
+ else if(k==='tribuna'){expl='Em quantas reuniões da Câmara o vereador falou, do total de reuniões do período em que esteve no mandato. Contado nas atas oficiais.';const L=(FAL&&FAL.v)||{};corpo=(FAL&&FAL.natas>=(FAL.total||0)*0.95?'':falasPend())+por(v=>L[v.id]?L[v.id][0]/L[v.id][1]:-1,n=>n<0?'–':pct(100*n,0),v=>L[v.id]?`Falou em ${fmt(L[v.id][0])} de ${fmt(L[v.id][1])} reuniões`:'sem falas contadas ainda')}
+ else if(k==='monte'){expl='Escolha quanto vale cada assunto. A nota é recalculada na hora.';corpo=`<div class="pesos">${NOTA.map(m=>`<div class="peso"><div class="pz-t"><b>${esc(m.t)}</b></div><div class="pz-b" data-p="${m.k}">${[0,1,2,3].map(n=>`<button type="button" data-v="${n}"${n===m.p?' class="on"':''}>${n===0?'Não conta':n===1?'Vale 1':'Vale '+n}</button>`).join('')}</div></div>`).join('')}</div><div id="mout">${nota({})}</div>`}
+ app.innerHTML=`<div class="wrap"><h1>Ranking dos vereadores</h1>
+  <p class="sub">Escolha o ranking que você quer ver. Todos os vereadores são contados com a mesma regra, a partir de dados oficiais.</p>
+  <div class="chips rk-abas">${ABAS_J.map(([a,t])=>`<a href="#placar${a?'/'+a:''}"${a===k?' class="on" aria-current="page"':''}>${esc(t)}</a>`).join('')}</div>
+  <p class="rk-expl">${esc(expl)}</p>
+  <div id="ranking">${corpo}</div>
+  <div class="info">Quantidade não mede qualidade: um projeto de lei importante vale mais que dez simbólicos. Use o ranking como ponto de partida e abra a página de cada vereador, com o link oficial de cada número.</div>
+  <p class="sub fonte-linha">Fontes: sistema de proposições da Câmara, atas das sessões e emendas à LOA e à LDO.</p>
+  ${footJ()}</div>`;
+ if(k==='monte'){const P={};app.querySelector('.pesos').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const grp=b.parentElement;[...grp.children].forEach(x=>x.classList.toggle('on',x===b));for(const g of app.querySelectorAll('.pz-b')){const on=g.querySelector('.on');P[g.dataset.p]=+on.dataset.v}document.getElementById('mout').innerHTML=nota(P)}}
+}
+
+/* ===== Prefeitura ===== */
+const semPrefJ=t=>`<div class="wrap"><h1>${esc(t)}</h1><div class="aviso">Os dados da Prefeitura estão sendo baixados. O robô da Prefeitura roda uma vez por dia; na primeira vez leva alguns minutos.</div>${footJ()}</div>`;
+const anosBt=ano=>`<div class="anos">${PF.anos.map(a=>`<button type="button" data-ano="${a}"${a===ano?' class="on"':''}>${a}</button>`).join('')}</div>`;
+function prefeituraJ(){
+ if(!PF||!PF.anos||!PF.anos.length){app.innerHTML=semPrefJ('Prefeitura de Cuiabá');return}
+ if(RELI)clearInterval(RELI);
+ const ano=PANO&&PF.anos.includes(PANO)?PANO:PF.anos[0],T=PF.tot[ano],O=PF.orgaos[ano],I=PF.fiscal&&PF.fiscal.imp,mx=O.length?O[0][4]:1;
+ app.innerHTML=`<div class="wrap">
+  <a class="btn-alerta" href="#prefeitura/alertas">${ic('alerta')}<span class="tx"><b>Sinais de alerta nos gastos</b><small>Compras fatiadas, empresas punidas, empresas novas e mais.</small></span><span class="seta">›</span></a>
+  ${I?`<div class="placa prefeitura contador impostometro"><span class="tx"><span class="ds">Impostômetro de Cuiabá: impostos e taxas municipais pagos em ${new Date().getFullYear()}</span><span class="tt num" id="imp">${brl(impAgora())}</span><span class="ds">IPTU, ISS, ITBI e taxas da Prefeitura. Até ${esc(I.ate)}: valor oficial informado ao Tesouro Nacional. Depois disso: estimativa pela média dos últimos 12 meses, cerca de ${vbr(I.por_dia)} por dia.</span></span></div>
+  <a class="btn-grande prefeitura" href="#prefeitura/impostometro">${ic('moeda')}<span class="tx">Ver o impostômetro completo<small>IPTU, ISS, ITBI, por morador e mês a mês</small></span>›</a>`:''}
+  <h1>Para onde vai o dinheiro da Prefeitura</h1>
+  <p class="sub">Quanto cada secretaria e órgão da Prefeitura de Cuiabá gastou, segundo os empenhos publicados. ${ext('https://transparencia.cuiaba.mt.gov.br/','Ver fonte oficial')} (baixada em ${esc(dataBR(String(PF.baixado[ano]||'').slice(0,10)))}).</p>
+  ${anosBt(ano)}
+  <div class="totais"><div><span>Empenhado</span><b>${vbr(T[0])}</b></div><div><span>Liquidado</span><b>${vbr(T[1])}</b></div><div><span>Pago</span><b>${vbr(T[2])}</b></div></div>
+  <a class="btn-grande prefeitura" href="#prefeitura/credores">${ic('empresa')}<span class="tx">Quem recebe da Prefeitura<small>Empresas e entidades que mais receberam</small></span>›</a>
+  <a class="btn-grande prefeitura" href="#prefeitura/busca">${ic('busca')}<span class="tx">Pesquisar um gasto<small>Asfalto, merenda, combustível, nome da empresa</small></span>›</a>
+  <a class="btn-grande prefeitura" href="#prefeitura/placar">${ic('balanca')}<span class="tx">Placar fiscal da Prefeitura<small>Gasta mais do que arrecada? Cumpre o limite de pessoal?</small></span>›</a>
+  <div class="info"><b>Como ler:</b> <b>empenhado</b> é o dinheiro reservado para uma despesa; <b>liquidado</b> é quando a Prefeitura confere que o serviço ou produto foi entregue; <b>pago</b> é o dinheiro que efetivamente saiu. Os valores incluem anulações e correções feitas pela própria Prefeitura.</div>
+  <h2>Quanto cada órgão pagou em ${ano}</h2>
+  <p class="sub">${O.length} órgãos, do que mais pagou para o que menos pagou. Toque para ver em quê e com quem.</p>
+  <div id="orgs">${O.map(o=>`<button type="button" class="linha" data-org="${esc(o[0])}"><span class="nm">${esc(cap(o[1]))}<div class="barra-p" style="width:${Math.max(1,Math.round(100*o[4]/mx))}%"></div></span><span class="vl">${vbr(o[4])} ›</span></button>`).join('')}</div>
+  ${footJ()}</div>`;
+ const imp=document.getElementById('imp');if(imp)RELI=setInterval(()=>{if(!document.body.contains(imp)){clearInterval(RELI);return}imp.textContent=brl(impAgora())},1000);
+ app.querySelector('.anos').onclick=e=>{const b=e.target.closest('[data-ano]');if(b){PANO=+b.dataset.ano;prefeituraJ()}};
+ document.getElementById('orgs').onclick=e=>{const b=e.target.closest('[data-org]');if(b)janelaOrgao(ano,b.dataset.org)};
+}
+function credoresJ(){
+ if(!PF||!PF.anos){app.innerHTML=semPrefJ('Quem recebe da Prefeitura');return}
+ const ano=PANO&&PF.anos.includes(PANO)?PANO:PF.anos[0];
+ app.innerHTML=`<div class="wrap"><h1>Quem recebe da Prefeitura</h1><p class="sub">Empresas, entidades e pessoas que mais receberam empenhos da Prefeitura de Cuiabá. CPF aparece mascarado, como no portal oficial.</p>
+  ${anosBt(ano)}<label class="sr" for="cq">Filtrar por nome ou CNPJ</label><input id="cq" type="search" placeholder="Filtrar por nome ou CNPJ" autocomplete="off"><p class="sub" id="cc" style="margin-top:10px">Carregando…</p><div id="cl"></div><button class="mais" id="cm" hidden>Mostrar mais</button>${footJ()}</div>`;
+ app.querySelector('.anos').onclick=e=>{const b=e.target.closest('[data-ano]');if(b){PANO=+b.dataset.ano;credoresJ()}};
+ getJSON(`pref/credores-${ano}.json`).then(L=>{let F=L,k=0;const box=document.getElementById('cl'),cm=document.getElementById('cm'),cc=document.getElementById('cc');const nm=PF.orgaos[ano].reduce((a,o)=>(a[o[0]]=o[1],a),{});const mx=L.length?L[0][2]:1;
+  const more=()=>{box.insertAdjacentHTML('beforeend',F.slice(k,k+50).map(c=>`<div class="linha"><span class="nm"><b>${esc(cap(c[0]))}</b><br><small class="sub">${esc(c[1])}${c[5]?' · mais com '+esc(cap(nm[c[5]]||'')):''} · ${fmt(c[4])} empenhos · pago ${vbr(c[3])}</small><div class="barra-p" style="width:${Math.max(1,Math.round(100*c[2]/mx))}%"></div></span><span class="vl">${vbr(c[2])}</span></div>`).join(''));k+=50;cm.hidden=k>=F.length};
+  const draw=()=>{const s=nb(document.getElementById('cq').value);F=s?L.filter(c=>nb(c[0]+' '+c[1]).includes(s)||(s.replace(/\D/g,'')&&c[1].replace(/\D/g,'').includes(s.replace(/\D/g,'')))):L;k=0;box.innerHTML='';cc.textContent=`${fmt(F.length)} recebedores, do maior valor empenhado para o menor.`;more()};
+  cm.onclick=more;document.getElementById('cq').oninput=draw;draw()}).catch(()=>{document.getElementById('cc').textContent='Não foi possível carregar.'});
+}
+function buscaJ(){
+ if(!PF||!PF.anos){app.innerHTML=semPrefJ('Pesquisar um gasto');return}
+ const ano=PANO&&PF.anos.includes(PANO)?PANO:PF.anos[0];
+ app.innerHTML=`<div class="wrap"><h1>Pesquisar um gasto</h1><p class="sub">Procure nos ${fmt(PF.tot[ano][3])} empenhos da Prefeitura em ${ano}: nome da empresa, CNPJ ou palavra da descrição, como asfalto, merenda ou combustível.</p>
+  ${anosBt(ano)}<label class="sr" for="gq">Empresa, CNPJ ou palavra</label><input id="gq" type="search" placeholder="Empresa, CNPJ ou palavra" autocomplete="off">
+  <p class="sub" id="gc" style="margin-top:10px">Carregando os empenhos…</p><div id="gl"></div><button class="mais" id="gm" hidden>Mostrar mais</button>
+  <div class="info">Cada linha é um empenho publicado no Portal da Transparência de Cuiabá. “Compra direta” quer dizer que o empenho cita dispensa, inexigibilidade, emergência ou compra direta; isso pode ser legal.</div>${footJ()}</div>`;
+ app.querySelector('.anos').onclick=e=>{const b=e.target.closest('[data-ano]');if(b){PANO=+b.dataset.ano;buscaJ()}};
+ getJSON(`pref/busca-${ano}.json`).then(D=>{const C=D.cred,OR=D.orgaos;const gl=document.getElementById('gl'),gm=document.getElementById('gm'),gc=document.getElementById('gc'),gq=document.getElementById('gq');let R=[],k=0;
+  const nbE=D.e.map(e=>nb(C[e[0]][0]+' '+C[e[0]][1].replace(/\D/g,'')+' '+e[5]));
+  const li=e=>`<div class="lanc"><div class="lanc-top"><span><b>${esc(cap(C[e[0]][0]))}</b>${e[7]?'<span class="tag-sl">Compra direta</span>':''}</span><b>${vbr(e[3])}</b></div><p class="sub" style="margin:2px 0 0">${esc(C[e[0]][1])} · ${esc(cap(OR[e[1]]||''))} · ${esc(e[2].slice(2))}/${esc(e[2].slice(0,2))}/${ano} · pago ${vbr(e[4])} · empenho ${esc(e[6])}</p><p>${esc(e[5])}</p></div>`;
+  const more=()=>{gl.insertAdjacentHTML('beforeend',R.slice(k,k+30).map(li).join(''));k+=30;gm.hidden=k>=R.length};
+  let tm;const draw=()=>{const s=nb(gq.value);if(s.length<3){R=[];gl.innerHTML='';gm.hidden=true;gc.textContent='Digite pelo menos 3 letras.';return}
+   const ws=s.split(' ');R=D.e.filter((e,i)=>ws.every(w=>nbE[i].includes(w))).sort((a,b)=>b[3]-a[3]);const soma=R.reduce((a,e)=>a+e[3],0);k=0;gl.innerHTML='';gc.textContent=`${fmt(R.length)} empenhos · ${vbr(soma)} empenhados no total. Dos maiores para os menores.`;more()};
+  gm.onclick=more;gq.oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,250)};gc.textContent='Digite pelo menos 3 letras.';if(BUSCA_G){gq.value=BUSCA_G;BUSCA_G='';draw()}}).catch(()=>{document.getElementById('gc').textContent='Não foi possível carregar.'});
+}
+async function alertasJ(t){
+ if(!PF||!PF.anos){app.innerHTML=semPrefJ('Sinais de alerta nos gastos');return}
+ app.innerHTML=`<div class="wrap"><h1>Sinais de alerta nos gastos</h1><p class="sub">Carregando…</p></div>`;
+ let A;try{A=await getJSON('pref/alertas.json')}catch(e){app.innerHTML=semPrefJ('Sinais de alerta nos gastos');return}
+ const cnt=A.reduce((a,s)=>(a[s.t]=(a[s.t]||0)+1,a),{});const L=t&&SINAL[t]?A.filter(s=>s.t===t):A;let k=0;
+ app.innerHTML=`<div class="wrap"><h1>Sinais de alerta nos gastos</h1>
+  <p class="sub">O robô cruza dados públicos (empenhos da Prefeitura, cadastro de empresas da Receita${PF.ceis?' e cadastros de punidos da CGU':''}) e aponta situações que merecem uma pergunta.</p>
+  <div class="aviso-forte"><b>Sinal não é prova.</b> Cada item abaixo pode ter explicação legal: emergência real, fornecedor único, contrato antigo, entidade conveniada. Ninguém aqui está sendo acusado de nada. Use os sinais para perguntar à Prefeitura, à Câmara ou ao Tribunal de Contas, sempre conferindo nos documentos oficiais.</div>
+  <p class="sinal-total"><b>${fmt(A.length)} sinais</b> encontrados. Escolha um tipo para ver os casos:</p>
+  ${Object.entries(GSIN).map(([g,[emo,tt,dd]])=>{const ks=Object.keys(SINAL).filter(x=>SINAL[x][0]===g);const n=ks.reduce((a,x)=>a+(cnt[x]||0),0);return `<section class="sinal-grupo"><div class="sg-cab"><span class="sg-emo">${emo}</span><div><b>${esc(tt)}</b><small>${esc(dd)}</small></div><span class="sg-tot">${fmt(n)}</span></div><div class="sg-grade">${ks.map(x=>`<a class="sg-item${t===x?' on':''}" href="#prefeitura/alertas/${x}"><b>${fmt(cnt[x]||0)}</b><span>${esc(SINAL[x][1])}</span><small>${esc(SINAL[x][2])}</small></a>`).join('')}</div></section>`}).join('')}
+  ${t&&SINAL[t]?`<div class="sinal-atual"><div><small>Mostrando</small><b>${esc(SINAL[t][1])}</b><span>${fmt(L.length)} casos</span></div><a class="sinal-voltar" href="#prefeitura/alertas">Ver todos ›</a></div>`:'<h2>Todos os sinais</h2>'}
+  <div id="sl"></div><button class="mais" id="sm" hidden>Mostrar mais</button>
+  <p class="sub">Ligações com política (sócios que doaram em campanha) ainda não entram: o cruzamento com as doações do TSE está em preparação.</p>${footJ()}</div>`;
+ const sl=document.getElementById('sl'),sm=document.getElementById('sm');
+ const more=()=>{sl.insertAdjacentHTML('beforeend',L.slice(k,k+25).map(s=>`<div class="alerta-card"><div class="ac-topo"><span class="ac-tipo">${esc(SINAL[s.t]?SINAL[s.t][1]:s.t)} · ${s.ano}</span><span class="ac-valor">${vbr(s.v)}</span></div><button type="button" class="ac-nome" data-g="${esc(s.doc.replace(/\D/g,''))}">${esc(cap(s.nome))}</button><small class="sub">CNPJ ${esc(s.doc)}${s.org?' · '+esc(cap(s.org)):''}</small><p>${esc(s.txt)}.</p></div>`).join(''));k+=25;sm.hidden=k>=L.length};
+ sm.onclick=more;more();sl.onclick=e=>{const b=e.target.closest('[data-g]');if(b){BUSCA_G=b.dataset.g;location.hash='prefeitura/busca'}};
+}
+function placarFiscalJ(){
+ const P=PF&&PF.fiscal&&PF.fiscal.placar;if(!P){app.innerHTML=semPrefJ('Placar fiscal da Prefeitura');return}
+ const caixa=(cor,v,rot,marcas,max,leg)=>`<div class="lrf ${cor}"><div class="lrf-n"><b>${pct(v)}</b><span>${esc(rot)}</span></div><div class="lrf-b"><i style="width:${Math.min(100,100*v/max).toFixed(1)}%"></i>${marcas.map(m=>`<em style="left:${(100*m/max).toFixed(1)}%"></em>`).join('')}</div><p class="lrf-leg">${leg}</p></div>`;
+ const corr=P.rc?100*P.dc/P.rc:0,arr=P.rec_prev?100*P.rec_ate/P.rec_prev:0,passou=100*P.bimestre*2/12;
+ const pc=P.pessoal_pct,corP=pc>=P.lim_prud?'vermelho':pc>=P.lim_alerta?'amarelo':'';
+ app.innerHTML=`<div class="wrap"><h1>Placar fiscal da Prefeitura</h1>
+  <p class="sub">As contas que a própria Prefeitura de Cuiabá entrega ao Tesouro Nacional, comparadas com o que a lei exige.</p>
+  ${pc?`<h2>Gasto com pessoal</h2><p>A Lei de Responsabilidade Fiscal limita o gasto com servidores da Prefeitura a 54% da receita corrente líquida. Situação no ${P.rgf_q}º quadrimestre de ${P.rgf_ano}:</p>
+   ${caixa(corP,pc,pc>=P.lim_max?'Acima do limite da lei':pc>=P.lim_prud?'Acima do limite prudencial':pc>=P.lim_alerta?'Acima do limite de alerta':'Dentro do limite',[P.lim_alerta,P.lim_prud,P.lim_max],60,`Traços: alerta ${pct(P.lim_alerta)}, prudencial ${pct(P.lim_prud)} e limite da lei ${pct(P.lim_max,0)}.`)}
+   <p class="sub">${vbr(P.pessoal)} com pessoal nos últimos 12 meses, de uma receita corrente líquida ajustada de ${vbr(P.rcl_ajust)}.</p>`:''}
+  <h2>Gasta mais do que arrecada?</h2><p>A Constituição (art. 167-A) compara as despesas correntes (salários, custeio, contas do dia a dia) com as receitas correntes. Quando passa de 95%, a prefeitura fica perto de gastar tudo o que entra e pode adotar medidas de ajuste, como suspender reajustes e concursos.</p>
+  ${caixa(corr>95?'vermelho':corr>85?'amarelo':'',corr,corr>95?'Acima de 95%':'Abaixo de 95%',[95],110,`Traço: 95%. Em ${P.ano}, até o ${P.bimestre}º bimestre: despesas correntes liquidadas de ${vbr(P.dc)} para receitas correntes de ${vbr(P.rc)}. A conta oficial usa 12 meses; esta usa o ano até agora.`)}
+  <h2>Arrecadação do ano</h2><p>Arrecadado até o ${P.bimestre}º bimestre, de ${vbr(P.rec_prev)} previstos no orçamento de ${P.ano}</p>
+  ${caixa(arr<passou-10?'amarelo':'',arr,`${pct(passou,1)} do ano já passou`,[passou],100,'Traço: quanto do ano já passou.')}
+  ${P.dcl_pct!=null?`<h2>Dívida</h2><p>A dívida consolidada líquida pode chegar a 120% da receita corrente líquida (Resolução do Senado nº 40/2001).</p>
+   ${caixa(P.dcl_pct>=108?'amarelo':'',P.dcl_pct,P.dcl_pct>=120?'Acima do limite':'Dentro do limite',[120],130,`Dívida consolidada de ${vbr(P.dc)}; descontado o dinheiro em caixa, ${vbr(P.dcl)}. Precatórios vencidos e não pagos: ${vbr(P.precatorios)}. <a href="#prefeitura/emprestimos">Empréstimos ›</a>`)}`:''}
+  <p class="sub fonte-linha">Fonte: ${ext('https://siconfi.tesouro.gov.br/','Siconfi, Tesouro Nacional')}: RREO e RGF entregues pela Prefeitura.</p>${footJ()}</div>`;
+}
+function impostometroJ(){
+ const I=PF&&PF.fiscal&&PF.fiscal.imp;if(!I){app.innerHTML=semPrefJ('Impostômetro de Cuiabá');return}
+ if(RELI)clearInterval(RELI);
+ const tot=Object.values(I.doze).reduce((a,b)=>a+b,0),mx=Math.max(...I.mensal);
+ app.innerHTML=`<div class="wrap"><h1>Impostômetro de Cuiabá</h1>
+  <p class="sub">Quanto os moradores e as empresas de Cuiabá pagam em impostos e taxas para a Prefeitura. Dados oficiais que a própria Prefeitura informa ao Tesouro Nacional a cada dois meses.</p>
+  <div class="placa prefeitura contador impostometro"><span class="tx"><span class="ds">Impostômetro de Cuiabá: impostos e taxas municipais pagos em ${new Date().getFullYear()}</span><span class="tt num" id="imp">${brl(impAgora())}</span><span class="ds">IPTU, ISS, ITBI e taxas da Prefeitura. Até ${esc(I.ate)}: valor oficial informado ao Tesouro Nacional. Depois disso: estimativa pela média dos últimos 12 meses, cerca de ${vbr(I.por_dia)} por dia.</span></span></div>
+  <h2>De onde vem: últimos 12 meses</h2><p class="sub">Até ${esc(I.ate)}.</p>
+  <div class="nums verde">${Object.entries(I.doze).map(([k,x])=>`<span><b>${vbr(x)}</b>${esc(k)}</span>`).join('')}<span><b>${vbr(tot)}</b>Total de impostos e taxas municipais</span>${I.pop?`<span><b>${brl(tot/I.pop)}</b>por morador, em 12 meses</span><span><b>${fmt(I.pop)}</b>moradores (estimativa usada pelo Tesouro)</span>`:''}</div>
+  <h2>Mês a mês</h2><div class="meses">${I.mensal.map(x=>`<div style="height:${(100*x/mx).toFixed(1)}%" title="${esc(brl(x))}"></div>`).join('')}</div><div class="meses-r">${I.meses.map(m=>`<span>${esc(m.split('/')[0])}</span>`).join('')}</div>
+  <p class="sub">IPTU costuma pesar no começo do ano, quando vence a cota única.</p>
+  <h2>E o resto do dinheiro?</h2><p>Impostos e taxas municipais são só uma parte. Somando os repasses da União e do Estado e outras receitas, a Prefeitura recebeu ${vbr(I.correntes12)} em receitas correntes nos últimos 12 meses. Os impostos e taxas municipais foram ${pct(100*tot/I.correntes12,0)} disso.</p>
+  <div class="nums verde">${Object.entries(I.transf).map(([k,x])=>`<span><b>${vbr(x)}</b>${esc(k)}</span>`).join('')}</div>
+  <p class="sub fonte-linha">Fonte: ${ext('https://siconfi.tesouro.gov.br/','Siconfi, Tesouro Nacional')}, RREO Anexo 3, ${I.bimestre}º bimestre de ${I.ano}.</p>${footJ()}</div>`;
+ const imp=document.getElementById('imp');RELI=setInterval(()=>{if(!document.body.contains(imp)){clearInterval(RELI);return}imp.textContent=brl(impAgora())},1000);
+}
+function emprestimosJ(){
+ const P=PF&&PF.fiscal&&PF.fiscal.placar;if(!P){app.innerHTML=semPrefJ('Empréstimos da Prefeitura');return}
+ app.innerHTML=`<div class="wrap"><h1>Empréstimos da Prefeitura</h1>
+  <p class="sub">Quanto a Prefeitura pegou emprestado, quanto deve e se está dentro do limite da lei.</p>
+  <div class="nums verde"><span><b>${vbr(P.op_credito_ate)}</b>de empréstimos entraram em ${P.ano} (até o ${P.bimestre}º bimestre), de ${vbr(P.op_credito_prev)} previstos no orçamento</span></div>
+  ${P.opc_pct!=null?`<h2>Está dentro do limite?</h2>${`<div class="lrf"><div class="lrf-n"><b>${pct(P.opc_pct,2)}</b><span>da receita corrente líquida</span></div><p class="lrf-leg">em empréstimos contratados em ${P.rgf_ano} (até o ${P.rgf_q}º quadrimestre). O limite do Senado é ${pct(P.opc_lim,0)} por ano.</p></div>`}`:''}
+  ${P.dc?`<h2>Quanto a Prefeitura deve</h2><div class="nums verde"><span><b>${vbr(P.dc)}</b>dívida consolidada</span><span><b>${vbr(P.emprestimos)}</b>empréstimos</span><span><b>${vbr(P.financiamentos)}</b>financiamentos</span><span><b>${vbr(P.parcelamentos)}</b>parcelamentos de dívidas</span><span><b>${vbr(P.precatorios)}</b>precatórios vencidos e não pagos</span><span><b>${vbr(P.dcl)}</b>dívida líquida (${pct(P.dcl_pct)} da receita corrente líquida; o limite é 120%)</span></div>`:''}
+  <div class="info">Todo empréstimo precisa de uma lei aprovada pela Câmara. Depois, um decreto define o valor e o banco, e o contrato é publicado.</div>
+  <p class="sub fonte-linha">Fonte: ${ext('https://siconfi.tesouro.gov.br/','Siconfi, Tesouro Nacional')}, RREO Anexo 1 e RGF Anexos 2 e 4.</p>${footJ()}</div>`;
+}
+const SINAL_EMO={compra:'🧾',empresa:'🏢',punicao:'⛔'};
+
 /* ---------- rotas ---------- */
 const NOME='Presta Conta CBA';
 function route(){
@@ -1604,18 +2495,19 @@ function route(){
  if(r==='regra'){regra();tit='A regra'}
  else if(r==='busca'){const p=busca();tit='Buscar rua ou bairro';if(BUSCA_Q){const q=BUSCA_Q;BUSCA_Q='';Promise.resolve(p).then(()=>{const i=document.getElementById('lq');if(i){i.value=q;i.dispatchEvent(new Event('input'))}})}}
  else if(r==='repetidos'){repet();tit='Pedidos repetidos'}
- else if(r==='camara'){camara();tit='Câmara Municipal'}
- else if(r==='placar'){placarR(a);tit='Ranking dos vereadores'}
+ else if(r==='camara'){camaraJ();tit='Câmara Municipal'}
+ else if(r==='placar'){placarJ(a);tit='Ranking dos vereadores'}
  else if(r==='defende'){defende();tit='Quem defende o quê';nav='placar'}
- else if(r==='prefeitura'){nav='prefeitura';if(!a){prefeitura();tit='Prefeitura'}else if(a==='alertas'){alertas(h.split('/')[2]);tit='Sinais de alerta'}else if(a==='placar'){placarFiscal();tit='Placar fiscal'}else if(a==='impostometro'){impostometro();tit='Impostômetro'}else if(a==='emprestimos'){emprestimos();tit='Empréstimos'}else if(a==='credores'){credoresP();tit='Quem recebe'}else if(a==='busca'){buscaP();tit='Pesquisar um gasto'}else{prefeitura();tit='Prefeitura'}}
+ else if(r==='prefeitura'){nav='prefeitura';if(!a){prefeituraJ();tit='Prefeitura'}else if(a==='alertas'){alertasJ(h.split('/')[2]);tit='Sinais de alerta'}else if(a==='placar'){placarFiscalJ();tit='Placar fiscal'}else if(a==='impostometro'){impostometroJ();tit='Impostômetro'}else if(a==='emprestimos'){emprestimosJ();tit='Empréstimos'}else if(a==='credores'){credoresJ();tit='Quem recebe'}else if(a==='busca'){buscaJ();tit='Pesquisar um gasto'}else{prefeituraJ();tit='Prefeitura'}}
  else if(r==='quente'){quente(a);tit='Assunto do mês'}
  else if(r==='atas'){atas();tit='Atas das sessões'}
  else if(r==='agenda'){agenda();tit='Agenda'}
  else if(r==='sobre'){sobre();tit='Como funciona'}
- else{const s=r==='v'?a:r;const v=s&&V.find(x=>x.s===s);if(v){pessoa(v);tit=v.n;nav='camara'}else{inicio();tit=null;nav=''}}
+ else{const s=r==='v'?a:r;const v=s&&V.find(x=>x.s===s);if(v){pessoaJ(v);tit=v.n;nav='camara'}else{inicioJ();tit=null;nav=''}}
  document.title=tit?tit+' · '+NOME:NOME+' · Vereadores de Cuiabá';
  for(const b of app.querySelectorAll('[data-back]'))b.addEventListener('click',()=>{if(history.length>1)history.back();else location.hash='camara'});
  for(const x of document.querySelectorAll('[data-nav]'))x.classList.toggle('on',x.dataset.nav===nav);
+ navJ(r,a);
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
