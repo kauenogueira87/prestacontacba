@@ -966,7 +966,7 @@ nav.areas a.area-sobre{background:#fff}
 .logo-home{margin:6px 0 22px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
 .hero-ondas{opacity:.12;width:640px;height:640px;right:-160px}
 .hero-busca button{flex:none}
-.hero-busca input[type=search]{width:auto;border-width:1px}
+.hero-busca input[type=search]{width:auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:17px;padding:12px 14px;border-radius:10px}
 .rk{display:flex;gap:14px;border:2px solid var(--linha);border-left-width:6px;border-radius:var(--raio);background:#fff;padding:14px;margin:0 0 12px;align-items:center}
 .rk-pos{flex:none;text-align:center}
 .rk-cx{flex:1}
@@ -1904,6 +1904,7 @@ function defende(){
   <nav class="tabs"><a href="#defende"${sel?'':' class="on"'}>Todos os vereadores</a>${temas.map(t=>`<a href="#defende/${encodeURIComponent(t)}"${sel===t?' class="on"':''}>${esc(t)}</a>`).join('')}</nav>
   <ul class="dlist">${(sel?rows.filter(r=>r.t[sel]).sort((a,b)=>b.t[sel]-a.t[sel]):rows.sort((a,b)=>byName(a.v,b.v))).map(({v,t,n})=>{const top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);
    return `<li><a href="#v/${esc(v.s)}">${miniAv(v)}<span><b>${esc(v.n)}</b> <small>${esc(v.partido)}</small><span class="dt">${sel?`${esc(sel)}: ${fmt(t[sel])} reuniões`:top.length?top.map(([k,x])=>`${esc(k)}: ${fmt(x)} reuniões`).join('<br>'):'Poucas falas registradas'}</span></span><span class="dn"><b>${fmt(n)}</b><small>reuniões com fala</small></span></a></li>`}).join('')}</ul>
+  <div class="aviso">As atas da Câmara de Cuiabá registram <b>quem</b> usou a palavra em cada fase da sessão, mas quase nunca <b>o que</b> foi dito. Por isso aqui só entram os assuntos das poucas falas que a ata resume (questões de ordem, apartes, pedidos de vista).</div>
   <p class="note">Os assuntos são encontrados por computador no trecho da ata em que o próprio vereador fala. Mostram do que ele falou, não a posição dele. As atas são um resumo escrito pela Câmara, não uma transcrição palavra por palavra.</p>
   ${foot()}</div>`;
 }

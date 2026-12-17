@@ -12,7 +12,7 @@ VERBOS = (r"fal(ou|a)|diss(e|er)|coment(ou|a)|pedi(u|r)|cobr(ou|a)|destac(ou|a)|
           r"question(ou|a)|registr(ou|a)|manifest(ou|a)|lembr(ou|a)|afirm(ou|a)|explic(ou|a)|inform(ou|a)|"
           r"us(ou|a) (d)?a palavra|fe[zs] uso da palavra|ocup(ou|a) a tribuna|discurs(ou|a)|defende(u|r)|critic(ou|a)|denunci(ou|a)|"
           r"apresent(ou|a)|cumpriment(ou|a)|relat(ou|a)|reiter(ou|a)|sugeri(u|r)|enfatiz(ou|a)|argument(ou|a)|esclarece(u|r)|convid(ou|a)|"
-          r"pronunci(ou|a)|abord(ou|a)|propô|prop(õe|os)|aparte|em aparte|encaminh(ou|a)")
+          r"pronunci(ou|a)|ponder(ou|a)|requere(u|r)|indag(ou|a)|ressalv(ou|a)|observ(ou|a)|abord(ou|a)|propô|prop(õe|os)|aparte|em aparte|encaminh(ou|a)")
 ROTINA = re.compile(r"justificativa de aus|justificar (a )?aus|licen[cç]a para|ausentar-se|retirada de pauta|pedido de vista$", re.I)
 TEMAS = {
     "Saúde": r"sa[uú]de|hospital|hospitais|\bupa\b|policl[ií]nica|posto de sa|m[eé]dic|\bsus\b|pronto.socorro|\bhmc\b|leito|vacina|rem[eé]dio|medicament",
@@ -52,18 +52,45 @@ def quem(nome, A):
     return None
 
 
+LISTA = re.compile(r"(?:fizeram uso da palavra|usaram (?:d)?a palavra|fizeram uso da tribuna|ocuparam a tribuna|utilizaram a orat[oó]ria|fizeram uso da orat[oó]ria)[^:]{0,60}?(?:a saber)?\s*:\s*([^.]{3,600})"
+                   r"|contribui[cç][oõ]es d[oa]s? (?:Edis|Vereador[ae]s?)\s+([^.;]{3,300})"
+                   r"|(?:fez uso da palavra|usou da palavra|ocupou a tribuna)\s+[oa]\s+(?:Senhor[a]?\s+)?Vereador[a]?\s+([^.,;(]{3,60})", re.I)
+
+
+def nomes_lista(trecho, A):
+    trecho = re.sub(r"\([^)]*\)", " ", trecho)
+    out = []
+    for parte in re.split(r",|\se\s|;", trecho):
+        parte = re.sub(r"^\s*(Presidente|Vereador[a]?|Edis?)\s+", "", parte.strip())
+        if len(parte) < 3:
+            continue
+        vid = quem(parte, A)
+        if vid:
+            out.append(vid)
+    return out
+
+
 def falas_da_ata(texto, A):
-    """{id do vereador: [trechos em que ele fala]}"""
+    """{id do vereador: [trechos em que ele fala]}.
+    As atas de Cuiabá trazem a lista de quem usou a palavra em cada fase (Pequeno e Grande Expediente)
+    e, às vezes, o que o vereador disse (questão de ordem, aparte)."""
     t = limpar(texto)
+    t = re.sub(r"\b(Dra|Dr|Profa|Prof|T|Cel|Ten|Sgt|Jr|Sto|Sta)\.\s*", r"\1 ", t)
+    out = defaultdict(list)
+    for m in LISTA.finditer(t):
+        grupo_txt = next(g for g in m.groups() if g)
+        fase = re.search(r"(Pequeno|Grande) Expediente|Explica[cç][oõ]es Pessoais|Tribuna Livre|Ordem do Dia", t[max(0, m.start() - 160):m.start()], re.I)
+        rot = ("Usou a palavra no " + fase.group(0)) if fase else "Usou a palavra"
+        for vid in nomes_lista(grupo_txt, A):
+            out[vid].append(rot + ".")
     ini = re.search(r"\b(Às|As)\s+\d{1,2}h|declarou aberta", t)
     t = t[ini.start():] if ini else t
     ms = list(MENCAO.finditer(t))
-    out = defaultdict(list)
     for i, m in enumerate(ms):
         if m.group(1):          # "Presidente — Vereadora Fulana": fala de quem conduz a sessão, não conta
             continue
         depois = t[m.end():m.end() + 90]
-        if not re.search(VERBOS, depois, re.I):
+        if not re.search(r"^\W{0,3}(?:\w+\W+){0,6}?(?:" + VERBOS + r")\b", depois, re.I):
             continue
         vid = quem(m.group(2), A)
         if not vid:
@@ -72,7 +99,7 @@ def falas_da_ata(texto, A):
         trecho = t[m.start():min(fim, m.start() + 700)].strip()
         if ROTINA.search(trecho[:200]):
             continue
-        out[vid].append(trecho)
+        out[vid].insert(0, trecho)
     return out
 
 

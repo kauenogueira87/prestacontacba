@@ -171,7 +171,7 @@ def sessoes():
         m = re.search(r"/SES/(\d+/[^?]+)", a["href"])
         if m:
             t = a.get_text(" ").strip()
-            arq.setdefault(m.group(1).split("/")[0], []).append(["A" if t.startswith("Ata") else "P" if t.startswith("Pauta") else "O", m.group(1)])
+            arq.setdefault(m.group(1).split("/")[0], []).append(["A" if re.search(r"\bAta\b", t, re.I) else "P" if re.search(r"Pauta", t, re.I) else "O", m.group(1)])
     log(f"sessões: {len(lst)} desde 2025; arquivos das {len(arq)} mais recentes")
     return {"s": lst, "a": arq}
 

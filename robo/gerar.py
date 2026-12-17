@@ -270,7 +270,7 @@ try:
         if not vid.startswith("_") and str(t[0]) in VJ:
             VOTOS[vid] = VJ[str(t[0])][1]
     print(f"votos 2024: {len(VOTOS)} vereadores")
-except FileNotFoundError:
+except (FileNotFoundError, ValueError):
     print("votos 2024: ainda sem o arquivo do TSE")
 
 # falas nas atas inteiras (robo/ler_atas.py + robo/falas.py)
