@@ -1,0 +1,18 @@
+name: Aviso de coleta nova
+
+# Este arquivo vai junto com cada coleta que o computador envia para a branch "coleta".
+# Quando a coleta chega, ele só dispara o "Robô da Câmara" na branch main, que valida e publica.
+on:
+  push:
+    branches: [coleta]
+
+permissions:
+  actions: write
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run robo.yml -R "$GITHUB_REPOSITORY" --ref main
