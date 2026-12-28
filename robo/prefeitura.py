@@ -8,6 +8,7 @@ Grava em PASTA (que vira a release "prefeitura"):
 - siconfi.json: relatórios fiscais que a Prefeitura entrega ao Tesouro Nacional (RREO e RGF), os mais recentes.
 - cnpj.json: cadastro na Receita (dados públicos, via minhareceita.org) das empresas que mais receberam. Cresce aos poucos.
 - ceis.json: empresas nos cadastros de punidos da CGU (CEIS e CNEP), se o download funcionar.
+- emendas_parl.json: emendas parlamentares cadastradas no Portal da Transparência (autor, objeto, valor indicado, empenhado, pago).
 Se algo falhar, mantém o arquivo que já estava na pasta.
 """
 import csv, datetime as dt, gzip, io, json, os, re, sys, time, zipfile
@@ -106,6 +107,30 @@ def siconfi():
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 
 
+EM_CAMPOS = ["id", "exercicio", "numero", "tipo", "classificacao", "autor", "esfera", "area_governo_nome", "objeto", "justificativa",
+             "valor", "valor_empenhado", "valor_liquidado", "valor_pago", "valor_resto_pago", "situacao", "local_beneficiado", "sincronizado_em"]
+CNPJ_RE = re.compile(r"\b(\d{1,2})\.?(\d{3})\.?(\d{3})\s*/\s*(\d{4})\s*-?\s*(\d{2})\b")
+
+
+def cnpjs_do_texto(t):
+    return ["".join(m.groups()).zfill(14) for m in CNPJ_RE.finditer(t or "")]
+
+
+def emendas_parl():
+    """Emendas parlamentares do portal novo (/api/emenda-parlamentar), todas as páginas."""
+    linhas, pag, ult = [], 1, 1
+    while pag <= ult:
+        j = jget(f"{API}emenda-parlamentar?per_page=100&page={pag}")
+        ult = j.get("last_page") or 1
+        linhas += [{k: x.get(k) for k in EM_CAMPOS} for x in j.get("data", [])]
+        pag += 1
+    if not linhas:
+        raise RuntimeError("emendas: lista vazia")
+    with open(os.path.join(PASTA, "emendas_parl.json"), "w", encoding="utf-8") as f:
+        json.dump(linhas, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"emendas parlamentares: {len(linhas)}")
+
+
 def publico(nome):
     return re.search(r"FUNDO|PREFEITURA|MUNIC[IÍ]PIO|SECRETARIA|ESTADO DE|MINIST[EÉ]RIO|INSTITUTO NACIONAL|CAIXA ECON|BANCO DO BRASIL|RECEITA FEDERAL|"
                      r"TRIBUNAL|C[AÂ]MARA MUNICIPAL|CUIABA-PREV|PREVID|UNI[AÃ]O FEDERAL|TESOURO|INSS|CONSELHO", nome or "", re.I)
@@ -126,8 +151,15 @@ def cnpjs(limite=450):
             doc = re.sub(r"\D", "", l[i["credor_cpf_cnpj"]] or "")
             if len(doc) == 14 and not publico(l[i["credor_nome"]]):
                 soma[doc] = soma.get(doc, 0) + float(l[i["valor"]] or 0)
-    falta = [c for c, _ in sorted(soma.items(), key=lambda kv: -kv[1]) if c not in cad or (time.time() - cad[c].get("_t", 0)) > 120 * 86400][:limite]
-    log(f"cnpj: {len(cad)} no arquivo, buscando {len(falta)} de {len(soma)} empresas")
+    # entidades que recebem emenda parlamentar (CNPJ escrito no objeto) vêm primeiro
+    ae = os.path.join(PASTA, "emendas_parl.json")
+    emd = []
+    if os.path.exists(ae):
+        for e in json.load(open(ae, encoding="utf-8")):
+            emd += [c for c in cnpjs_do_texto((e.get("objeto") or "") + " " + (e.get("justificativa") or "")) if c not in emd]
+    ordem = emd + [c for c, _ in sorted(soma.items(), key=lambda kv: -kv[1]) if c not in emd]
+    falta = [c for c in ordem if c not in cad or (time.time() - cad[c].get("_t", 0)) > 120 * 86400][:limite]
+    log(f"cnpj: {len(cad)} no arquivo, buscando {len(falta)} de {len(ordem)} (com {len(emd)} de emendas)")
     for c in falta:
         try:
             r = S.get("https://minhareceita.org/" + c, timeout=40)
@@ -215,7 +247,7 @@ def votos2024():
 if __name__ == "__main__":
     erros = 0
     for nome, f in [("empenhos atual", lambda: empenhos(HOJE.year)), ("empenhos anterior", lambda: empenhos(HOJE.year - 1)),
-                    ("siconfi", siconfi), ("cnpj", cnpjs), ("ceis", ceis), ("votos 2024", votos2024)]:
+                    ("emendas parlamentares", emendas_parl), ("siconfi", siconfi), ("cnpj", cnpjs), ("ceis", ceis), ("votos 2024", votos2024)]:
         try:
             f()
         except Exception as e:

@@ -974,6 +974,18 @@ nav.areas a.area-sobre{background:#fff}
 #ranking{margin:14px 0}
 @media (max-width:520px){.rk-pos{width:auto}}
 .totais b{white-space:nowrap}
+.cr-imp{display:block;font-size:13px;color:var(--noite);background:var(--azul-claro);border-radius:8px;padding:5px 8px;margin:4px 0 2px}
+.imp-barra{position:relative;height:12px;border-radius:99px;background:var(--linha);overflow:hidden;margin:6px 0 4px}
+.imp-barra span{position:absolute;left:0;top:0;bottom:0;border-radius:99px}.imp-barra .e{background:var(--amarelo)}.imp-barra .p{background:var(--verde)}
+.imp-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}.imp-leg i:first-child{margin-left:0}
+.imp-leg .p{background:var(--verde)}.imp-leg .e{background:var(--amarelo)}.imp-leg .r{background:var(--linha)}
+.imp-it .imp-v{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.imp-it .imp-v span{background:var(--calcada);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column}
+.imp-it .imp-v small{font-size:12px;color:var(--apoio)}.imp-it .imp-v b{font-size:15px;font-variant-numeric:tabular-nums}
+.imp-it .imp-v .pg{background:var(--verde-claro)}.imp-it .imp-v .pg b{color:var(--verde)}
+.imp-it .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.imp-ras{font-size:14px;background:var(--verde-claro);border-left:3px solid var(--verde);border-radius:6px;padding:6px 9px;margin:8px 0}
+.imp-ras.nada{background:var(--calcada);border-left-color:var(--linha);color:var(--apoio)}
 </style>
 
 <script type="application/json" id="meta">__META__</script>
@@ -2241,7 +2253,8 @@ function crachaJ(v){
  const em=EM[v.id],vt=VOT[v.id],c=cargoV(v),mx=Math.max(1,...G.map(g=>gnum(v,g.k)));
  return `<a class="cracha${v.g==='ATIVO'?'':' fora'}" href="#v/${esc(v.s)}"><span class="cr-topo">${fotoAv(v)}<span class="cx"><span class="nome">${esc(v.n)}</span><span class="partido">${esc(v.partido)}</span>${c?`<span class="cargo">${esc(c)}</span>`:''}</span></span>
   <span class="cr-nums"><span><b>${fmt(tot(v))}</b>propostas</span><span><b>R$ ${fmt(Math.round(S_MES))}</b>salário por mês</span><span><b>${vt?fmt(vt):'–'}</b>votos em 2024</span></span>
-  <span class="cr-emendas">${em?`Emendas desde 2025: <b>${vbr(em[1])}</b> indicados em ${fmt(em[0])} ${em[0]>1?'emendas':'emenda'}`:'Nenhuma emenda ao orçamento desde 2025'}</span>
+  <span class="cr-emendas">${em?`Emendas propostas na Câmara desde 2025: <b>${vbr(em[1])}</b> em ${fmt(em[0])} ${em[0]>1?"emendas":"emenda"}`:'Nenhuma emenda ao orçamento desde 2025'}</span>
+  ${impCracha(v)}
   <span class="barras">${G.map(g=>{const n=gnum(v,g.k);return `<div class="barra"><span class="r">${esc(g.t)}</span><span class="b ${GCL[g.k]}" style="width:${Math.max(2,Math.round(110*n/mx))}px"></span><span class="n">${fmt(n)}</span></div>`}).join('')}</span></a>`;
 }
 function camaraJ(){
@@ -2317,6 +2330,7 @@ function pessoaJ(v){
   <p class="sub">Dinheiro do orçamento da Prefeitura que o vereador indicou para obras, serviços ou entidades, desde 2025.</p>
   ${em?`<div class="nums verde"><span><b>${vbr(em[1])}</b>indicados em ${fmt(em[0])} ${em[0]>1?'emendas':'emenda'}</span><span><b>${fmt(em[2])}</b>com valor identificado no documento</span></div>
   <button type="button" class="btn-grande prefeitura" data-emendas="${v.i}">${ic('doc')}<span class="tx">Ver cada emenda<small>Fonte: emendas à LOA e à LDO no sistema da Câmara</small></span>›</button>`:'<p>Nenhuma emenda ao orçamento desde 2025.</p>'}
+  ${impSecao(v)}
   <h2>Presença nas sessões</h2>${presHTML(v)}
   <h2>Nas reuniões da Câmara</h2>
   ${F?`<div class="nums"><span><b>${fmt(F[0])}</b>reuniões em que falou</span><span><b>${fmt(F[1])}</b>reuniões no período</span><span><b>${pct(100*F[0]/F[1],0)}</b>das reuniões</span></div>
@@ -2485,6 +2499,41 @@ function emprestimosJ(){
   <p class="sub fonte-linha">Fonte: ${ext('https://siconfi.tesouro.gov.br/','Siconfi, Tesouro Nacional')}, RREO Anexo 1 e RGF Anexos 2 e 4.</p>${footJ()}</div>`;
 }
 const SINAL_EMO={compra:'🧾',empresa:'🏢',punicao:'⛔'};
+
+/* ===== Emendas impositivas (Portal da Transparência da Prefeitura) ===== */
+const EMI=(IX.emi&&IX.emi.v)||{},EMII=IX.emi&&IX.emi.info;let IMPJ=null;
+function impCracha(v){
+ if(!EMII)return'';const x=EMI[v.id];
+ return `<span class="cr-imp">${x?`Emendas impositivas: <b>${vbr(x[1])}</b> indicados · <b>${vbr(x[3])}</b> pagos`:'Nenhuma emenda impositiva no portal da Prefeitura'}</span>`;
+}
+function impSecao(v){
+ if(!EMII)return'';const x=EMI[v.id];
+ const head=`<h2>Emendas impositivas: indicado e pago</h2>
+  <p class="sub">Emenda impositiva é a parte do orçamento que o vereador indica e que a Prefeitura é obrigada a executar. Aqui está o que ele indicou, quanto a Prefeitura já reservou (empenhou) e quanto já pagou, emenda por emenda, com quem recebe.</p>`;
+ if(!x)return head+`<p>Nenhuma emenda impositiva com o nome deste vereador no Portal da Transparência da Prefeitura.</p>`;
+ return head+`<div class="nums verde"><span><b>${vbr(x[1])}</b>indicados em ${fmt(x[0])} ${x[0]>1?'emendas':'emenda'}</span><span><b>${vbr(x[2])}</b>empenhados (reservados)</span><span><b>${vbr(x[3])}</b>pagos (${pct(x[1]?100*x[3]/x[1]:0,0)} do indicado)</span></div>
+  <div class="imp-barra" role="img" aria-label="Pago ${pct(x[1]?100*x[3]/x[1]:0,0)} do indicado"><span class="e" style="width:${Math.min(100,x[1]?100*x[2]/x[1]:0)}%"></span><span class="p" style="width:${Math.min(100,x[1]?100*x[3]/x[1]:0)}%"></span></div>
+  <p class="sub imp-leg"><i class="p"></i>pago <i class="e"></i>empenhado, ainda não pago <i class="r"></i>indicado, sem empenho</p>
+  <button type="button" class="btn-grande prefeitura" data-imp="${v.i}">${ic('doc')}<span class="tx">Ver para onde foi cada emenda<small>Quem recebe, situação e link oficial de cada uma</small></span>›</button>
+  <p class="sub">Fonte: ${ext('https://transparencia.cuiaba.mt.gov.br/gestao/emenda-parlamentar','Portal da Transparência da Prefeitura de Cuiabá')}, atualizado pela Prefeitura em ${esc(dataBR(EMII.sinc))}. As emendas de 2024 e 2025 foram apresentadas na legislatura passada, no fim do ano anterior.</p>`;
+}
+async function janelaImp(v){
+ shSt.textContent='Carregando…';
+ try{IMPJ=IMPJ||await getJSON('emendas-imp.json')}catch(e){shSt.textContent='Não foi possível carregar.';return}
+ const it=IMPJ.filter(x=>x[0]===v.i),anos=[...new Set(it.map(x=>x[1]))].sort().reverse();
+ const chips=[['','Todas',it.length,()=>true],['pg','Com pagamento',it.filter(x=>x[9]>0).length,x=>x[9]>0],['sem','Sem pagamento',it.filter(x=>!x[9]).length,x=>!x[9]],...anos.map(a=>[String(a),String(a),it.filter(x=>x[1]===a).length,x=>x[1]===a])];
+ janelaSimples('Emendas impositivas de '+v.n,'Indicado, empenhado e pago, com quem recebe','var(--verde)',chips,it,x=>{
+  const quem=x[3]?esc(cap(x[3])):x[4]?'Entidade de CNPJ '+esc(cnpjFmt(x[4])):'Destino: '+esc(x[5]||'veja o objeto');
+  return `<li class="imp-it"><p class="em">Para: <b>${quem}</b>${x[3]&&x[4]?` <small class="sub">CNPJ ${esc(cnpjFmt(x[4]))}</small>`:''}</p>
+  <div class="imp-v"><span><small>Indicado</small><b>${vbr(x[7])}</b></span><span><small>Empenhado</small><b>${vbr(x[8])}</b></span><span class="${x[9]?'pg':''}"><small>Pago</small><b>${vbr(x[9])}</b></span></div>
+  <div class="mt"><span class="pill" style="background:var(--verde-claro);color:var(--verde)">${esc(x[1])}</span><span>Emenda ${esc(x[2])}</span>${x[10]?`<span>·</span><span>${esc(x[10])}</span>`:''}${x[5]?`<span>·</span><span>${esc(x[5])}</span>`:''}</div>
+  <div class="why">${esc(x[6])}</div>
+  ${x[4]&&x[14]?(x[14][0]?`<p class="imp-ras">Rastreio: em ${esc(x[1])}, a Prefeitura empenhou <b>${vbr(x[14][1])}</b> e pagou <b>${vbr(x[14][2])}</b> a este CNPJ, em ${fmt(x[14][0])} ${x[14][0]>1?'empenhos':'empenho'} (todas as despesas, não só esta emenda).</p>`:`<p class="imp-ras nada">Rastreio: nenhum empenho da Prefeitura para este CNPJ em ${esc(x[1])}.</p>`):''}
+  <div class="ft">${x[4]&&x[14]&&x[14][0]?`<button type="button" class="lkb" data-segue="${esc(x[4])}" data-ano="${x[1]}">Ver cada pagamento a esta entidade ›</button>`:'<span></span>'}${ext(EMII.link+x[11],'Registro oficial ↗')}</div></li>`});
+}
+function cnpjFmt(c){c=String(c).padStart(14,'0');return `${c.slice(0,2)}.${c.slice(2,5)}.${c.slice(5,8)}/${c.slice(8,12)}-${c.slice(12)}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-imp]');if(b){janelaImp(V[+b.dataset.imp]);return}
+ const s=e.target.closest('[data-segue]');if(s){BUSCA_G=s.dataset.segue;PANO=+s.dataset.ano;fechar();location.hash='prefeitura/busca'}});
 
 /* ---------- rotas ---------- */
 const NOME='Presta Conta CBA';

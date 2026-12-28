@@ -285,6 +285,15 @@ except Exception as e:
     print("falas: ERRO", e)
 
 
+# emendas impositivas no Portal da Transparência da Prefeitura (robo/prefeitura.py + robo/impositivas.py)
+EMI = None
+try:
+    import impositivas as _imp
+    EMI = _imp.montar(os.path.join(ESTADO, "prefeitura"), META, TSE, SAIDA)
+except Exception as e:
+    print("emendas impositivas: ERRO", e)
+
+
 # leis aprovadas desde 2025 (robo/documentos.py): de autoria própria, sem nome de rua, título, utilidade pública e data comemorativa
 NORMAS, NORMASINFO = {}, None
 try:
@@ -384,7 +393,7 @@ if os.path.isdir(FDIR):
 TOPB = [[nome(b), b, n, shard_of(None, b)] for b, n in bairros.most_common(12)]
 REPTOP = [x for x in REP if x[0] == "r"][:60]
 INDEX = {"coletado": d.get("coletado"), "M": motivos, "idx": idx, "geral": dict(geral),
-         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO, "normas": NORMAS, "normasinfo": NORMASINFO, "emendas": EMENDAS, "emendasinfo": EMENDASINFO, "agenda": AGENDA, "meses": MESES_OUT, "pref": PREF, "gab": GAB, "votos": VOTOS, "falas": FALAS,
+         "cid": cid_info, "ped": dict(ped_cidade), "rec": RECENTES, "topb": TOPB, "rep": REPTOP, "nrep": sum(1 for x in REP if x[0] == "r" and x[6] >= 3), "P": NOMES_PEDIDO, "tse": {k: v for k, v in TSE.items() if not k.startswith("_")}, "fotos": FOTOS, "pres": PRES, "presinfo": PRESINFO, "normas": NORMAS, "normasinfo": NORMASINFO, "emendas": EMENDAS, "emendasinfo": EMENDASINFO, "agenda": AGENDA, "meses": MESES_OUT, "pref": PREF, "gab": GAB, "votos": VOTOS, "falas": FALAS, "emi": EMI,
          "motivos": [[g, m, n] for (g, m), n in sorted(por_motivo.items(), key=lambda x: (ORDEM.index(x[0][0]), -x[1]))]}
 html = open(os.path.join(RAIZ, "template.html"), encoding="utf-8").read()
 html = html.replace("__META__", json.dumps(META, ensure_ascii=False, separators=(",", ":")))
