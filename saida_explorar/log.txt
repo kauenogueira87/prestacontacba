@@ -1,20 +1,235 @@
-modulos 77
-ROTA /cadastro-emendas-parlamentares
-ROTA /convenio-concedido
-ROTA /convenios-concedentes
-ROTA /convenios-convenentes
-ROTA /convenios-e-outros-repasses
-ROTA /emenda-parlamentar
-ARQS com emenda:
-https://transparencia.cuiaba.mt.gov.br/gestao/src/router/routes.js
-https://transparencia.cuiaba.mt.gov.br/gestao/src/pages/IndexPage.vue
-https://transparencia.cuiaba.mt.gov.br/gestao/src/pages/convenios/ConveniosOutrosRepassesPage.vue
-https://transparencia.cuiaba.mt.gov.br/gestao/src/pages/convenios/ConveniosConvenentesPage.vue
-https://transparencia.cuiaba.mt.gov.br/gestao/src/pages/convenios/CadastroEmendasParlamentaresPage.vue
-https://transparencia.cuiaba.mt.gov.br/gestao/src/pages/convenios/CadastroEmendasParlamentaresPage.vue?vue&type=style&index=0&scoped=020c8ba6&lang.css
--- routes.js pages/convenios/ConveniosConvenentesPage.vue") },       { path: 'convenios-concedentes', component: () => import("/gestao/src/pages/convenios/ConveniosConcedentespage.vue") },       { path: 'cadastro-emendas-parlamentares', component: () => import("/gestao/src/pages/convenios/CadastroEmendasParlamentaresPage.vue") },       { path: 'desembolsos-independentes-execucao-orcamentaria', component: () =>
--- IndexPage.vue ,     color: 'primary',     link: '/receitas'   },   {     name: 'despesas',     title: 'DESPESAS',     icon: iconDespesas,     color: 'secondary',     link: '/despesas'   },   {     name: 'convenios_emendas_impositivas_outros_repasses',     title: 'CONVÃNIOS/EMENDAS/IMPOSITIVAS/OUTROS REPASSES',     icon: iconConvenio,     color: 'accent',     link: '/convenios-e-outros-repasses'   } ]  // FunÃ§
--- ConveniosOutrosRepassesPage.vue ppFooter.vue"   const _sfc_main = {   __name: 'ConveniosOutrosRepassesPage',   setup(__props, { expose: __expose }) {   __expose();  const router = useRouter()  const repassesCards = [   {     name: 'emendas',     title: 'Emendas impositivas parlamentares',     icon: 'src/assets/svg/SubMenu/sub-menu-duodecimo.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia
--- ConveniosConvenentesPage.vue ,   credor: item?.credor ?? item?.ConvenioCredor ?? '-',   objeto: item?.objeto ?? item?.ConvenioObjeto ?? '-',   justificativa: item?.justificativa ?? item?.ConvenioJustificativa ?? '-',   referenciaEmenda: item?.referencia_emenda ?? item?.ConvenioReferenciaEmenda ?? '-',   dataAssinatura: item?.data_assinatura ?? item?.ConvenioDataAssinatura ?? null,   dataPublicacao: item?.data_publicacao ?? it
--- CadastroEmendasParlamentaresPage.vue import { createHotContext as __vite__createHotContext } from "/gestao/@vite/client";import.meta.hot = __vite__createHotContext("/src/pages/convenios/CadastroEmendasParlamentaresPage.vue");import {useQuasar,QInput,QSelect,QIcon,QBtn,QSpinner,QPagination,QCardSection,QCard,QDialog,QPage,ClosePopup} from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/q
--- CadastroEmendasParlamentaresPage.vue?vue&type=style&index=0&scoped=020c8ba6&lang.css import { createHotContext as __vite__createHotContext } from "/gestao/@vite/client";import.meta.hot = __vite__createHotContext("/src/pages/convenios/CadastroEmendasParlamentaresPage.vue?vue&type=style&index=0&scoped=020c8ba6&lang.css");import { updateStyle as __vite__updateStyle, removeStyle as __vite__removeStyle } from "/gestao/@vite/client" const __vit
+===== src/pages/convenios/ConveniosOutrosRepassesPage.vue 35686
+   ,     title: 'Emendas impositivas parlamentares',     icon: 'src/assets/svg/SubMenu/sub-menu-duodecimo.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/convenio-repasses/EMENDAS%20IMPOSITIVAS%20PARLAMENTARES'   },   {     name: 'convenios-convenentes',     title: 'ConvÃªnios convenentes',     ico
+   ,     title: 'DuodÃ©cimo para cÃ¢mara municipal',     icon: 'src/assets/svg/SubMenu/sub-menu-duodecimo.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/convenio-repasses/duodecimo'   },   {     name: 'desembolsos',     title: 'Desembolsos independentes da execuÃ§Ã£o orÃ§amentÃ¡ria',     icon: 'sr
+   o',     title: 'Termo de cooperaÃ§Ã£o',     icon: 'src/assets/svg/SubMenu/sub-menu-convenio-concedente.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/convenio-repasses/termodecoperacao'   },   {     name: 'acordo-cooperacao',     title: 'Acordo de cooperaÃ§Ã£o',     icon: 'src/assets/svg/SubMen
+   'Siafic - ConvÃªnios e outros repasses atualizados',     icon: 'src/assets/svg/SubMenu/sub-menu-siafic.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/convenio-repasses/SIAFIC%20-%20CONV%C3%8ANIOS%20E%20OUTROS%20REPASSES%20ATUALIZADOS'   } ]  function handleCardClick(card) {   if (card.link && c
+===== src/pages/convenios/CadastroEmendasParlamentaresPage.vue 264392
+   ue" import AppFooter from "/gestao/src/components/AppFooter.vue" import api, { formatUtils } from "/gestao/src/services/api.js" import jsPDF from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/jspdf.js?v=96caae38" import autoTable from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/jspdf-autotable.js?v=96caae38"  const endpoin
+   aae38" import autoTable from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/jspdf-autotable.js?v=96caae38"  const endpointBase = '/emenda-parlamentar'   const _sfc_main = {   __name: 'CadastroEmendasParlamentaresPage',   setup(__props, { expose: __expose }) {   __expose();  const router = useRouter() const $q = useQuasar()  const lo
+   toTable from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/jspdf-autotable.js?v=96caae38"  const endpointBase = '/emenda-parlamentar'   const _sfc_main = {   __name: 'CadastroEmendasParlamentaresPage',   setup(__props, { expose: __expose }) {   __expose();  const router = useRouter() const $q = useQuasar()  const loading = ref(fals
+        const respostas = await Promise.allSettled([       // Sem filtro para carregar lista completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?
+   respostas = await Promise.allSettled([       // Sem filtro para carregar lista completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data
+   ([       // Sem filtro para carregar lista completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data ?? respostas[0].value?.data ?? {}) 
+    Sem filtro para carregar lista completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data ?? respostas[0].value?.data ?? {}) : {}     co
+   completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data ?? respostas[0].value?.data ?? {}) : {}     const tipos = respostas[1].status 
+    exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data ?? respostas[0].value?.data ?? {}) : {}     const tipos = respostas[1].status === 'fulfil
+    0    do {     const params = {       ...montarParams(page),       per_page: perPage,     }      const response = await api.get(endpointBase, { params })     const dados = extrairArrayResposta(response).map(normalizarRegistro)     acumulado.push(...aplicarFiltroSituacaoLocal(dados))      const meta = extrairMetaPaginacao(response)     las
+    {     const params = {       ...montarParams(page),       per_page: perPage,     }      const response = await api.get(endpointBase, { params })     const dados = extrairArrayResposta(response).map(normalizarRegistro)     acumulado.push(...aplicarFiltroSituacaoLocal(dados))      const meta = extrairMetaPaginacao(response)     lastPage = 
+   ort(item.valor)}</valor>\n`       xml += `      <situacao>${escaparXML(item.situacao)}</situacao>\n`       xml += '    </emenda>\n'     })      xml += '  </registros>\n'     xml += '</cadastro_emendas_parlamentares>'      const blob = new Blob([xml], { type: 'application/xml;charset=utf-8;' })     const link = document.createElement('a') 
+   ge = 1) => {   loading.value = true   error.value = null   jaConsultou.value = true    try {     const response = await api.get(endpointBase, { params: montarParams(page) })     const dados = extrairArrayResposta(response).map(normalizarRegistro)     const filtrados = aplicarFiltroSituacaoLocal(dados)     const meta = extrairMetaPaginacao
+   => {   loading.value = true   error.value = null   jaConsultou.value = true    try {     const response = await api.get(endpointBase, { params: montarParams(page) })     const dados = extrairArrayResposta(response).map(normalizarRegistro)     const filtrados = aplicarFiltroSituacaoLocal(dados)     const meta = extrairMetaPaginacao(respons
+      modalDetalhes.value.item = null    try {     const identificador = item.id ?? item.codigo     const response = await api.get(`${endpointBase}/${identificador}`)     const payload = response?.data ?? {}     const detalheBruto = payload?.data?.emenda       ?? payload?.emenda       ?? payload?.data       ?? payload       ?? item     const
+   alhes.value.item = null    try {     const identificador = item.id ?? item.codigo     const response = await api.get(`${endpointBase}/${identificador}`)     const payload = response?.data ?? {}     const detalheBruto = payload?.data?.emenda       ?? payload?.emenda       ?? payload?.data       ?? payload       ?? item     const detalhe = 
+   ') }  onMounted(async () => {   await carregarFiltros()   await buscarEmendas(1) })  const __returned__ = { router, $q, endpointBase, loading, error, jaConsultou, registros, anoAtual, filtros, exerciciosDisponiveis, situacoesDisponiveis, tiposDisponiveis, esferasDisponiveis, classificacoesDisponiveis, paginacao, modalDetalhes, getByPath, 
+=== IMPORT /gestao/src/components/AppBanner.vue 62252
+import { createHotContext as __vite__createHotContext } from "/gestao/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/AppBanner.vue");import {QTooltip,QCarouselSlide,QCarousel} from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/quasar_dist_quasar__client__js.js?v=96caae38";import { ref } from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.js?v=96caae38"
+
+// Slides do menu carrossel (dividindo em grupos de 6 itens)
+
+const _sfc_main = {
+  __name: 'AppBanner',
+  setup(__props, { expose: __expose }) {
+  __expose();
+
+const currentSlide = ref(0)
+const menuSlides = [
+    // Slide 1
+    [
+        { name: 'fato-fake', label: 'Fato ou Fake', icon: 'src/assets/svg/Menu/Informacao.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/fato_fake' },
+        { name: 'contas-publicas', label: 'Contas PÃºblicas', icon: 'src/assets/svg/Menu/Contas_Publicas.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/contas-publicas' },
+        { name: 'orcamento', label: 'Contas OrÃ§amento PÃºblico', icon: 'src/assets/svg/Menu/Prestando_Contas.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/contas-orcamento-publico' },
+        { name: 'receita', label: 'Receita', icon: 'src/assets/svg/Menu/Receitas.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/receita' },
+        { name: 'despesa', label: 'Despesa', icon: 'src/assets/svg/Menu/Despesas.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/despesa' },
+        { name: 'servidor', label: 'Servidor', icon: 'src/assets/svg/Menu/Servidores.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/servidor' }
+    ],
+    // Slide 2
+    [
+        { name: 'prev-municipal', label: 'Prev Municipal', icon: 'src/assets/svg/Menu/Previdencia.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/prev-municipal' },
+        { name: 'concurso', label: 'Concurso Processo', icon: 'src/assets/svg/Menu/Concursos.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/concurso-processo' },
+        { name: 'obras', label: 'Obras', icon: 'src/assets/svg/Menu/Projeto_Obras.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/obras' },
+        { name: 'licitacao', label: 'LicitaÃ§Ã£o Contrato', icon: 'src/assets/svg/M
+=== IMPORT /gestao/src/components/AppBreadcrumb.vue 7934
+import { createHotContext as __vite__createHotContext } from "/gestao/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/AppBreadcrumb.vue");import {QBtn} from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/quasar_dist_quasar__client__js.js?v=96caae38";
+const _sfc_main = {
+  __name: 'AppBreadcrumb',
+  props: {
+  currentPage: {
+    type: String,
+    default: 'PÃGINA INICIAL'
+  }
+},
+  setup(__props, { expose: __expose }) {
+  __expose();
+
+// Props para receber a pÃ¡gina atual
+
+// FunÃ§Ã£o para abrir links externos
+function openExternalLink(url) {
+    window.open(url, '_blank')
+}
+
+const __returned__ = { openExternalLink }
+Object.defineProperty(__returned__, '__isScriptSetup', { enumerable: false, value: true })
+return __returned__
+}
+
+}
+import { createCommentVNode as _createCommentVNode, createElementVNode as _createElementVNode, createTextVNode as _createTextVNode, resolveComponent as _resolveComponent, withCtx as _withCtx, createVNode as _createVNode, toDisplayString as _toDisplayString, Fragment as _Fragment, openBlock as _openBlock, createElementBlock as _createElementBlock } from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.js?v=96caae38"
+
+const _hoisted_1 = { class: "breadcrumb-section" }
+const _hoisted_2 = { class: "container" }
+const _hoisted_3 = { class: "breadcrumb-content" }
+const _hoisted_4 = { class: "breadcrumb-current" }
+
+function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+  
+
+  return (_openBlock(), _createElementBlock(_Fragment, null, [
+    _createCommentVNode(" Breadcrumb "),
+    _createElementVNode("div", _hoisted_1, [
+      _createElementVNode("div", _hoisted_2, [
+        _createElementVNode("div", _hoisted_3, [
+          _cache[2] || (_cache[2] = _createElementVNode("span", { class: "breadcrumb-text" }, "VOCÃ ESTÃ EM: ", -1 /* CACHED */)),
+          _createVNode(QBtn, {
+            flat: "",
+            dense: "",
+            "no-caps": "",
+            onClick: _cache[0] || (_cache[0] = $event => ($setup.openExternalLink('http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/home'))),
+            class: "breadcrumb-link"
+          }, {
+            default: _withCtx(() => [...(_cache[1] || (_cache[1] = [
+              _createTextVNode(" PRINCIPAL ", -1 /* CACHED */)
+            ]))]),
+            _: 1 /* STABLE */
+          }),
+          _cache[3] || (_cache[3] = _createElementVNode("span", { class: "breadcrumb-separator" }, " / ", -1 /* CACHED */)),
+          
+=== IMPORT /gestao/src/components/AppFooter.vue 20977
+import { createHotContext as __vite__createHotContext } from "/gestao/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/AppFooter.vue");import { computed } from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.js?v=96caae38"
+import {
+  resetarUltimaAtualizacao,
+  useUltimaAtualizacao
+} from "/gestao/src/composables/useUltimaAtualizacao.js"
+
+
+const _sfc_main = {
+  __name: 'AppFooter',
+  setup(__props, { expose: __expose }) {
+  __expose();
+
+resetarUltimaAtualizacao()
+const ultimaAtualizacao = useUltimaAtualizacao()
+
+const ultimaAtualizacaoFormatada = computed(() => {
+  if (!ultimaAtualizacao.value) return 'aguardando dados'
+
+  const data = new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  }).format(ultimaAtualizacao.value)
+  const hora = new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).format(ultimaAtualizacao.value)
+
+  return `${data}, ${hora}`
+})
+
+// FunÃ§Ã£o para abrir links externos
+function openExternalLink(url) {
+  window.open(url, '_blank')
+}
+
+const __returned__ = { ultimaAtualizacao, ultimaAtualizacaoFormatada, openExternalLink, computed, get resetarUltimaAtualizacao() { return resetarUltimaAtualizacao }, get useUltimaAtualizacao() { return useUltimaAtualizacao } }
+Object.defineProperty(__returned__, '__isScriptSetup', { enumerable: false, value: true })
+return __returned__
+}
+
+}
+import { createCommentVNode as _createCommentVNode, createElementVNode as _createElementVNode, createTextVNode as _createTextVNode, toDisplayString as _toDisplayString, createStaticVNode as _createStaticVNode, Fragment as _Fragment, openBlock as _openBlock, createElementBlock as _createElementBlock } from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.js?v=96caae38"
+
+const _hoisted_1 = { class: "portal-footer" }
+const _hoisted_2 = { class: "footer-green-section" }
+const _hoisted_3 = { class: "footer-content" }
+const _hoisted_4 = { class: "footer-left" }
+const _hoisted_5 = { class: "footer-white-section" }
+const _hoisted_6 = { class: "footer-content" }
+const _hoisted_7 = { class: "footer-copyright" }
+const _hoisted_8 = { class: "footer-version" }
+
+function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (_openBlock(), _createElementBlock(_Fragment, null, [
+    _createCommentVNode(" Footer "),
+    _createElementVNode("footer", _hoisted_1, [
+      _createCommentVNode(" SeÃ§Ã£o Verde "),
+      _createElementVNode("di
+=== IMPORT /gestao/src/services/api.js 123637
+import.meta.env = {"BASE_URL": "/gestao/", "DEV": true, "MODE": "development", "PROD": false, "SSR": false, "VITE_API_BASE_URL": "http://172.17.17.122:8050/api", "VITE_CODIGO_ENTIDADE": "1113125"};import axios from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/axios.js?v=96caae38";
+import { registrarUltimaAtualizacao } from "/gestao/src/composables/useUltimaAtualizacao.js";
+
+const apiBaseUrlFromEnv = (import.meta.env.VITE_API_BASE_URL || '').trim();
+
+// InstÃ¢ncia do axios para comunicaÃ§Ã£o com a API Laravel
+const api = axios.create({
+  baseURL: import.meta.env.DEV
+    ? '/api'
+    : (apiBaseUrlFromEnv || '/api'),
+  timeout: 120000, // 2 minutos para processamento inicial de grandes volumes
+  headers: {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json'
+  }
+});
+
+// Interceptor para requisiÃ§Ã£oes
+api.interceptors.request.use(
+  (config) => {
+    console.log('ð Fazendo requisiÃ§Ã£o para:', config.baseURL + config.url);
+    console.log('ð ParÃ¢metros:', config.params);
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+// Interceptor para respostas
+api.interceptors.response.use(
+  (response) => {
+    console.log('â Resposta recebida:', response.status, response.statusText);
+    registrarUltimaAtualizacao(response.headers?.['x-ultima-sincronizacao']);
+    registrarUltimaAtualizacao(response.data);
+    return response;
+  },
+  (error) => {
+    console.error('â Erro na requisiÃ§Ã£o:', error);
+    console.error('ð Detalhes do erro:', {
+      message: error.message,
+      status: error.response?.status,
+      statusText: error.response?.statusText,
+      url: error.config?.url,
+      baseURL: error.config?.baseURL
+    });
+    return Promise.reject(error);
+  }
+);
+
+// Helper para obter cÃ³digo da entidade com fallback
+const obterCodigoEntidade = (codigoEntidade) => {
+  // Se foi informado explicitamente (mesmo que seja 0 ou string vazia), usa ele
+  if (codigoEntidade !== null && codigoEntidade !== undefined) {
+    return codigoEntidade;
+  }
+  // SenÃ£o, usa a variÃ¡vel de ambiente ou fallback padrÃ£o
+  return import.meta.env.VITE_CODIGO_ENTIDADE || '1113125';
+};
+
+export const apiService = {
+  // Busca filhos de um nÃ³ especÃ­fico (lazy loading)
+  async getReceitaFilhos(exercicio, codigoPai, filtros = {}) {
+    try {
+      const params = {
+        exercicio,
+        codigo_pai: codigoPai,
+        codigo_entidade: obterCodigoEntidade(filtros.codigoEntidade),
+        ...(filtros.mesInicial && { mes_inicial: filtros
