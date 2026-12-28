@@ -7,7 +7,13 @@ rastreio: [empenhos, valor empenhado, valor pago] de TODAS as despesas da Prefei
 """
 import gzip, json, os, re
 from presenca import apelidos, achar
-from prefeitura import cnpjs_do_texto
+
+# mesma regra de robo/prefeitura.py (não importa de lá: aquele arquivo usa requests, que o gerador não tem)
+CNPJ_RE = re.compile(r"\b(\d{1,2})\.?(\d{3})\.?(\d{3})\s*/\s*(\d{4})\s*-?\s*(\d{2})\b")
+
+
+def cnpjs_do_texto(t):
+    return ["".join(m.groups()).zfill(14) for m in CNPJ_RE.finditer(t or "")]
 
 LINK = "https://transparencia.cuiaba.mt.gov.br/api/emenda-parlamentar/"
 
