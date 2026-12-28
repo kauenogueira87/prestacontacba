@@ -1,235 +1,26 @@
-===== src/pages/convenios/ConveniosOutrosRepassesPage.vue 35686
-   ,     title: 'Emendas impositivas parlamentares',     icon: 'src/assets/svg/SubMenu/sub-menu-duodecimo.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/convenio-repasses/EMENDAS%20IMPOSITIVAS%20PARLAMENTARES'   },   {     name: 'convenios-convenentes',     title: 'ConvÃªnios convenentes',     ico
-   ,     title: 'DuodÃ©cimo para cÃ¢mara municipal',     icon: 'src/assets/svg/SubMenu/sub-menu-duodecimo.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/convenio-repasses/duodecimo'   },   {     name: 'desembolsos',     title: 'Desembolsos independentes da execuÃ§Ã£o orÃ§amentÃ¡ria',     icon: 'sr
-   o',     title: 'Termo de cooperaÃ§Ã£o',     icon: 'src/assets/svg/SubMenu/sub-menu-convenio-concedente.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/convenio-repasses/termodecoperacao'   },   {     name: 'acordo-cooperacao',     title: 'Acordo de cooperaÃ§Ã£o',     icon: 'src/assets/svg/SubMen
-   'Siafic - ConvÃªnios e outros repasses atualizados',     icon: 'src/assets/svg/SubMenu/sub-menu-siafic.svg',     link: 'https://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/convenio-repasses/SIAFIC%20-%20CONV%C3%8ANIOS%20E%20OUTROS%20REPASSES%20ATUALIZADOS'   } ]  function handleCardClick(card) {   if (card.link && c
-===== src/pages/convenios/CadastroEmendasParlamentaresPage.vue 264392
-   ue" import AppFooter from "/gestao/src/components/AppFooter.vue" import api, { formatUtils } from "/gestao/src/services/api.js" import jsPDF from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/jspdf.js?v=96caae38" import autoTable from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/jspdf-autotable.js?v=96caae38"  const endpoin
-   aae38" import autoTable from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/jspdf-autotable.js?v=96caae38"  const endpointBase = '/emenda-parlamentar'   const _sfc_main = {   __name: 'CadastroEmendasParlamentaresPage',   setup(__props, { expose: __expose }) {   __expose();  const router = useRouter() const $q = useQuasar()  const lo
-   toTable from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/jspdf-autotable.js?v=96caae38"  const endpointBase = '/emenda-parlamentar'   const _sfc_main = {   __name: 'CadastroEmendasParlamentaresPage',   setup(__props, { expose: __expose }) {   __expose();  const router = useRouter() const $q = useQuasar()  const loading = ref(fals
-        const respostas = await Promise.allSettled([       // Sem filtro para carregar lista completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?
-   respostas = await Promise.allSettled([       // Sem filtro para carregar lista completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data
-   ([       // Sem filtro para carregar lista completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data ?? respostas[0].value?.data ?? {}) 
-    Sem filtro para carregar lista completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data ?? respostas[0].value?.data ?? {}) : {}     co
-   completa de exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data ?? respostas[0].value?.data ?? {}) : {}     const tipos = respostas[1].status 
-    exercÃ­cios       api.get(`${endpointBase}/estatisticas`),       api.get(`${endpointBase}/por-tipo`),       api.get(`${endpointBase}/por-esfera`),     ])      const estatisticas = respostas[0].status === 'fulfilled' ? (respostas[0].value?.data?.data ?? respostas[0].value?.data ?? {}) : {}     const tipos = respostas[1].status === 'fulfil
-    0    do {     const params = {       ...montarParams(page),       per_page: perPage,     }      const response = await api.get(endpointBase, { params })     const dados = extrairArrayResposta(response).map(normalizarRegistro)     acumulado.push(...aplicarFiltroSituacaoLocal(dados))      const meta = extrairMetaPaginacao(response)     las
-    {     const params = {       ...montarParams(page),       per_page: perPage,     }      const response = await api.get(endpointBase, { params })     const dados = extrairArrayResposta(response).map(normalizarRegistro)     acumulado.push(...aplicarFiltroSituacaoLocal(dados))      const meta = extrairMetaPaginacao(response)     lastPage = 
-   ort(item.valor)}</valor>\n`       xml += `      <situacao>${escaparXML(item.situacao)}</situacao>\n`       xml += '    </emenda>\n'     })      xml += '  </registros>\n'     xml += '</cadastro_emendas_parlamentares>'      const blob = new Blob([xml], { type: 'application/xml;charset=utf-8;' })     const link = document.createElement('a') 
-   ge = 1) => {   loading.value = true   error.value = null   jaConsultou.value = true    try {     const response = await api.get(endpointBase, { params: montarParams(page) })     const dados = extrairArrayResposta(response).map(normalizarRegistro)     const filtrados = aplicarFiltroSituacaoLocal(dados)     const meta = extrairMetaPaginacao
-   => {   loading.value = true   error.value = null   jaConsultou.value = true    try {     const response = await api.get(endpointBase, { params: montarParams(page) })     const dados = extrairArrayResposta(response).map(normalizarRegistro)     const filtrados = aplicarFiltroSituacaoLocal(dados)     const meta = extrairMetaPaginacao(respons
-      modalDetalhes.value.item = null    try {     const identificador = item.id ?? item.codigo     const response = await api.get(`${endpointBase}/${identificador}`)     const payload = response?.data ?? {}     const detalheBruto = payload?.data?.emenda       ?? payload?.emenda       ?? payload?.data       ?? payload       ?? item     const
-   alhes.value.item = null    try {     const identificador = item.id ?? item.codigo     const response = await api.get(`${endpointBase}/${identificador}`)     const payload = response?.data ?? {}     const detalheBruto = payload?.data?.emenda       ?? payload?.emenda       ?? payload?.data       ?? payload       ?? item     const detalhe = 
-   ') }  onMounted(async () => {   await carregarFiltros()   await buscarEmendas(1) })  const __returned__ = { router, $q, endpointBase, loading, error, jaConsultou, registros, anoAtual, filtros, exerciciosDisponiveis, situacoesDisponiveis, tiposDisponiveis, esferasDisponiveis, classificacoesDisponiveis, paginacao, modalDetalhes, getByPath, 
-=== IMPORT /gestao/src/components/AppBanner.vue 62252
-import { createHotContext as __vite__createHotContext } from "/gestao/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/AppBanner.vue");import {QTooltip,QCarouselSlide,QCarousel} from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/quasar_dist_quasar__client__js.js?v=96caae38";import { ref } from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.js?v=96caae38"
+== /api/emenda-parlamentar?per_page=3 200
+{"current_page":1,"data":[{"id":30480,"codigo_entidade":"1113125","codigo_entidade_portal":1,"exercicio":"2026","numero":"WELLINGTON FAGUNDES","tipo":"De Relator","classificacao":"N\u00e3o Impositiva","pix":"N\u00e3o","autor":"SENADOR WELLINGTON ANTONIO FAGUNDES","esfera":"Federal","area_governo_nome":"SECRETARIA MUNICIPAL DE INFRAESTRUTURA E OBRAS.","objeto":"OBRA DE PAVIMENTA\u00c7\u00c3O ASF\u00c1LTICA DO RESIDENCIAL COXIP\u00d3 NO MUNIC\u00cdPIO DE CUIAB\u00c1 \u2013 MT","justificativa":"EMENDA REFERENTE AO CONTRATO DE REPASSE N\u00b0 908258\/2020, ENTRE O MUNICIPIO DE CUIABA E MINISTERIO DAS CIDADES.\n\nTRANSFEREGOV INFORMA QUE A EMENDA E DE PROPONENTE ESPECIFICO, E NO PORTAL DA TRANSPARENCIA INFORMA QUE E EMENDA \u00c9 DE RELATOR, COMO APOIADOR\/SOLICITANTE WELLINGTON FAGUNDES","valor":"4785919.00","valor_arrecadado":"0.00","valor_empenhado":"0.00","valor_liquidado":"0.00","valor_retencao":"0.00","valor_pago":"0.00","valor_resto_inscrito":"0.00","valor_resto_liquidado":"0.00","valor_resto_retencao":"0.00","valor_resto_pago":"0.00","valor_resto_cancel":"0.00","ativo":true,"sincronizado_em":"2026-12-27T09:00:32.000000Z","created_at":"2026-08-15T13:15:14.000000Z","updated_at":"2026-12-27T09:00:32.000000Z","situacao":"Em Execu\u00e7\u00e3o","local_beneficiado":" "},{"id":326,"codigo_entidade":"1113125","codigo_entidade_portal":1,"exercicio":"2025","numero":"99","tipo":"Individual","classificacao":"Impositiva","pix":"N\u00e3o","autor":"VEREADOR VEREADOR SARGENTO JOELSON","esfera":"Municipal","area_governo_nome":"URBANISMO","objeto":"REFORMA DO CENTRO COMUNIT\u00c1RIO DO BAIRRO JARDIM VIT\u00d3RIA.\n","justificativa":"-","valor":"300000.00","valor_arrecadado":"0.00","valor_empenhado":"0.00","valor_liquidado":"0.00","valor_retencao":"0.00","valor_pago":"0.00","valor_resto_inscrito":"0.00","valor_resto_liquidado":"0.00","valor_resto_retencao":"0.00","valor_resto_pago":"0.00","valor_resto_cancel":"0.00","ativo":true,"sincronizado_em":"2026-12-27T09:00:31.000000Z","created_at":"2026-04-22T21:52:08.000000Z","updated_at":"2026-12-27T09:00:31.000000Z","situacao":"Iniciada","local_beneficiado":null},{"id":325,"codigo_entidade":"1113125","codigo_entidade_portal":1,"exercicio":"2025","numero":"98","tipo":"Individual","classificacao":"Impositiva","pix":"N\u00e3o","autor":"VEREADOR VEREADOR SARGENTO JOELSON","esfera":"Municipal","area_governo_nome":"HABITA\u00c7\u00c3O","objeto":"REGULARIZA\u00c7\u00c3O SOCIAL DE 337 UNIDADES HABITACIONAIS (R$ 507.299,00) E PARA DESEN
+== /api/emenda-parlamentar/estatisticas 200
+{"total_emendas":95,"valor_total":"213939521.07","valor_empenhado_total":"36360197.98","valor_liquidado_total":"33124229.44","valor_pago_total":"21990022.05","por_tipo":{"Individual":"87188733.37","De Relator":"6993919.00","De Comiss\u00e3o":"13442976.34","De Bancada":"106313892.36"},"por_esfera":{"Federal":"6993919.00","Municipal":"23328444.37","Estadual":"19333013.00"},"anos":["2026","2025","2024","0"],"exercicios":["2026","2025","2024","0"]}
+== /api/emenda-parlamentar/por-tipo 200
+[{"tipo":"De Bancada","total":4,"valor_total":"106313892.36","valor_empenhado_total":"11327108.56","valor_pago_total":"175794.84"},{"tipo":"Individual","total":86,"valor_total":"87188733.37","valor_empenhado_total":"21445782.63","valor_pago_total":"18260710.74"},{"tipo":"De Comiss\u00e3o","total":3,"valor_total":"13442976.34","valor_empenhado_total":"3587306.79","valor_pago_total":"3553516.47"},{"tipo":"De Relator","total":2,"valor_total":"6993919.00","valor_empenhado_total":"0.00","valor_pago_total":"0.00"}]
+== /api/emenda-parlamentar/por-esfera 200
+[{"esfera":"Federal","total":21,"valor_total":"171278063.70","valor_empenhado_total":"26204561.17","valor_pago_total":"14985433.14"},{"esfera":"Municipal","total":54,"valor_total":"23328444.37","valor_empenhado_total":"2203557.71","valor_pago_total":"644444.44"},{"esfera":"Estadual","total":20,"valor_total":"19333013.00","valor_empenhado_total":"7952079.10","valor_pago_total":"6360144.47"}]
+JS ['https://vlibras.gov.br/app/vlibras-plugin.js', 'runtime.26209474bfa8dc87a77c.js', 'polyfills.1cefc342609dd076b3b5.js', 'scripts.3ddf41dc9062a1f4104c.js', 'main.e97557190c7e86feb214.js']
+main 1767457
 
-// Slides do menu carrossel (dividindo em grupos de 6 itens)
-
-const _sfc_main = {
-  __name: 'AppBanner',
-  setup(__props, { expose: __expose }) {
-  __expose();
-
-const currentSlide = ref(0)
-const menuSlides = [
-    // Slide 1
-    [
-        { name: 'fato-fake', label: 'Fato ou Fake', icon: 'src/assets/svg/Menu/Informacao.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/fato_fake' },
-        { name: 'contas-publicas', label: 'Contas PÃºblicas', icon: 'src/assets/svg/Menu/Contas_Publicas.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/contas-publicas' },
-        { name: 'orcamento', label: 'Contas OrÃ§amento PÃºblico', icon: 'src/assets/svg/Menu/Prestando_Contas.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/contas-orcamento-publico' },
-        { name: 'receita', label: 'Receita', icon: 'src/assets/svg/Menu/Receitas.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/receita' },
-        { name: 'despesa', label: 'Despesa', icon: 'src/assets/svg/Menu/Despesas.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/despesa' },
-        { name: 'servidor', label: 'Servidor', icon: 'src/assets/svg/Menu/Servidores.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/servidor' }
-    ],
-    // Slide 2
-    [
-        { name: 'prev-municipal', label: 'Prev Municipal', icon: 'src/assets/svg/Menu/Previdencia.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/prev-municipal' },
-        { name: 'concurso', label: 'Concurso Processo', icon: 'src/assets/svg/Menu/Concursos.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/concurso-processo' },
-        { name: 'obras', label: 'Obras', icon: 'src/assets/svg/Menu/Projeto_Obras.svg', link: 'http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/obras' },
-        { name: 'licitacao', label: 'LicitaÃ§Ã£o Contrato', icon: 'src/assets/svg/M
-=== IMPORT /gestao/src/components/AppBreadcrumb.vue 7934
-import { createHotContext as __vite__createHotContext } from "/gestao/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/AppBreadcrumb.vue");import {QBtn} from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/quasar_dist_quasar__client__js.js?v=96caae38";
-const _sfc_main = {
-  __name: 'AppBreadcrumb',
-  props: {
-  currentPage: {
-    type: String,
-    default: 'PÃGINA INICIAL'
-  }
-},
-  setup(__props, { expose: __expose }) {
-  __expose();
-
-// Props para receber a pÃ¡gina atual
-
-// FunÃ§Ã£o para abrir links externos
-function openExternalLink(url) {
-    window.open(url, '_blank')
-}
-
-const __returned__ = { openExternalLink }
-Object.defineProperty(__returned__, '__isScriptSetup', { enumerable: false, value: true })
-return __returned__
-}
-
-}
-import { createCommentVNode as _createCommentVNode, createElementVNode as _createElementVNode, createTextVNode as _createTextVNode, resolveComponent as _resolveComponent, withCtx as _withCtx, createVNode as _createVNode, toDisplayString as _toDisplayString, Fragment as _Fragment, openBlock as _openBlock, createElementBlock as _createElementBlock } from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.js?v=96caae38"
-
-const _hoisted_1 = { class: "breadcrumb-section" }
-const _hoisted_2 = { class: "container" }
-const _hoisted_3 = { class: "breadcrumb-content" }
-const _hoisted_4 = { class: "breadcrumb-current" }
-
-function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  
-
-  return (_openBlock(), _createElementBlock(_Fragment, null, [
-    _createCommentVNode(" Breadcrumb "),
-    _createElementVNode("div", _hoisted_1, [
-      _createElementVNode("div", _hoisted_2, [
-        _createElementVNode("div", _hoisted_3, [
-          _cache[2] || (_cache[2] = _createElementVNode("span", { class: "breadcrumb-text" }, "VOCÃ ESTÃ EM: ", -1 /* CACHED */)),
-          _createVNode(QBtn, {
-            flat: "",
-            dense: "",
-            "no-caps": "",
-            onClick: _cache[0] || (_cache[0] = $event => ($setup.openExternalLink('http://transparencia.cuiaba.mt.gov.br/portaltransparencia/transparencia/#/home'))),
-            class: "breadcrumb-link"
-          }, {
-            default: _withCtx(() => [...(_cache[1] || (_cache[1] = [
-              _createTextVNode(" PRINCIPAL ", -1 /* CACHED */)
-            ]))]),
-            _: 1 /* STABLE */
-          }),
-          _cache[3] || (_cache[3] = _createElementVNode("span", { class: "breadcrumb-separator" }, " / ", -1 /* CACHED */)),
-          
-=== IMPORT /gestao/src/components/AppFooter.vue 20977
-import { createHotContext as __vite__createHotContext } from "/gestao/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/AppFooter.vue");import { computed } from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.js?v=96caae38"
-import {
-  resetarUltimaAtualizacao,
-  useUltimaAtualizacao
-} from "/gestao/src/composables/useUltimaAtualizacao.js"
-
-
-const _sfc_main = {
-  __name: 'AppFooter',
-  setup(__props, { expose: __expose }) {
-  __expose();
-
-resetarUltimaAtualizacao()
-const ultimaAtualizacao = useUltimaAtualizacao()
-
-const ultimaAtualizacaoFormatada = computed(() => {
-  if (!ultimaAtualizacao.value) return 'aguardando dados'
-
-  const data = new Intl.DateTimeFormat('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric'
-  }).format(ultimaAtualizacao.value)
-  const hora = new Intl.DateTimeFormat('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
-  }).format(ultimaAtualizacao.value)
-
-  return `${data}, ${hora}`
-})
-
-// FunÃ§Ã£o para abrir links externos
-function openExternalLink(url) {
-  window.open(url, '_blank')
-}
-
-const __returned__ = { ultimaAtualizacao, ultimaAtualizacaoFormatada, openExternalLink, computed, get resetarUltimaAtualizacao() { return resetarUltimaAtualizacao }, get useUltimaAtualizacao() { return useUltimaAtualizacao } }
-Object.defineProperty(__returned__, '__isScriptSetup', { enumerable: false, value: true })
-return __returned__
-}
-
-}
-import { createCommentVNode as _createCommentVNode, createElementVNode as _createElementVNode, createTextVNode as _createTextVNode, toDisplayString as _toDisplayString, createStaticVNode as _createStaticVNode, Fragment as _Fragment, openBlock as _openBlock, createElementBlock as _createElementBlock } from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/vue.js?v=96caae38"
-
-const _hoisted_1 = { class: "portal-footer" }
-const _hoisted_2 = { class: "footer-green-section" }
-const _hoisted_3 = { class: "footer-content" }
-const _hoisted_4 = { class: "footer-left" }
-const _hoisted_5 = { class: "footer-white-section" }
-const _hoisted_6 = { class: "footer-content" }
-const _hoisted_7 = { class: "footer-copyright" }
-const _hoisted_8 = { class: "footer-version" }
-
-function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return (_openBlock(), _createElementBlock(_Fragment, null, [
-    _createCommentVNode(" Footer "),
-    _createElementVNode("footer", _hoisted_1, [
-      _createCommentVNode(" SeÃ§Ã£o Verde "),
-      _createElementVNode("di
-=== IMPORT /gestao/src/services/api.js 123637
-import.meta.env = {"BASE_URL": "/gestao/", "DEV": true, "MODE": "development", "PROD": false, "SSR": false, "VITE_API_BASE_URL": "http://172.17.17.122:8050/api", "VITE_CODIGO_ENTIDADE": "1113125"};import axios from "/gestao/node_modules/.q-cache/dev-spa/vite-spa/deps/axios.js?v=96caae38";
-import { registrarUltimaAtualizacao } from "/gestao/src/composables/useUltimaAtualizacao.js";
-
-const apiBaseUrlFromEnv = (import.meta.env.VITE_API_BASE_URL || '').trim();
-
-// InstÃ¢ncia do axios para comunicaÃ§Ã£o com a API Laravel
-const api = axios.create({
-  baseURL: import.meta.env.DEV
-    ? '/api'
-    : (apiBaseUrlFromEnv || '/api'),
-  timeout: 120000, // 2 minutos para processamento inicial de grandes volumes
-  headers: {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json'
-  }
-});
-
-// Interceptor para requisiÃ§Ã£oes
-api.interceptors.request.use(
-  (config) => {
-    console.log('ð Fazendo requisiÃ§Ã£o para:', config.baseURL + config.url);
-    console.log('ð ParÃ¢metros:', config.params);
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-// Interceptor para respostas
-api.interceptors.response.use(
-  (response) => {
-    console.log('â Resposta recebida:', response.status, response.statusText);
-    registrarUltimaAtualizacao(response.headers?.['x-ultima-sincronizacao']);
-    registrarUltimaAtualizacao(response.data);
-    return response;
-  },
-  (error) => {
-    console.error('â Erro na requisiÃ§Ã£o:', error);
-    console.error('ð Detalhes do erro:', {
-      message: error.message,
-      status: error.response?.status,
-      statusText: error.response?.statusText,
-      url: error.config?.url,
-      baseURL: error.config?.baseURL
-    });
-    return Promise.reject(error);
-  }
-);
-
-// Helper para obter cÃ³digo da entidade com fallback
-const obterCodigoEntidade = (codigoEntidade) => {
-  // Se foi informado explicitamente (mesmo que seja 0 ou string vazia), usa ele
-  if (codigoEntidade !== null && codigoEntidade !== undefined) {
-    return codigoEntidade;
-  }
-  // SenÃ£o, usa a variÃ¡vel de ambiente ou fallback padrÃ£o
-  return import.meta.env.VITE_CODIGO_ENTIDADE || '1113125';
-};
-
-export const apiService = {
-  // Busca filhos de um nÃ³ especÃ­fico (lazy loading)
-  async getReceitaFilhos(exercicio, codigoPai, filtros = {}) {
-    try {
-      const params = {
-        exercicio,
-        codigo_pai: codigoPai,
-        codigo_entidade: obterCodigoEntidade(filtros.codigoEntidade),
-        ...(filtros.mesInicial && { mes_inicial: filtros
+-- TIVOS"},recursosinformesepidemiologicos:{apiinfo:pu+"apirecursos?INFORMESEPIDEMIOLOGICOS"},recursosreltoriosestatisticos:{apiinfo:pu+"apirecursos?RELATORIOSESTATISTICOS"},recursoscontroleinterno:{apiinfo:pu+"apirecursos?CONTROLEINTERNO"},recursosvacinacuiaba:{apiinfo:pu+"apirecursos?VACINACUIABA"},"convenio-repasses/convenio-recebido":{apiinfo:pu+"apiconveniorecebido",apiFilter:pu+"apifilterconveniorecebido",grid:"gridConvenioRecebido",filter:"filterConvenioRecebido",detail:"detailConvenioRecebido"},"convenio-repasses/convenio-recebido-anexos":{apiinfo:pu+"apiconveniorecebidoanexos"},"convenio
+-- +"apirecursos?CONTROLEINTERNO"},recursosvacinacuiaba:{apiinfo:pu+"apirecursos?VACINACUIABA"},"convenio-repasses/convenio-recebido":{apiinfo:pu+"apiconveniorecebido",apiFilter:pu+"apifilterconveniorecebido",grid:"gridConvenioRecebido",filter:"filterConvenioRecebido",detail:"detailConvenioRecebido"},"convenio-repasses/convenio-recebido-anexos":{apiinfo:pu+"apiconveniorecebidoanexos"},"convenio-repasses/convenio-cedido":{apiinfo:pu+"apiconveniocedido",apiFilter:pu+"apifilterconveniocedido",grid:"gridConvenioCedido",filter:"filterConvenioCedido",detail:"detailConvenioCedido"},"convenio-repasses/re
+-- IABA"},"convenio-repasses/convenio-recebido":{apiinfo:pu+"apiconveniorecebido",apiFilter:pu+"apifilterconveniorecebido",grid:"gridConvenioRecebido",filter:"filterConvenioRecebido",detail:"detailConvenioRecebido"},"convenio-repasses/convenio-recebido-anexos":{apiinfo:pu+"apiconveniorecebidoanexos"},"convenio-repasses/convenio-cedido":{apiinfo:pu+"apiconveniocedido",apiFilter:pu+"apifilterconveniocedido",grid:"gridConvenioCedido",filter:"filterConvenioCedido",detail:"detailConvenioCedido"},"convenio-repasses/repasses":{apiinfo:pu+"apirepasses",apiFilter:pu+"apifilterrepasses",grid:"gridRepasses"
+-- ConvenioRecebido"},"convenio-repasses/convenio-recebido-anexos":{apiinfo:pu+"apiconveniorecebidoanexos"},"convenio-repasses/convenio-cedido":{apiinfo:pu+"apiconveniocedido",apiFilter:pu+"apifilterconveniocedido",grid:"gridConvenioCedido",filter:"filterConvenioCedido",detail:"detailConvenioCedido"},"convenio-repasses/repasses":{apiinfo:pu+"apirepasses",apiFilter:pu+"apifilterrepasses",grid:"gridRepasses",filter:"filterRepasses"},"convenio-repasses/emendaparlamentar":{apiinfo:pu+"apiemendaparlamentar",apiFilter:pu+"apifilteremendaparlamentar",grid:"gridEmendaParlamentar",filter:"filterEmendaParl
+-- cedido":{apiinfo:pu+"apiconveniocedido",apiFilter:pu+"apifilterconveniocedido",grid:"gridConvenioCedido",filter:"filterConvenioCedido",detail:"detailConvenioCedido"},"convenio-repasses/repasses":{apiinfo:pu+"apirepasses",apiFilter:pu+"apifilterrepasses",grid:"gridRepasses",filter:"filterRepasses"},"convenio-repasses/emendaparlamentar":{apiinfo:pu+"apiemendaparlamentar",apiFilter:pu+"apifilteremendaparlamentar",grid:"gridEmendaParlamentar",filter:"filterEmendaParlamentar",detail:"detailEmendaParlamentar"},"despesa/orcamento/mensal":{apiinfo:pu+"apidespesamensal",apiFilter:pu+"apifilterdespesame
+-- ntacaotecnicacovid",grid:"gridOrientacoesTecnicaCovid",filter:"filterOrientacaoTecnicaCovid"},"covid/recursorecebidosegastosemergencias/contrato":{apiinfo:pu+"apicontratocovid",apiFilter:pu+"apifiltercontratocovid",grid:"gridContratoCovid",filter:"filterContratoCovid",detail:"detailContratoCovid"},"convenio-repasses/desembolso-ind-exec-orcamentaria":{apiinfo:pu+"apiinterferenciafinanceira",apiFilter:pu+"apifilterinterferenciafinanceira",grid:"gridInterferenciaFinanc",filter:"filterInterferenciaFinanc"},pesquisaavancada:{apiinfo:pu+"apisubmenuallpesquisa",apiFilter:pu+"apisubmenuallpesquisa",fi
+-- publicas/bm":{apiinfo:pu+"apianexos",apiFilter:pu+"apifilteranexos",apisubmenuinfo:pu+"apisubmenu",filter:"filterAnexos"},"contas-orcamento-publico/contas-publicas/CONTAS ANUAIS DE GOVERNO":{apiinfo:pu+"apianexos",apiFilter:pu+"apifilteranexos",apisubmenuinfo:pu+"apisubmenu",filter:"filterAnexos"},"convenio-repasses/termodecoperacao":{apiinfo:pu+"apianexospastatermocoperacao",grid:"gridAnexosPasta",filter:"filterAnexosPasta"},"despesa/decreto":{apiinfo:pu+"apianexospastadecreto",grid:"gridAnexosPasta",filter:"filterAnexosPasta"},"ouvidoria/relatoriosanuais":{apiinfo:pu+"apianexospastarelatorio
+-- adeplantoesmedicos/escaladeplantoesmedicossb",component:vP},{path:"servicos/escaladeplantoesmedicos/escaladeplantoeshmc",component:vP},{path:"servicos/escaladeplantoesmedicos/escala-pronto-socorro",component:vP},{path:"servicos/:SubMenu/:Aba",component:xO},{path:"servicos/:Aba",component:xO},{path:"convenio-repasses",component:zk},{path:"convenio-repasses/convenio-recebido",component:bT},{path:"convenio-repasses/convenio-recebido-anexos",component:bT},{path:"convenio-repasses/convenio-cedido",component:bT},{path:"convenio-repasses/emendaparlamentar",component:bT},{path:"convenio-repasses/desem
+-- ossb",component:vP},{path:"servicos/escaladeplantoesmedicos/escaladeplantoeshmc",component:vP},{path:"servicos/escaladeplantoesmedicos/escala-pronto-socorro",component:vP},{path:"servicos/:SubMenu/:Aba",component:xO},{path:"servicos/:Aba",component:xO},{path:"convenio-repasses",component:zk},{path:"convenio-repasses/convenio-recebido",component:bT},{path:"convenio-repasses/convenio-recebido-anexos",component:bT},{path:"convenio-repasses/convenio-cedido",component:bT},{path:"convenio-repasses/emendaparlamentar",component:bT},{path:"convenio-repasses/desembolso-ind-exec-orcamentaria",component:b
+-- s/escaladeplantoeshmc",component:vP},{path:"servicos/escaladeplantoesmedicos/escala-pronto-socorro",component:vP},{path:"servicos/:SubMenu/:Aba",component:xO},{path:"servicos/:Aba",component:xO},{path:"convenio-repasses",component:zk},{path:"convenio-repasses/convenio-recebido",component:bT},{path:"convenio-repasses/convenio-recebido-anexos",component:bT},{path:"convenio-repasses/convenio-cedido",component:bT},{path:"convenio-repasses/emendaparlamentar",component:bT},{path:"convenio-repasses/desembolso-ind-exec-orcamentaria",component:bT},{path:"convenio-repasses/termodecoperacao",component:vP
+-- toesmedicos/escala-pronto-socorro",component:vP},{path:"servicos/:SubMenu/:Aba",component:xO},{path:"servicos/:Aba",component:xO},{path:"convenio-repasses",component:zk},{path:"convenio-repasses/convenio-recebido",component:bT},{path:"convenio-repasses/convenio-recebido-anexos",component:bT},{path:"convenio-repasses/convenio-cedido",component:bT},{path:"convenio-repasses/emendaparlamentar",component:bT},{path:"convenio-repasses/desembolso-ind-exec-orcamentaria",component:bT},{path:"convenio-repasses/termodecoperacao",component:vP},{path:"convenio-repasses/:Aba",component:xO},{path:"licitacao-c
+-- servicos/:SubMenu/:Aba",component:xO},{path:"servicos/:Aba",component:xO},{path:"convenio-repasses",component:zk},{path:"convenio-repasses/convenio-recebido",component:bT},{path:"convenio-repasses/convenio-recebido-anexos",component:bT},{path:"convenio-repasses/convenio-cedido",component:bT},{path:"convenio-repasses/emendaparlamentar",component:bT},{path:"convenio-repasses/desembolso-ind-exec-orcamentaria",component:bT},{path:"convenio-repasses/termodecoperacao",component:vP},{path:"convenio-repasses/:Aba",component:xO},{path:"licitacao-contrato",component:zk},{path:"licitacao-contrato/licitac
+-- ",component:xO},{path:"convenio-repasses",component:zk},{path:"convenio-repasses/convenio-recebido",component:bT},{path:"convenio-repasses/convenio-recebido-anexos",component:bT},{path:"convenio-repasses/convenio-cedido",component:bT},{path:"convenio-repasses/emendaparlamentar",component:bT},{path:"convenio-repasses/desembolso-ind-exec-orcamentaria",component:bT},{path:"convenio-repasses/termodecoperacao",component:vP},{path:"convenio-repasses/:Aba",component:xO},{path:"licitacao-contrato",component:zk},{path:"licitacao-contrato/licitacao",component:bT},{path:"licitacao-contrato/contrato",comp
+-- epasses/convenio-recebido",component:bT},{path:"convenio-repasses/convenio-recebido-anexos",component:bT},{path:"convenio-repasses/convenio-cedido",component:bT},{path:"convenio-repasses/emendaparlamentar",component:bT},{path:"convenio-repasses/desembolso-ind-exec-orcamentaria",component:bT},{path:"convenio-repasses/termodecoperacao",component:vP},{path:"convenio-repasses/:Aba",component:xO},{path:"licitacao-contrato",component:zk},{path:"licitacao-contrato/licitacao",component:bT},{path:"licitacao-contrato/contrato",component:bT},{path:"licitacao-contrato/ata",component:bT},{path:"licitacao-c
+-- repasses/convenio-recebido-anexos",component:bT},{path:"convenio-repasses/convenio-cedido",component:bT},{path:"convenio-repasses/emendaparlamentar",component:bT},{path:"convenio-repasses/desembolso-ind-exec-orcamentaria",component:bT},{path:"convenio-repasses/termodecoperacao",component:vP},{path:"convenio-repasses/:Aba",component:xO},{path:"licitacao-contrato",component:zk},{path:"licitacao-contrato/licitacao",component:bT},{path:"licitacao-contrato/contrato",component:bT},{path:"licitacao-contrato/ata",component:bT},{path:"licitacao-contrato/site-licitacao",component:bC},{path:"licitacao-co
